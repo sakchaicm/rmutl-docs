@@ -1,0 +1,139 @@
+import { createHash } from 'node:crypto'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { isAbsolute, join, resolve } from 'node:path'
+import { normalizePath } from 'vite'
+import { defineConfig } from 'vitepress'
+import type { DefaultTheme } from 'vitepress'
+import { categories, localizedPath, origin } from '../../scripts/catalog.ts'
+import type { Language } from '../../scripts/catalog.ts'
+
+const run = process.env.DOCS_INTERNAL_STAGE
+if (!run || !isAbsolute(run)) throw new Error('Use pnpm docs:dev or pnpm docs:build to prepare the publication source')
+
+const articles = JSON.parse(readFileSync(join(run, 'articles.json'), 'utf8')) as {
+  id: string; lang: Language; category: string; title: string; route: string
+}[]
+
+function theme(lang: Language): DefaultTheme.Config {
+  const th = lang === 'th'
+  return {
+    nav: [
+      { text: th ? 'หน้าหลัก' : 'Home', link: localizedPath(lang) },
+      {
+        text: th ? 'หมวดบริการ' : 'Service categories',
+        items: categories.map(category => ({
+          text: category[lang], link: localizedPath(lang, '/' + category.slug + '/'),
+        })),
+      },
+    ],
+    sidebar: Object.fromEntries(categories.map(category => {
+      const route = localizedPath(lang, '/' + category.slug + '/')
+      return [route, [{
+        text: category[lang],
+        items: [
+          { text: th ? 'ภาพรวมหมวด' : 'Category overview', link: route },
+          ...articles.filter(article => article.lang === lang && article.category === category.slug)
+            .map(article => ({ text: article.title, link: article.route })),
+        ],
+      }]]
+    })),
+    outline: { label: th ? 'ในหน้านี้' : 'On this page' },
+    sidebarMenuLabel: th ? 'สารบัญ' : 'Menu',
+    returnToTopLabel: th ? 'กลับด้านบน' : 'Return to top',
+    darkModeSwitchLabel: th ? 'ธีม' : 'Appearance',
+    langMenuLabel: th ? 'ภาษา' : 'Language',
+    skipToContentLabel: th ? 'ข้ามไปยังเนื้อหา' : 'Skip to content',
+    docFooter: { prev: th ? 'ก่อนหน้า' : 'Previous', next: th ? 'ถัดไป' : 'Next' },
+    footer: { copyright: th ? 'มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา' : 'Rajamangala University of Technology Lanna' },
+  }
+}
+
+export default defineConfig({
+  title: 'RMUTL Docs',
+  description: 'ศูนย์คู่มือและคลังความรู้ มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา',
+  srcDir: join(run, 'source'),
+  outDir: join(run, 'dist'),
+  cacheDir: join(run, 'cache'),
+  cleanUrls: true,
+  lastUpdated: false,
+  markdown: {
+    html: false,
+    linkify: false,
+    gfmAlerts: false,
+    attrs: { disable: true },
+    externalLinks: { target: '_blank', rel: 'noopener noreferrer' },
+  },
+  vite: {
+    build: { sourcemap: false },
+    plugins: [{
+      name: 'docs:dev-filesystem-boundary',
+      apply: 'serve',
+      configResolved(config) {
+        // Vite merges allow arrays. Replace VitePress's default workspace-wide entry.
+        config.server.fs.strict = true
+        config.server.fs.allow = [
+          join(run, 'source'),
+          join(import.meta.dirname, 'theme'),
+          join(import.meta.dirname, '../../scripts/catalog.ts'),
+          join(import.meta.dirname, '../../node_modules'),
+        ].map(normalizePath)
+      },
+    }, {
+      name: 'docs:client-bundle-manifest',
+      apply: 'build',
+      generateBundle: {
+        order: 'post',
+        handler(options, bundle) {
+          if (!options.dir || resolve(options.dir) !== join(run, 'dist')) return
+          const manifest = Object.fromEntries(Object.values(bundle).map(output => [
+            output.fileName,
+            createHash('sha256').update(output.type === 'chunk' ? output.code : output.source).digest('hex'),
+          ]))
+          writeFileSync(join(run, 'rollup.json'), JSON.stringify(manifest), { flag: 'wx' })
+        },
+      },
+    }],
+  },
+  locales: {
+    root: { label: 'ไทย', lang: 'th-TH', themeConfig: theme('th') },
+    en: {
+      label: 'English', lang: 'en-US', themeConfig: theme('en'),
+      description: 'Documentation and knowledge base for Rajamangala University of Technology Lanna',
+    },
+  },
+  themeConfig: {
+    i18nRouting: false,
+    search: {
+      provider: 'local',
+      options: {
+        disableQueryPersistence: true,
+        locales: {
+          root: {
+            translations: {
+              button: { buttonText: 'ค้นหา', buttonAriaLabel: 'ค้นหา' },
+              modal: {
+                displayDetails: 'แสดงรายละเอียด', resetButtonTitle: 'ล้างคำค้น', backButtonTitle: 'ย้อนกลับ',
+                noResultsText: 'ไม่พบผลการค้นหา',
+                footer: { selectText: 'เลือก', navigateText: 'เลื่อน', closeText: 'ปิด' },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+  transformHead({ pageData, description }) {
+    const article = pageData.frontmatter.article
+    if (!article) return []
+    const route = '/' + pageData.relativePath.replace(/\.md$/, '')
+    const tags: [string, Record<string, string>][] = [
+      ['meta', { name: 'description', content: description }],
+      ['link', { rel: 'canonical', href: origin + route }],
+    ]
+    if (article.hasTranslation) {
+      tags.push(['link', { rel: 'alternate', hreflang: 'th', href: origin + (article.lang === 'th' ? route : article.alternate) }])
+      tags.push(['link', { rel: 'alternate', hreflang: 'en', href: origin + (article.lang === 'en' ? route : article.alternate) }])
+    }
+    return tags
+  },
+})

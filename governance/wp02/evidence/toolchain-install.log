@@ -1,0 +1,9 @@
+v24.23.0
+11.29.0
+158.0.4370.45
+? Verifying lockfile against supply-chain policies (319 entries)...
+Lockfile is up to date, resolution step is skipped
+Already up to date
+✓ Lockfile passes supply-chain policies (319 entries in 8.5s)
+
+Done in 10.3s using pnpm v11.29.0

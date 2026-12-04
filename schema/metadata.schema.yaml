@@ -1,0 +1,177 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: RMUTL Docs Metadata v1.0
+type: object
+additionalProperties: false
+required:
+- doc_id
+- title
+- description
+- version
+- lang
+- category
+- type
+- status
+- visibility
+- owner
+- reviewer
+- approval_ref
+- reviewed_at
+- next_review_at
+- source_ids
+- original_author_ref
+- tags
+- translated_from_version
+- audience
+- slug
+properties:
+  doc_id:
+    type: string
+    pattern: ^DOCS-(ACC|NET|COL|SYS|DSG|SW|ERP|SEC|LRN|COM|DEV|SUP)-(UM|HT|QS|SOP|WI|FAQ|TS|KB|REF|STD|API|VD|FORM|RN|ARC)-[0-9]{3}$
+  title:
+    type: string
+    minLength: 1
+  description:
+    type: string
+    minLength: 1
+  version:
+    type: string
+    pattern: ^\d+\.\d+\.\d+$
+  lang:
+    enum:
+    - th
+    - en
+  category:
+    enum:
+    - account
+    - network
+    - collaboration
+    - systems
+    - digital-signature
+    - software
+    - erp
+    - security
+    - learning
+    - communication
+    - developer
+    - support
+  type:
+    enum:
+    - UM
+    - HT
+    - QS
+    - SOP
+    - WI
+    - FAQ
+    - TS
+    - KB
+    - REF
+    - STD
+    - API
+    - VD
+    - FORM
+    - RN
+    - ARC
+  status:
+    enum:
+    - draft
+    - in_review
+    - approved
+    - published
+    - archived
+    - retired
+  visibility:
+    enum:
+    - public
+    - internal
+    - restricted
+  owner:
+    type:
+    - string
+    - 'null'
+  reviewer:
+    type:
+    - string
+    - 'null'
+  approval_ref:
+    type:
+    - string
+    - 'null'
+  reviewed_at:
+    type:
+    - string
+    - 'null'
+    format: date
+  next_review_at:
+    type:
+    - string
+    - 'null'
+    format: date
+  source_ids:
+    type: array
+    items:
+      type: string
+      pattern: ^[AH][0-9]{3}$
+    uniqueItems: true
+  original_author_ref:
+    type:
+    - string
+    - 'null'
+  tags:
+    type: array
+    items:
+      type: string
+  translated_from_version:
+    type:
+    - string
+    - 'null'
+  audience:
+    type: array
+    items:
+      enum:
+      - student
+      - staff
+      - lecturer
+      - developer
+      - public
+  slug:
+    type: string
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+allOf:
+- if:
+    properties:
+      status:
+        enum:
+        - approved
+        - published
+  then:
+    properties:
+      owner: &id001
+        type: string
+        minLength: 1
+      reviewer: *id001
+      approval_ref: *id001
+      reviewed_at:
+        type: string
+        format: date
+      next_review_at:
+        type: string
+        format: date
+    anyOf:
+    - properties:
+        source_ids:
+          minItems: 1
+    - properties:
+        original_author_ref: *id001
+- if:
+    properties:
+      lang:
+        const: en
+      status:
+        enum:
+        - approved
+        - published
+  then:
+    properties:
+      translated_from_version:
+        type: string
+        pattern: ^\d+\.\d+\.\d+$

@@ -1,0 +1,17 @@
+﻿inventory_id,source_id,category,normalized_title,format,source_page,locator,target_url,evidence_level,content_class,migration_candidate,owner_approval,publication,observed_date,notes
+A001,SRC-01,security,XP SP3 32-bit patch,binary,https://arit.rmutl.ac.th/page/how-to,link 1,,LISTED_ONLY,UNVERIFIED_CONTENT,ARCHIVE,PENDING,HOLD,2026-12-04,ยังไม่เปิดปลายทาง; ใช้ลิงก์ตามตำแหน่งในหน้าอ้างอิง
+A002,SRC-01,security,XP SP2 64-bit / Server 2003 patch link,binary,https://arit.rmutl.ac.th/page/how-to,link 2,,LISTED_ONLY,UNVERIFIED_CONTENT,ARCHIVE,PENDING,HOLD,2026-12-04,ยังไม่เปิดปลายทาง; ใช้ลิงก์ตามตำแหน่งในหน้าอ้างอิง
+A003,SRC-01,security,XP Embedded patch,binary,https://arit.rmutl.ac.th/page/how-to,link 3,,LISTED_ONLY,UNVERIFIED_CONTENT,ARCHIVE,PENDING,HOLD,2026-12-04,ยังไม่เปิดปลายทาง; ใช้ลิงก์ตามตำแหน่งในหน้าอ้างอิง
+A004,SRC-01,security,Windows 8 32-bit patch,binary,https://arit.rmutl.ac.th/page/how-to,link 4,,LISTED_ONLY,UNVERIFIED_CONTENT,ARCHIVE,PENDING,HOLD,2026-12-04,ยังไม่เปิดปลายทาง; ใช้ลิงก์ตามตำแหน่งในหน้าอ้างอิง
+A005,SRC-01,security,Windows 8 64-bit patch,binary,https://arit.rmutl.ac.th/page/how-to,link 5,,LISTED_ONLY,UNVERIFIED_CONTENT,ARCHIVE,PENDING,HOLD,2026-12-04,ยังไม่เปิดปลายทาง; ใช้ลิงก์ตามตำแหน่งในหน้าอ้างอิง
+A006,SRC-01,security,Server 2003 patch,binary,https://arit.rmutl.ac.th/page/how-to,link 6,,LISTED_ONLY,UNVERIFIED_CONTENT,ARCHIVE,PENDING,HOLD,2026-12-04,ยังไม่เปิดปลายทาง; ใช้ลิงก์ตามตำแหน่งในหน้าอ้างอิง
+A007,SRC-01,security,XP update,unknown,https://arit.rmutl.ac.th/page/how-to,link 7,,LISTED_ONLY,UNVERIFIED_CONTENT,ARCHIVE,PENDING,HOLD,2026-12-04,ยังไม่เปิดปลายทาง; ใช้ลิงก์ตามตำแหน่งในหน้าอ้างอิง
+A008,SRC-01,security,Windows 7 update,unknown,https://arit.rmutl.ac.th/page/how-to,link 8,,LISTED_ONLY,UNVERIFIED_CONTENT,ARCHIVE,PENDING,HOLD,2026-12-04,ยังไม่เปิดปลายทาง; ใช้ลิงก์ตามตำแหน่งในหน้าอ้างอิง
+A009,SRC-01,security,Windows 8/8.1 update,unknown,https://arit.rmutl.ac.th/page/how-to,link 9,,LISTED_ONLY,UNVERIFIED_CONTENT,ARCHIVE,PENDING,HOLD,2026-12-04,ยังไม่เปิดปลายทาง; ใช้ลิงก์ตามตำแหน่งในหน้าอ้างอิง
+A011,SRC-01,security,Server 2008 R2 update,unknown,https://arit.rmutl.ac.th/page/how-to,link 11,,LISTED_ONLY,UNVERIFIED_CONTENT,ARCHIVE,PENDING,HOLD,2026-12-04,ยังไม่เปิดปลายทาง; ใช้ลิงก์ตามตำแหน่งในหน้าอ้างอิง
+A012,SRC-01,security,Server 2012 R2 update,unknown,https://arit.rmutl.ac.th/page/how-to,link 12,,LISTED_ONLY,UNVERIFIED_CONTENT,ARCHIVE,PENDING,HOLD,2026-12-04,ยังไม่เปิดปลายทาง; ใช้ลิงก์ตามตำแหน่งในหน้าอ้างอิง
+A020,SRC-01,network,Wi-Fi XP,unknown,https://arit.rmutl.ac.th/page/how-to,link 20,,LISTED_ONLY,UNVERIFIED_CONTENT,ARCHIVE,PENDING,HOLD,2026-12-04,ยังไม่เปิดปลายทาง; ใช้ลิงก์ตามตำแหน่งในหน้าอ้างอิง
+A021,SRC-01,network,Wi-Fi Windows 7,unknown,https://arit.rmutl.ac.th/page/how-to,link 21,,LISTED_ONLY,UNVERIFIED_CONTENT,ARCHIVE,PENDING,HOLD,2026-12-04,ยังไม่เปิดปลายทาง; ใช้ลิงก์ตามตำแหน่งในหน้าอ้างอิง
+A022,SRC-01,network,Wi-Fi Windows 8,unknown,https://arit.rmutl.ac.th/page/how-to,link 22,,LISTED_ONLY,UNVERIFIED_CONTENT,ARCHIVE,PENDING,HOLD,2026-12-04,ยังไม่เปิดปลายทาง; ใช้ลิงก์ตามตำแหน่งในหน้าอ้างอิง
+A024,SRC-01,network,Wi-Fi Windows Phone,unknown,https://arit.rmutl.ac.th/page/how-to,link 24,,LISTED_ONLY,UNVERIFIED_CONTENT,ARCHIVE,PENDING,HOLD,2026-12-04,ยังไม่เปิดปลายทาง; ใช้ลิงก์ตามตำแหน่งในหน้าอ้างอิง
+A058,SRC-01,collaboration,Office Mix,short-link,https://arit.rmutl.ac.th/page/how-to,link 58,,LISTED_ONLY,UNVERIFIED_CONTENT,ARCHIVE,PENDING,HOLD,2026-12-04,ยังไม่เปิดปลายทาง; ใช้ลิงก์ตามตำแหน่งในหน้าอ้างอิง

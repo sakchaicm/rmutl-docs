@@ -1,0 +1,33 @@
+﻿requirement_id,business_id,type,requirement,acceptance,work_package,acceptance_id,design_status,test_status
+DOCS-R01,BR01,FR,Homepage and 12 service categories,homepage/category routes render and navigation usable,WP03,DOCS-AC01,PROPOSED,NOT_RUN
+DOCS-R02,BR01,FR,Markdown with typed metadata,valid fixture builds and invalid rejected,WP02,DOCS-AC02,PROPOSED,PASS
+DOCS-R03,BR01,FR,Article TOC breadcrumbs previous next related,article keyboard navigation and links tested,WP03,DOCS-AC03,PROPOSED,NOT_RUN
+DOCS-R04,BR01,FR,Search Thai and English,≥90% top-5 on frozen 30-query suite,WP06,DOCS-AC04,PROPOSED,NOT_RUN
+DOCS-R05,BR01,FR,Approved media/download/video,approved assets accessible; restricted assets absent,WP05,DOCS-AC05,PROPOSED,NOT_RUN
+DOCS-R06,BR02,FR,Source inventory and provenance,each migrated doc links source ID and review evidence,WP05,DOCS-AC06,PROPOSED,NOT_RUN
+DOCS-R07,BR02,FR,Duplicate and legacy decision,each candidate has approved decision before publishing,WP05,DOCS-AC07,PROPOSED,NOT_RUN
+DOCS-R08,BR03,FR,Thai root and English /en/,same doc_id paired; missing translation clear fallback,WP06,DOCS-AC08,PROPOSED,NOT_RUN
+DOCS-R09,BR03,FR,Responsive clean UI light/dark,320/768/1440 viewport no horizontal overflow except code,WP03,DOCS-AC09,PROPOSED,NOT_RUN
+DOCS-R10,BR04,FR,Author/reviewer PR workflow,unapproved PR cannot release; CODEOWNERS and evidence,WP04,DOCS-AC10,PROPOSED,NOT_RUN
+DOCS-R11,BR04,FR,Status/review/date/version,valid approved metadata displays verified review date,WP04,DOCS-AC11,PROPOSED,NOT_RUN
+DOCS-R12,BR04,FR,Review reminders and archival,due list produced; retired path mapped or 410 policy,WP04,DOCS-AC12,PROPOSED,NOT_RUN
+DOCS-R13,BR04,FR,Report issue and feedback,support link and anonymous enum feedback only,WP07,DOCS-AC13,PROPOSED,NOT_RUN
+DOCS-R14,BR05,FR,GA4 page_view,initial + each route exactly once when opted in,WP07,DOCS-AC14,PROPOSED,NOT_RUN
+DOCS-R15,BR05,FR,GA4 content events,allowlisted events/parameters only; no raw query,WP07,DOCS-AC15,PROPOSED,NOT_RUN
+DOCS-R16,BR05,FR,Looker Studio report,restricted dashboard; actual data only,WP07,DOCS-AC16,PROPOSED,NOT_RUN
+DOCS-R17,BR06,FR,Static CI build and deployment,approved commit reproducible from frozen lockfile,WP08,DOCS-AC17,PROPOSED,NOT_RUN
+DOCS-R18,BR06,FR,Domain HTTPS and canonical,"assigned DNS record, valid cert, redirect, canonical",WP08,DOCS-AC18,PROPOSED,NOT_RUN
+DOCS-R19,BR07,FR,Stable links and knowledge index,only public approved ID/URL/version/language,WP09,DOCS-AC19,PROPOSED,NOT_RUN
+DOCS-R20,BR07,FR,Help Desk and ONE RMUTL links,no action against ticket system; approved URLs work,WP09,DOCS-AC20,PROPOSED,NOT_RUN
+DOCS-R21,BR01,NFR,Accessibility WCAG 2.2 AA target,"axe + manual keyboard, focus and screenreader review",WP09,DOCS-AC21,PROPOSED,NOT_RUN
+DOCS-R22,BR01,NFR,Performance CWV targets,LCP≤2.5s INP≤200ms CLS≤0.1 p75; field data later,WP09,DOCS-AC22,PROPOSED,NOT_RUN
+DOCS-R23,BR01,NFR,Internal links zero broken,build/link audit zero failures,WP09,DOCS-AC23,PROPOSED,NOT_RUN
+DOCS-R24,BR04,NFR,Fail closed public build,draft/restricted/sensitive fixture absent in HTML/assets/index/map,WP02,DOCS-AC24,PROPOSED,PASS
+DOCS-R25,BR04,NFR,Content privacy,"redacted test screenshots; no personal data, QR secrets, tokens",WP05,DOCS-AC25,PROPOSED,NOT_RUN
+DOCS-R26,BR05,NFR,Consent and no PII,denied/no consent no GA requests; strip query/referrer,WP07,DOCS-AC26,PROPOSED,NOT_RUN
+DOCS-R27,BR06,NFR,Preview isolated and protected,unauthorized request denied; no GA real property,WP08,DOCS-AC27,PROPOSED,NOT_RUN
+DOCS-R28,BR06,NFR,Supply chain integrity,"locked dependency, action SHA pin, audit and secret scan",WP08,DOCS-AC28,PROPOSED,NOT_RUN
+DOCS-R29,BR06,NFR,Recovery and portability,restore known approved build on local NGINX; rollback exercise,WP09,DOCS-AC29,PROPOSED,NOT_RUN
+DOCS-R30,BR06,NFR,Availability target 99.9%,monitor externally after release; not guaranteed by design,WP10,DOCS-AC30,PROPOSED,NOT_RUN
+DOCS-R31,BR04,NFR,Metadata completeness,100% approved docs valid with evidence reference,WP04,DOCS-AC31,PROPOSED,NOT_RUN
+DOCS-R32,BR07,NFR,No private data in future AI,retrieval authorization test before any internal integration,FUTURE,DOCS-AC32,PROPOSED,NOT_RUN

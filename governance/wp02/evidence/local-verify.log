@@ -1,0 +1,47 @@
+$ pnpm lint && pnpm typecheck && pnpm test && pnpm content:validate && pnpm docs:build && pnpm content:audit && pnpm test:e2e
+$ markdownlint-cli2
+markdownlint-cli2 v0.24.2 (markdownlint v0.42.2)
+Finding: README.md CHANGELOG.md guides/**/*.md governance/wp02/**/*.md content/**/*.md docs/**/*.md !docs/.vitepress/dist/** !governance/wp02/evidence/**
+Linting: 8 files
+Summary: 0 issues in 0 files
+$ vue-tsc --noEmit
+$ vitest run tests/unit
+
+ RUN  v4.1.12 E:/rmutl-docs
+
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  09:26:59
+   Duration  605ms (transform 199ms, setup 0ms, import 750ms, tests 111ms, environment 0ms)
+
+$ node scripts/site.ts validate
+Publication metadata and signatures valid: 0 public articles
+$ node scripts/site.ts build
+- building client + server bundles...
+✓ building client + server bundles...
+- rendering pages...
+✓ rendering pages...
+build complete in 2.14s.
+Artifact audit: 104 files; 0 signed articles; 0 approved assets
+$ node scripts/site.ts audit
+Artifact verified against build receipt: 104 files
+$ playwright test
+[WebServer] - building client + server bundles...
+[WebServer] ✓ building client + server bundles...
+[WebServer] - rendering pages...
+[WebServer] ✓ rendering pages...
+[WebServer] build complete in 2.04s.
+[WebServer] Artifact audit: 114 files; 3 signed articles; 1 approved assets
+[WebServer] RMUTL Docs preview at http://127.0.0.1:4186
+
+Running 4 tests using 1 worker
+
+(node:14340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\site.spec.ts:5:1 › Thai and English category navigation and translated article (836ms)
+  ok 2 tests\e2e\site.spec.ts:22:1 › local search and public indexes use signed fixtures (833ms)
+  ok 3 tests\e2e\site.spec.ts:50:1 › Thai-only article offers the English category without a fictitious translation (342ms)
+  ok 4 tests\e2e\site.spec.ts:59:1 › Thai homepage fits tested viewports and passes automated WCAG AA checks (1.1s)
+
+  4 passed (7.5s)

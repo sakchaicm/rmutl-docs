@@ -1,0 +1,16 @@
+PASS V01 inventory IDs/counts
+PASS V02 all publication HOLD
+PASS V03 evidence classification
+PASS V04 migration covers inventory
+PASS V05 evidence covers inventory
+PASS V06 legacy subset
+PASS V07 exact duplicate URL
+PASS V08 RTM 32 one-to-one
+PASS V09 no runtime claims
+PASS V10 15 draft templates schema-valid
+PASS V11 missing approval negative fixture rejected
+PASS V12 search fixtures reference actual IDs
+PASS V13 12 corrections open
+PASS V14 proposed separate
+PASS V15 core files and README links
+15/15 local documentation checks; NOT a runtime or owner approval result

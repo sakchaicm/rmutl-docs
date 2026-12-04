@@ -1,0 +1,38 @@
+{
+  "name": "rmutl-docs",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.29.0",
+  "engines": { "node": "24.x", "pnpm": "11.29.0" },
+  "scripts": {
+    "docs:dev": "node scripts/site.ts dev",
+    "docs:build": "node scripts/site.ts build",
+    "docs:preview": "node scripts/site.ts preview",
+    "lint": "markdownlint-cli2",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run tests/unit",
+    "test:e2e": "playwright test",
+    "content:validate": "node scripts/site.ts validate",
+    "content:prepare": "node scripts/site.ts prepare",
+    "content:audit": "node scripts/site.ts audit",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm content:validate && pnpm docs:build && pnpm content:audit && pnpm test:e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/markdown-it": "14.2.0",
+    "@types/node": "24.19.4",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "markdown-it": "14.3.3",
+    "markdownlint-cli2": "0.24.2",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitepress": "1.6.4",
+    "vitest": "4.1.12",
+    "vue": "3.5.46",
+    "vue-tsc": "3.3.14",
+    "yaml": "2.9.1"
+  }
+}

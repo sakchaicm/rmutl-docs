@@ -1,0 +1,11 @@
+flowchart TD
+ A[Inventory] --> B[Private draft]
+ B --> C[Owner and security review]
+ C -->|changes required| B
+ C -->|approved digest| D[Allowlist]
+ D --> E[CI and artifact audit]
+ E -->|fail| B
+ E -->|pass and release authorized| F[Published]
+ F --> G[Review due or incident]
+ G --> B
+ G --> H[Retire or archive privately]

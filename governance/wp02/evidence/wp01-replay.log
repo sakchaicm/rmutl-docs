@@ -1,0 +1,33 @@
+ZIP SHA-256: e7ef771ac101587930a097cf5baf752186e53085d2f5e99b966c8171d20d5cb6
+CRC and digest manifest verified: 70 files, 69 digests.
+inventory/content-inventory.csv: 74
+validation/rtm.csv: 32
+validation/acceptance.csv: 32
+validation/correction-register.csv: 12
+validation/search-cases.csv: 30
+ADRs: 8. Document templates: 15. SRS requirements: 32.
+Workspace differs from WP01: ARCHITECTURE.md
+Workspace differs from WP01: CONTEXT.md
+Workspace differs from WP01: PROJECT-STATUS.md
+Workspace differs from WP01: README.md
+Workspace differs from WP01: REQUIREMENTS.md
+Workspace differs from WP01: adr\README.md
+Workspace differs from WP01: validation\acceptance.csv
+Workspace differs from WP01: validation\correction-register.csv
+Workspace differs from WP01: validation\rtm.csv
+PASS V01 inventory IDs/counts
+PASS V02 all publication HOLD
+PASS V03 evidence classification
+PASS V04 migration covers inventory
+PASS V05 evidence covers inventory
+PASS V06 legacy subset
+PASS V07 exact duplicate URL
+PASS V08 RTM 32 one-to-one
+PASS V09 no runtime claims
+PASS V10 15 draft templates schema-valid
+PASS V11 missing approval negative fixture rejected
+PASS V12 search fixtures reference actual IDs
+PASS V13 12 corrections open
+PASS V14 proposed separate
+PASS V15 core files and README links
+15/15 local documentation checks; NOT a runtime or owner approval result

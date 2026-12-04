@@ -1,0 +1,13 @@
+flowchart TD
+ A[ARIT public manuals] --> C[Authorized discovery and private review]
+ B[Help Desk public KB] --> C
+ C --> D[Owner approval and sanitized allowlist]
+ D --> E[Private GitHub publication repository]
+ E --> F[CI checks and protected preview]
+ F --> G[Authorized release gate]
+ G --> H[Vercel public static site]
+ H --> I[Browser TH EN local search]
+ I -->|consent and allowlisted events| J[GA4]
+ J --> K[Restricted Looker Studio]
+ I --> L[Help Desk support link]
+ M[ONE RMUTL / Service Catalog / LINE OA] --> H

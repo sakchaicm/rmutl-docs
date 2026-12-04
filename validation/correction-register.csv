@@ -1,0 +1,13 @@
+﻿id,issue,proposed_owner_role,phase,status,closure_evidence,progress_evidence
+CR-01,resolve unchecked ARIT hrefs and clarify 3 images,KM,WP05,OPEN,,
+CR-02,"recover inaccessible Web CMS PDF, SharePoint and video via owner",Owner,WP05,OPEN,,
+CR-03,MFA PDF screenshot failure; verify provider scope,Owner,WP05,OPEN,,
+CR-04,verify legacy and conflicting duplicate labels,KM,WP05,OPEN,,
+CR-05,"owner/rights approvals, no publications",Owner,WP04/05,OPEN,,
+CR-06,pin versions and prove fail-closed artifact gate,Platform,WP02,OPEN,,governance/wp02/validation-record.md
+CR-07,Thai/English search and translations,QA,WP06,OPEN,,governance/wp02/validation-record.md
+CR-08,DPO and GA consent/privacy approval,DPO,WP07,OPEN,,
+CR-09,Vercel plan/protection and domain ownership,Platform,WP08,OPEN,,guides/development.md
+CR-10,"runtime, accessibility, recovery and owner release",QA,WP09/10,OPEN,,governance/wp02/validation-record.md
+CR-11,Notion destination exact page not found,KM,WP01,OPEN,,
+CR-12,verify CI identity and publication authorization separation,Security,WP08,OPEN,,adr/ADR-009.md

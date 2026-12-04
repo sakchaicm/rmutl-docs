@@ -1,0 +1,12 @@
+﻿event,trigger,allowlisted_params,guard
+page_view,each approved canonical route,"doc_id,locale,doc_category,content_version,page_location",1 per route
+docs_search,finalized search interaction,"locale,result_bucket",no raw term
+search_no_results,same search with 0 matches,locale,subset of docs_search
+file_download,approved public asset link,"doc_id,asset_id,locale",no arbitrary URL
+language_switch,explicit language change,"doc_id,from_locale,to_locale",enum
+article_feedback,vote on approved article,"doc_id,locale,vote",helpful/not_helpful only
+support_click,official support link,"doc_id,locale,destination_id",allowlisted enum
+copy_link,copy canonical link,"doc_id,locale",no clipboard payload
+related_article_click,open related doc,"doc_id,target_doc_id,locale",approved IDs
+video_start,approved player start,"doc_id,media_id,locale",only approved embed
+video_complete,approved player completion,"doc_id,media_id,locale",only approved embed

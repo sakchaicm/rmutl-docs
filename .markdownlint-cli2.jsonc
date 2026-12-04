@@ -1,0 +1,5 @@
+{
+  "globs": ["README.md", "CHANGELOG.md", "guides/**/*.md", "governance/wp02/**/*.md", "content/**/*.md", "docs/**/*.md"],
+  "ignores": ["docs/.vitepress/dist/**", "governance/wp02/evidence/**"],
+  "config": { "MD013": false }
+}

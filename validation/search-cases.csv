@@ -1,0 +1,31 @@
+﻿id,query,expected_source_candidate,status
+SQ01,ลืมรหัสผ่าน,H006,NOT_RUN
+SQ02,สมัครบัญชี,H005,NOT_RUN
+SQ03,เปลี่ยนรหัส,H016,NOT_RUN
+SQ04,แก้เบอร์โทร,H008,NOT_RUN
+SQ05,2FA account,H016,NOT_RUN
+SQ06,Microsoft MFA,A031,NOT_RUN
+SQ07,VPN Windows,A043,NOT_RUN
+SQ08,FortiClient android,A040,NOT_RUN
+SQ09,VPN iOS,A041,NOT_RUN
+SQ10,VPN Mac,A042,NOT_RUN
+SQ11,เน็ตมือถือ Android,A018,NOT_RUN
+SQ12,wifi iphone,A019,NOT_RUN
+SQ13,eduroam,A027,NOT_RUN
+SQ14,LAN,A030,NOT_RUN
+SQ15,MAC address printer,A039,NOT_RUN
+SQ16,เซ็น pdf,H018,NOT_RUN
+SQ17,ตรวจลายเซ็น,H019,NOT_RUN
+SQ18,TUC CA,H014,NOT_RUN
+SQ19,เตรียมลงนาม,H017,NOT_RUN
+SQ20,Adobe Mac,H010,NOT_RUN
+SQ21,Adobe Windows,A036,NOT_RUN
+SQ22,ถอน Adobe,H011,NOT_RUN
+SQ23,office2021 ลงไม่ได้,H009,NOT_RUN
+SQ24,อีเมลมหาลัย,A054,NOT_RUN
+SQ25,LINE แจ้งเตือน,H015,NOT_RUN
+SQ26,TestFlight,H003,NOT_RUN
+SQ27,ระบบเจ้าหนี้,A045,NOT_RUN
+SQ28,งบประมาณ ERP,A051,NOT_RUN
+SQ29,MATLAB,A037,NOT_RUN
+SQ30,Autodesk education,A059,NOT_RUN

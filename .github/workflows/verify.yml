@@ -1,0 +1,32 @@
+name: Verify DOCS
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version-file: .node-version
+      - name: Install pinned pnpm and dependencies
+        run: |
+          npm install --global corepack@0.36.0
+          corepack enable
+          pnpm install --frozen-lockfile
+      - name: Audit dependency advisories
+        run: pnpm audit --audit-level moderate
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Verify publication gate and site
+        run: pnpm verify

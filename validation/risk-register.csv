@@ -1,0 +1,9 @@
+﻿id,risk,initial_priority,mitigation,correction_id,status
+RK01,Stale instructions,High,owner verified steps/expiry,CR-04,OPEN
+RK02,Restricted content leak,High,separate repo/allowlist/artifact scan,CR-06,OPEN
+RK03,PII in screenshots or analytics,High,"redaction, opt-in, enum events",CR-08,OPEN
+RK04,Vendor terms or domain conflict,High,"procurement, DNS authorization",CR-09,OPEN
+RK05,Thai search poor results,Medium,"30 query lab, alternate ADR",CR-07,OPEN
+RK06,Unauthorized content redistribution,High,rights gate,CR-05,OPEN
+RK07,Dependency compromise,High,"lockfile, SHA pins, scans",CR-12,OPEN
+RK08,No restore evidence,High,rollback and offline restore,CR-10,OPEN

@@ -1,0 +1,2 @@
+# Signed content is stored and verified byte-for-byte.
+content/approved/** -text

@@ -1,0 +1,7 @@
+﻿id,members,relation,action,status
+DUP-01,A002 (two placements),same listing link; different OS label,verify actual package; never redistribute,OPEN
+DUP-02,A026 (two placements),same listing link,one reference,OPEN
+DUP-03,A035;H010,same exact article URL,one canonical source H010,CONFIRMED_LINK_ONLY
+DUP-04,H013;H018,similar signing topic,compare versions/owner decide,OPEN
+DUP-05,A043;A044,Windows VPN variants,verify protocol; do not auto merge,OPEN
+DUP-06,A031;H016,related MFA but distinct identity scope,separate Microsoft MFA vs Account 2FA,OPEN

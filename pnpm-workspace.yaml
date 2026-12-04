@@ -1,0 +1,7 @@
+allowBuilds:
+  esbuild: false
+  sharp: false
+minimumReleaseAgeStrict: true
+overrides:
+  vitepress>vite: 6.4.6
+  katex: 0.18.2

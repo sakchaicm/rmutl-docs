@@ -1,0 +1,15 @@
+node scripts/site.ts dev
+GET / -> 200
+GET permitted catalog client module -> 200
+GET project status outside dev allowlist -> 403
+Publication staging: E:\rmutl-docs\.work\site-FTDo4M\source
+Simulated Vercel production: build blocked as expected
+Simulated Vercel preview: build blocked as expected
+node scripts/site.ts dev
+GET / -> 200
+GET permitted catalog and theme -> 200, 200
+GET project status outside dev allowlist -> 403
+node scripts/site.ts preview
+GET / -> 200
+Knowledge index: 0 articles
+GET unknown asset -> 404

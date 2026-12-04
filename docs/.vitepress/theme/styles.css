@@ -1,0 +1,39 @@
+:root {
+  --vp-font-family-base: "Inter", "Noto Sans Thai", Tahoma, system-ui, sans-serif;
+  --vp-c-brand-1: #61402e;
+  --vp-c-brand-2: #744f39;
+  --vp-c-brand-3: #61402e;
+  --catalog-surface: #f7f5f2;
+}
+.dark {
+  --vp-c-brand-1: #e6bc78;
+  --vp-c-brand-2: #f5d59d;
+  --vp-c-brand-3: #d4aa68;
+  --catalog-surface: #222225;
+}
+
+.catalog { margin: 0 auto; max-width: 75rem; padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem); }
+.catalog h1 { max-width: 26ch; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.28; }
+.catalog h2 { font-size: 1.35rem; font-weight: 650; margin-block: 2.5rem 1rem; }
+.catalog-intro p { color: var(--vp-c-text-2); margin-top: .7rem; font-size: 1.05rem; }
+.categories { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); padding: 0; list-style: none; }
+.categories a {
+  display: flex; justify-content: space-between; gap: .6rem; height: 100%;
+  padding: 1rem; background: var(--catalog-surface); border: 1px solid var(--vp-c-divider);
+  border-radius: .5rem; color: var(--vp-c-text-1);
+}
+.categories a:hover { border-color: var(--vp-c-brand-1); }
+.categories a:focus-visible, .breadcrumb a:focus-visible, .article-details a:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1); outline-offset: 4px;
+}
+/* Keep the visible search label aligned with its accessible name. */
+.DocSearch-Button .DocSearch-Button-Keys { display: none; }
+.breadcrumb a, .article-details a { color: var(--vp-c-brand-1); text-decoration: underline; }
+.breadcrumb { margin-bottom: 1rem; }
+.article-details { border-top: 1px solid var(--vp-c-divider); margin-block: 2rem; padding-top: 1rem; }
+.article-details dl { display: flex; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.article-details dt { color: var(--vp-c-text-2); }
+@media print {
+  .VPNav, .VPSidebar, .VPDocAside, .VPDocFooter { display: none !important; }
+  .VPDoc .content { padding: 0 !important; }
+}

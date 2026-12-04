@@ -1,0 +1,4 @@
+﻿source_id,url,scope,result,limitations
+SRC-01,https://arit.rmutl.ac.th/page/how-to,main manual listing,OPENED,60 distinct link identifiers; 62 placements; exclude 3 unlabelled images and footer
+SRC-02,https://help.rmutl.ac.th/knowledgebase.php,"root + categories 4,5,6,7",OPENED,14 article IDs opened; no private tickets
+SRC-03,https://docs.rmutl.ac.th,target domain,ACCESS_FAILED,not proof of DNS absence
