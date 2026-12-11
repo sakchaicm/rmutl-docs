@@ -9,6 +9,15 @@ DOCS-WP02 VitePress Foundation v1.0 · 4 ธันวาคม 2569 · **Product
 - [แผน WP02](governance/wp02/implementation-plan.md) และ [ส่งต่องาน WP03](governance/wp02/wp03-handoff.md)
 - [สถานะโครงการ](PROJECT-STATUS.md) และ [หลักฐานการตรวจ](governance/wp02/validation-record.md)
 
+## สถาปัตยกรรมระบบ
+
+ไดอะแกรมแสดงเส้นทางตั้งแต่การตรวจลายเซ็นเอกสารและสร้างเว็บด้วย VitePress จนถึงการเปิดเว็บผ่าน local preview ด้วย Node.js
+GitHub Actions ใช้ตรวจ build และ Vercel มีการตั้งค่าสำหรับ preview ที่ได้รับอนุญาต
+
+![สถาปัตยกรรม RMUTL Docs ตั้งแต่ตรวจเอกสารและสร้างเว็บ static จนถึงเบราว์เซอร์](diagrams/rmutl-docs-system-architecture.png)
+
+[เปิดไดอะแกรม HTML แบบออฟไลน์](diagrams/rmutl-docs-system-architecture.html) · [ดาวน์โหลด PNG](diagrams/rmutl-docs-system-architecture.png) · [เอกสารสถาปัตยกรรม](ARCHITECTURE.md)
+
 ## เอกสารออกแบบ DOCS-WP01
 
 - [CONTEXT](CONTEXT.md) • [AGENTS](AGENTS.md) • [PROJECT-STATUS](PROJECT-STATUS.md)
