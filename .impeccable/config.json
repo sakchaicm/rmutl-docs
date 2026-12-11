@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "files": [
+          "diagrams/rmutl-docs-system-architecture.html"
+        ],
+        "createdAt": "2026-12-11T06:46:30.501Z",
+        "reason": "Agent: Geist is the embedded display face supplied by the requested stack-diagram template and preserves this offline diagram's existing typography."
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "diagrams/rmutl-docs-system-architecture.html"
+        ],
+        "createdAt": "2026-12-11T06:46:30.606Z",
+        "reason": "Agent: The grid sits on the SVG architecture diagram canvas, with orthogonal connectors aligned on a shared coordinate system."
+      }
+    ]
+  }
+}
