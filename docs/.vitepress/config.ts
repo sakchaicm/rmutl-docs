@@ -44,13 +44,22 @@ function theme(lang: Language): DefaultTheme.Config {
     langMenuLabel: th ? 'ภาษา' : 'Language',
     skipToContentLabel: th ? 'ข้ามไปยังเนื้อหา' : 'Skip to content',
     docFooter: { prev: th ? 'ก่อนหน้า' : 'Previous', next: th ? 'ถัดไป' : 'Next' },
-    footer: { copyright: th ? 'มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา' : 'Rajamangala University of Technology Lanna' },
+    footer: {
+      message: th ? 'มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา' : 'Rajamangala University of Technology Lanna',
+      copyright: th ? '© 2569 RMUTL Docs' : '© 2026 RMUTL Docs',
+    },
   }
 }
 
 export default defineConfig({
   title: 'RMUTL Docs',
   description: 'ศูนย์คู่มือและคลังความรู้ มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา',
+  head: [
+    ['link', { rel: 'icon', href: '/favicon.ico', sizes: '48x48' }],
+    ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
+    ['meta', { name: 'theme-color', content: '#6b3f17' }],
+  ],
   srcDir: join(run, 'source'),
   outDir: join(run, 'dist'),
   cacheDir: join(run, 'cache'),
@@ -110,7 +119,7 @@ export default defineConfig({
         locales: {
           root: {
             translations: {
-              button: { buttonText: 'ค้นหา', buttonAriaLabel: 'ค้นหา' },
+              button: { buttonText: 'ค้นหาเอกสาร', buttonAriaLabel: 'ค้นหาเอกสาร' },
               modal: {
                 displayDetails: 'แสดงรายละเอียด', resetButtonTitle: 'ล้างคำค้น', backButtonTitle: 'ย้อนกลับ',
                 noResultsText: 'ไม่พบผลการค้นหา',

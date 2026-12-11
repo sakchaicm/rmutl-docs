@@ -1,38 +1,230 @@
+/* Tokens from the RMUTL Docs Design System (light). */
 :root {
-  --vp-font-family-base: "Inter", "Noto Sans Thai", Tahoma, system-ui, sans-serif;
-  --vp-c-brand-1: #61402e;
-  --vp-c-brand-2: #744f39;
-  --vp-c-brand-3: #61402e;
-  --catalog-surface: #f7f5f2;
+  /* Font pairing of ARIT NET 11: Latin and digits from Inter, Thai from Noto Sans Thai; headings in Anuphan. */
+  --vp-font-family-base: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+  --docs-font-display: "Anuphan", "Noto Sans Thai", system-ui, sans-serif;
+  --vp-font-family-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f8f6f3;
+  --vp-c-bg-soft: #f8f6f3;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-text-1: #2a211a;
+  --vp-c-text-2: #5c5147;
+  --vp-c-text-3: #6f6459;
+  --vp-c-divider: #ece6dd;
+  --vp-c-gutter: #ece6dd;
+  --vp-c-border: #e4ddd3;
+  --vp-c-brand-1: #7a4a1e;
+  --vp-c-brand-2: #92602c;
+  --vp-c-brand-3: #6b3f17;
+  --vp-c-brand-soft: #f4eadc;
+  --docs-surface: #f8f6f3;
+  --docs-surface-sunken: #f1ede7;
+  --docs-control-border: #8f8475;
+  --docs-accent: #c8962e;
+  --docs-accent-soft: #faf1dc;
+  --docs-primary-bg: #6b3f17;
+  --docs-primary-text: #ffffff;
+  --docs-focus: #1f5fbf;
+  --docs-code-text: #5a3a1a;
 }
+/* Dark tokens. */
 .dark {
-  --vp-c-brand-1: #e6bc78;
-  --vp-c-brand-2: #f5d59d;
-  --vp-c-brand-3: #d4aa68;
-  --catalog-surface: #222225;
+  --vp-c-bg: #1a1613;
+  --vp-c-bg-alt: #14110f;
+  --vp-c-bg-soft: #221d19;
+  --vp-c-bg-elv: #221d19;
+  --vp-c-text-1: #f2ece4;
+  --vp-c-text-2: #c2b8ab;
+  --vp-c-text-3: #9a8f82;
+  --vp-c-divider: #2e2822;
+  --vp-c-gutter: #2e2822;
+  --vp-c-border: #3d352d;
+  --vp-c-brand-1: #e0b36a;
+  --vp-c-brand-2: #ecc689;
+  --vp-c-brand-3: #d9a441;
+  --vp-c-brand-soft: #3a2c18;
+  --vp-button-brand-text: #1a1613;
+  --vp-button-brand-hover-text: #1a1613;
+  --vp-button-brand-active-text: #1a1613;
+  --docs-surface: #221d19;
+  --docs-surface-sunken: #14110f;
+  --docs-control-border: #7d7265;
+  --docs-accent: #9a6a35;
+  --docs-accent-soft: #2f2414;
+  --docs-primary-bg: #d9a441;
+  --docs-primary-text: #1a1613;
+  --docs-focus: #8fb8ff;
+  --docs-code-text: #e6c592;
+}
+/* Design-mapped VitePress variables, shared by both modes. */
+:root {
+  --vp-sidebar-bg-color: var(--docs-surface-sunken);
+  --vp-code-color: var(--docs-code-text);
+  --vp-code-bg: var(--docs-surface);
+  --vp-code-block-bg: var(--docs-surface-sunken);
 }
 
-.catalog { margin: 0 auto; max-width: 75rem; padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem); }
-.catalog h1 { max-width: 26ch; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.28; }
-.catalog h2 { font-size: 1.35rem; font-weight: 650; margin-block: 2.5rem 1rem; }
-.catalog-intro p { color: var(--vp-c-text-2); margin-top: .7rem; font-size: 1.05rem; }
-.categories { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); padding: 0; list-style: none; }
-.categories a {
-  display: flex; justify-content: space-between; gap: .6rem; height: 100%;
-  padding: 1rem; background: var(--catalog-surface); border: 1px solid var(--vp-c-divider);
-  border-radius: .5rem; color: var(--vp-c-text-1);
+/* Site mark: light uses brown page and gold fold; dark switches to the gold variant. */
+.brand-mark { flex: none; margin-right: .5rem; }
+.brand-mark-page { fill: #6b3f17; }
+.brand-mark-fold { fill: #c8962e; }
+.brand-mark-letter { fill: #ffffff; }
+.dark .brand-mark-page { fill: #d9a441; }
+.dark .brand-mark-fold { fill: #9a6a35; }
+.dark .brand-mark-letter { fill: #1a1613; }
+
+/* Site header */
+.VPNavBar.home { background-color: var(--vp-c-bg); border-bottom: 1px solid var(--vp-c-divider); }
+.VPNavBarMenuLink.active { box-shadow: inset 0 -2px 0 var(--vp-c-brand-1); }
+@media (min-width: 768px) {
+  .VPNav .VPNavBarSearch .DocSearch-Button {
+    height: 44px; padding: 0 12px; border-radius: 8px;
+    background: var(--docs-surface); border: 1px solid var(--docs-control-border);
+  }
 }
-.categories a:hover { border-color: var(--vp-c-brand-1); }
-.categories a:focus-visible, .breadcrumb a:focus-visible, .article-details a:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1); outline-offset: 4px;
+@media (min-width: 960px) {
+  /* The design gives search a wide field beside the site title. */
+  .VPNavBar .content-body { gap: 0; }
+  .VPNavBarSearch { flex-grow: 1; }
+  .VPNavBarSearch .DocSearch-Button { width: 100%; max-width: 20rem; justify-content: flex-start; }
 }
 /* Keep the visible search label aligned with its accessible name. */
 .DocSearch-Button .DocSearch-Button-Keys { display: none; }
+
+/* Home */
+.VPHome { margin-bottom: 0 !important; }
+.catalog { margin: 0 auto; max-width: 72rem; padding: 0 1.5rem 3rem; color: var(--vp-c-text-1); }
+.catalog ul { margin: 0; padding: 0; list-style: none; }
+.catalog a { text-decoration: none; }
+.catalog a:focus-visible, .breadcrumb a:focus-visible, .article-details a:focus-visible {
+  outline: 2px solid var(--docs-focus); outline-offset: 2px;
+}
+
+.home-hero { padding-block: 3rem; }
+.home-brand, .home-hero h1 { font-size: 2rem; line-height: 2.75rem; font-weight: 700; }
+/* Display headings (H1–H4 in ARIT NET 11's scale) use Anuphan; smaller titles stay in the body font. */
+.home-brand, .home-hero h1, .home-section > h2, .home-help h2,
+.vp-doc h1, .vp-doc h2, .vp-doc h3, .vp-doc h4 { font-family: var(--docs-font-display); letter-spacing: 0; }
+.home-brand { color: var(--vp-c-brand-1); }
+.home-rule { width: 4rem; height: .25rem; margin-block: 1.5rem; border-radius: .25rem; background: var(--docs-accent); }
+.home-lead { max-width: 35rem; font-size: 1.25rem; line-height: 2.125rem; color: var(--vp-c-text-2); }
+.home-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.home-button {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: .25rem 1.375rem;
+  border: 1px solid var(--docs-control-border); border-radius: 1.375rem;
+  background: var(--docs-surface); color: var(--vp-c-text-1);
+  font-size: .875rem; line-height: 1.5rem; font-weight: 500;
+  transition: border-color .15s, background-color .15s;
+}
+.home-button:hover { border-color: var(--vp-c-brand-1); }
+.home-button.primary { border-color: var(--docs-primary-bg); background: var(--docs-primary-bg); color: var(--docs-primary-text); }
+.home-button.primary:hover { border-color: var(--vp-c-brand-2); background: var(--vp-c-brand-2); }
+
+.shortcuts, .categories { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.shortcuts a, .categories a {
+  display: block; height: 100%; border: 1px solid var(--vp-c-border); border-radius: .75rem;
+  color: var(--vp-c-text-1); transition: border-color .15s;
+}
+.shortcuts a:hover, .categories a:hover { border-color: var(--vp-c-brand-1); }
+.shortcuts a { padding: 1.5rem; background: var(--docs-surface); }
+.shortcut-icon {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: 1rem;
+  border-radius: .5rem; background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1);
+}
+.shortcuts h2 { margin-bottom: .25rem; font-size: 1rem; line-height: 1.75rem; font-weight: 600; }
+.shortcuts p { margin-bottom: .75rem; font-size: .875rem; line-height: 1.5rem; color: var(--vp-c-text-2); }
+.shortcut-more { font-size: .875rem; line-height: 1.5rem; font-weight: 500; color: var(--vp-c-brand-1); }
+
+.home-section { padding-top: 3rem; }
+.home-section > h2 {
+  margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 1.5rem; line-height: 2.25rem; font-weight: 600; scroll-margin-top: 5.5rem;
+}
+.categories a { padding: 1rem 1.25rem; }
+.categories h3 { font-size: 1rem; line-height: 1.75rem; font-weight: 600; color: var(--vp-c-brand-1); }
+.category-count { font-size: .75rem; line-height: 1.25rem; font-weight: 500; color: var(--vp-c-text-3); }
+
+.home-help {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+  margin-top: 3rem; padding: 1.5rem; border-radius: .75rem; background: var(--docs-accent-soft);
+}
+.home-help h2 { margin-bottom: .25rem; font-size: 1.25rem; line-height: 2rem; font-weight: 600; }
+.home-help p { font-size: .875rem; line-height: 1.5rem; }
+
+@media (min-width: 960px) {
+  .catalog { padding: 0 2rem 4rem; }
+  .home-hero { padding-block: 4rem; }
+  .home-brand, .home-hero h1 { font-size: 3rem; line-height: 3.75rem; }
+  .home-section { padding-top: 4rem; }
+  .home-help { margin-top: 4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-button, .shortcuts a, .categories a { transition: none; }
+}
+
+/* Site footer */
+.VPFooter { background-color: var(--docs-surface-sunken) !important; border-top-color: var(--vp-c-divider) !important; }
+
+/* Articles */
 .breadcrumb a, .article-details a { color: var(--vp-c-brand-1); text-decoration: underline; }
 .breadcrumb { margin-bottom: 1rem; }
 .article-details { border-top: 1px solid var(--vp-c-divider); margin-block: 2rem; padding-top: 1rem; }
 .article-details dl { display: flex; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .article-details dt { color: var(--vp-c-text-2); }
+
+/* Document page: sidebar */
+.VPSidebar { border-right: 1px solid var(--vp-c-divider); }
+.VPSidebarItem.level-0 > .item .text { font-weight: 600; color: var(--vp-c-text-1); }
+.VPSidebarItem.level-1 .text { color: var(--vp-c-text-2); }
+.VPSidebarItem.level-1 > .item { margin-inline: -.75rem; padding-inline: .75rem; border-radius: .25rem; }
+.VPSidebarItem.level-1.is-active > .item { background: var(--vp-c-brand-soft); }
+.VPSidebarItem.level-1.is-active > .item .text { color: var(--vp-c-brand-1); font-weight: 600; }
+.VPSidebarItem.level-1 > .item > .indicator { display: none; }
+.VPSidebar .group + .group { border-top-color: var(--vp-c-border); }
+
+/* Document page: content */
+.vp-doc { line-height: 1.875; }
+.vp-doc h1 { font-size: 2rem; line-height: 2.75rem; font-weight: 600; letter-spacing: 0; }
+.vp-doc h2 { font-size: 1.5rem; line-height: 2.25rem; font-weight: 600; letter-spacing: 0; }
+.vp-doc h3 { margin: 2rem 0 .5rem; font-size: 1.25rem; line-height: 2rem; font-weight: 600; letter-spacing: 0; }
+.vp-doc p, .vp-doc li { line-height: 1.875rem; }
+.vp-doc :not(pre) > code { padding: 3px 6px; border-radius: .25rem; }
+.vp-doc div[class*='language-'] { border: 1px solid var(--vp-c-border); border-radius: .5rem; }
+@media (min-width: 640px) {
+  .vp-doc div[class*='language-'] { border-radius: .5rem; }
+}
+
+/* Content cannot use ::: containers (publication allowlist), so blockquotes carry the design's note box. */
+.vp-doc blockquote {
+  margin: 1rem 0; padding: 1rem; border: 0; border-radius: .5rem;
+  background: var(--docs-surface); color: var(--vp-c-text-1); font-size: .875rem;
+}
+.vp-doc blockquote > p { font-size: .875rem; line-height: 1.5rem; color: inherit; }
+
+.vp-doc table {
+  border: 1px solid var(--vp-c-divider); border-collapse: separate; border-spacing: 0;
+  border-radius: .5rem; font-size: .875rem; line-height: 1.5rem;
+}
+.vp-doc tr { border-top: 0; }
+.vp-doc tr:nth-child(2n) { background-color: transparent; }
+.vp-doc th, .vp-doc td { padding: .5rem 1rem; border: 0; border-bottom: 1px solid var(--vp-c-divider); }
+.vp-doc th + th, .vp-doc td + td, .vp-doc th + td { border-left: 1px solid var(--vp-c-divider); }
+.vp-doc thead th { background: var(--docs-surface); color: var(--vp-c-text-1); font-weight: 600; text-align: left; }
+.vp-doc tbody tr:last-child > * { border-bottom: 0; }
+/* Full width as designed; narrow screens keep VitePress's scrollable block. */
+@media (min-width: 640px) {
+  .vp-doc table { display: table; width: 100%; }
+}
+
+/* Document page: outline and pager */
+.VPDocAsideOutline .outline-title { font-size: .875rem; font-weight: 600; color: var(--vp-c-text-1); }
+.VPDocAsideOutline .outline-link { color: var(--vp-c-text-2); line-height: 1.75rem; }
+.VPDocAsideOutline .outline-link.active { color: var(--vp-c-brand-1); font-weight: 500; }
+.VPDocFooter .pager-link { border-color: var(--vp-c-border); border-radius: .75rem; }
+.VPDocFooter .pager-link:hover { border-color: var(--vp-c-brand-1); }
+.VPDocFooter .pager-link .desc { font-size: .75rem; line-height: 1.25rem; color: var(--vp-c-text-3); }
+.VPDocFooter .pager-link .title { font-size: .875rem; line-height: 1.5rem; font-weight: 500; }
 @media print {
   .VPNav, .VPSidebar, .VPDocAside, .VPDocFooter { display: none !important; }
   .VPDoc .content { padding: 0 !important; }

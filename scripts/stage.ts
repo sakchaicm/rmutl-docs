@@ -1,7 +1,11 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { categories, locales, localizedPath, origin } from './catalog.ts'
 import type { Publication, PublishedArticle } from './publication.ts'
+
+// Site brand files from the design canvas (Logo & Favicon page). Audit admits exactly these, byte for byte.
+export const brandDirectory = join(import.meta.dirname, '../docs/.vitepress/theme/brand')
+export const brandFiles = ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png'] as const
 
 export function knowledgeIndex(articles: PublishedArticle[]) {
   return {
@@ -90,6 +94,7 @@ export function stageSite(run: string, publication: Publication) {
   }
 
   for (const [name, bytes] of publication.assets) write('public/media/' + name, bytes)
+  for (const name of brandFiles) write('public/' + name, readFileSync(join(brandDirectory, name)))
   write('public/knowledge-index.json', JSON.stringify(knowledgeIndex(publication.articles), null, 2) + '\n')
   write('public/sitemap.xml', sitemap(publication.articles))
 }

@@ -27,6 +27,11 @@ it('scans generated JS bundles for prohibited markers', () => {
     { 'assets/app.Ab12_cdX.js': digest(script) })).toThrow(/prohibited/i)
 })
 
+it('admits brand files only when they match the source bytes', () => {
+  writeFileSync(join(path, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>')
+  expect(() => auditSite(path, { articles: [], assets: new Map() })).toThrow(/brand file differs/i)
+})
+
 it('rejects a hashed-looking bundle omitted by Rollup', () => {
   writeFileSync(join(path, 'assets', 'extra.Ab12_cdX.js'), 'export {}')
   expect(() => auditSite(path, { articles: [], assets: new Map() }, [], {})).toThrow(/unexpected artifact/i)

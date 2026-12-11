@@ -42,3 +42,13 @@ WP02 เลือก VitePress stable 1.6.4 กับ Vite 6.4.6 ที่ pin �
 CR-06 คง OPEN รอ Platform ลงผลตรวจรับใน repo และ CR-12 รอการยืนยัน CI identity กับผู้ดูแล Registry
 OD-01 ถึง OD-06 คง PENDING เอกสารต้นทางทั้งหมดใน inventory ยัง HOLD
 ผล axe เป็น automated lab coverage หน้าแรก ส่วน keyboard, screen reader, brand และ WCAG acceptance อยู่ใน WP03/WP09
+
+## ปรับธีมตามแบบ Design canvas (2026-12-11)
+
+แบบอ้างอิงคือ Design canvas "RMUTL Docs — หน้า Home" ซึ่งยังเป็น design candidate ที่รอ signed review; DOCS-R09 คง design_status PROPOSED
+ตรวจแบบสว่าง มืด และมือถือ 375 px ด้วยชุดบทความสังเคราะห์ใน browser lab แล้ว `markdownlint`, `vue-tsc`, unit 14 รายการ, validate, build, audit และ e2e 4 รายการ (รวม axe หน้าแรก) ผ่าน
+e2e รันกับ Edge ของเครื่องผ่าน `DOCS_E2E_CHANNEL=msedge` เพราะยังไม่ได้ติดตั้ง browser ของ Playwright
+กล่อง tip/warning/danger ในแบบต้องใช้ `:::` container ซึ่ง publication allowlist ปฏิเสธ (ADR-009) จึงยังไม่เปิดใช้; ตราสัญลักษณ์รอ owner อนุมัติ asset
+ฟอนต์ใช้ชุดเดียวกับ ARIT NET 11 (`E:/arit-net-11` TYPOGRAPHY.md): `@fontsource-variable/anuphan` 5.3.0 สำหรับหัวข้อ, `@fontsource-variable/noto-sans-thai` 5.3.0 สำหรับอักษรไทย และ Inter จาก VitePress สำหรับละตินและตัวเลข; IBM Plex Mono 5.2.7 สำหรับโค้ด ทั้งหมด pin ใน lockfile (SIL OFL 1.1) เฉพาะ woff2; audit ผ่านและ build ไม่มีการอ้าง Google Fonts; การใช้ฟอนต์ยังเป็น PROPOSED รอ owner รับรองตาม design/06-ui-ux.md
+ตรา RMUTL Docs จาก Design canvas หน้า Logo & Favicon (ตัวเลือก C) เป็นตราของเว็บ ไม่ใช่ตรามหาวิทยาลัย; header ใช้ inline SVG ส่วน `favicon.svg`, `favicon.ico` และ `apple-touch-icon.png` อยู่ใน `docs/.vitepress/theme/brand/` และ audit ยอมรับเฉพาะไฟล์ที่ตรงกับต้นฉบับ (unit test ใหม่ตรวจไฟล์ถูกแก้)
+ICO render จาก SVG ด้วย Edge และไอคอน 180 ย่อจากไฟล์ 192 ของแบบ; ภาพแชร์ OG และ web manifest ยังไม่ได้เพิ่ม; การใช้ตรายังเป็น PROPOSED รอ owner รับรอง
