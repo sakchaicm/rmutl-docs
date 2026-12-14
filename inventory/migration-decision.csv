@@ -59,10 +59,10 @@ A057,REVIEW,owner and rights review; verify current procedure; redact; QA,HOLD
 A058,ARCHIVE,owner and rights review; verify current procedure; redact; QA,HOLD
 A059,UPDATE,owner and rights review; verify current procedure; redact; QA,HOLD
 A060,REFERENCE,owner and rights review; verify current procedure; redact; QA,HOLD
-H005,MIGRATE,owner and rights review; verify current procedure; redact; QA,HOLD
-H006,MIGRATE,owner and rights review; verify current procedure; redact; QA,HOLD
-H016,MIGRATE,owner and rights review; verify current procedure; redact; QA,HOLD
-H008,MIGRATE,owner and rights review; verify current procedure; redact; QA,HOLD
+H005,MIGRATE,owner and rights review; verify current procedure; redact; QA,APPROVED
+H006,MIGRATE,owner and rights review; verify current procedure; redact; QA,APPROVED
+H016,MIGRATE,owner and rights review; verify current procedure; redact; QA,APPROVED
+H008,MIGRATE,owner and rights review; verify current procedure; redact; QA,APPROVED
 H003,REVIEW,owner and rights review; verify current procedure; redact; QA,HOLD
 H015,MIGRATE,owner and rights review; verify current procedure; redact; QA,HOLD
 H017,MIGRATE,owner and rights review; verify current procedure; redact; QA,HOLD

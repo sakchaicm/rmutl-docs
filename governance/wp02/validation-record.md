@@ -395,3 +395,10 @@ ADR-010 · OD-06 DECIDED · CR-12 CLOSED · DOCS-R10 · ผู้ดูแลโ
 DOCS-R14 / DOCS-R26 · ADR-006 · ผู้ดูแลโครงการให้ measurement ID `G-6XBB8KK6T0`; snippet ที่ได้รับใช้ URL `gtm.js?id=G-…` ซึ่งเป็นของ Google Tag Manager และไม่มีคำสั่ง `config` จึงติดตั้งด้วย `gtag/js` ตาม design/08-analytics.md แทน
 ใช้ opt-in: ไม่มี request ไป Google ก่อนยอมรับ, `page_view` แบบ manual หนึ่งครั้งต่อ route, ตัด query/fragment, ปิด Google signals และ ad personalization, ไม่ยอมรับแล้วหยุดส่งและลบคุกกี้ `_ga`; local, test และ preview ไม่โหลด GA
 ยังค้าง: OD-05 (PDPA) และ CR-08 การตรวจของ DPO, หน้าประกาศความเป็นส่วนตัว, การปิด Enhanced measurement ใน GA Admin และการตรวจใน DebugView
+
+## เผยแพร่คู่มือ RMUTL Account (2026-12-14)
+
+ADR-010 · CR-05 · DOCS-R31 · ผู้ดูแลโครงการสั่งเผยแพร่ H005, H006, H016, H008 ในฐานะนักพัฒนา
+ย้ายร่างไปไว้ที่ `content/approved/articles/` เป็น DOCS-ACC-HT-001 ถึง 004 เวอร์ชัน 1.0.0, `status: approved`, `reviewed_at: 2026-12-14`, `next_review_at: 2027-12-14`; แก้แถวประวัติเวอร์ชันจาก "ร่างแรก รอ owner ยืนยัน" เป็น "เผยแพร่ครั้งแรก"
+content-inventory: owner_approval เป็น NOT_REQUIRED และ publication เป็น APPROVED; migration-decision เป็น APPROVED; ลิงก์ภายในชี้กันเองภายในชุด ไม่มีภาพ และค้นหาข้อมูลส่วนบุคคลแล้วไม่พบ
+ยังไม่ได้ทดสอบขั้นตอนกับ account.rmutl.ac.th จริง ประเด็นในแบบเสนอตรวจ `.work/reviews/rmutl-account-owner-review.md` ยังไม่มีคำตอบ ให้ใช้เป็นรายการตรวจหลังเผยแพร่
