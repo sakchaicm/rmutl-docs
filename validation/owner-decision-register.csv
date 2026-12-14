@@ -1,7 +1,7 @@
 ﻿decision_id,subject,status,evidence
 OD-01,Scope and taxonomy,PENDING,
-OD-02,Content rights and responsible owners,PENDING,
+OD-02,Content rights and responsible owners,PENDING,governance/wp02/validation-record.md
 OD-03,Brand colors and accessibility,PENDING,
 OD-04,Cloud contract and DNS,PENDING,
 OD-05,Analytics and PDPA,PENDING,
-OD-06,Release authorization,PENDING,
+OD-06,Release authorization,DECIDED,adr/ADR-010.md

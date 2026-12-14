@@ -1,9 +1,8 @@
-import { generateKeyPairSync, sign } from 'node:crypto'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { digest, readPublication } from '../scripts/publication.ts'
+import { readPublication } from '../scripts/publication.ts'
 import { buildSite, newRun, serveSite } from '../scripts/site.ts'
-import { approvalFor, article, fixtureImage, privateMarkers } from './fixtures/publication.ts'
+import { article, fixtureImage, privateMarkers } from './fixtures/publication.ts'
 
 const run = newRun()
 const root = join(run, 'fixture-input')
@@ -28,24 +27,7 @@ writeFileSync(join(articles, 'restricted.md'), article({ visibility: 'restricted
 writeFileSync(join(assets, 'orphan.png'), privateMarkers[2])
 writeFileSync(join(assets, 'dot.png'), fixtureImage)
 
-const keys = generateKeyPairSync('ed25519')
-const signed = [
-  { ...approvalFor(thai), assets: { 'dot.png': digest(fixtureImage) } },
-  approvalFor(en, 'en', 'en.md'),
-  { ...approvalFor(second, 'th', 'thai-only.md'), doc_id: 'DOCS-NET-KB-902' },
-].map(grant => {
-  const payload = Buffer.from(JSON.stringify(grant))
-  return {
-    signer: 'test',
-    payload: payload.toString('base64url'),
-    signature: sign(null, payload, keys.privateKey).toString('base64url'),
-  }
-})
-writeFileSync(join(root, 'approvals.json'), JSON.stringify(signed))
-const publication = readPublication(root, { test: {
-  key: keys.publicKey.export({ type: 'spki', format: 'pem' }).toString(),
-  owner: 'Synthetic owner', categories: ['account', 'network'],
-} }, { mode: 'test' })
+const publication = readPublication(root)
 try {
   const { output, hashes } = await buildSite(run, publication, privateMarkers)
   const server = serveSite(output, hashes, Number(process.env.DOCS_E2E_PORT ?? '4174'))

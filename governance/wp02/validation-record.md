@@ -53,6 +53,18 @@ e2e รันกับ Edge ของเครื่องผ่าน `DOCS_E2E
 ตรา RMUTL Docs จาก Design canvas หน้า Logo & Favicon (ตัวเลือก C) เป็นตราของเว็บ ไม่ใช่ตรามหาวิทยาลัย; header ใช้ inline SVG ส่วน `favicon.svg`, `favicon.ico` และ `apple-touch-icon.png` อยู่ใน `docs/.vitepress/theme/brand/` และ audit ยอมรับเฉพาะไฟล์ที่ตรงกับต้นฉบับ (unit test ใหม่ตรวจไฟล์ถูกแก้)
 ICO render จาก SVG ด้วย Edge และไอคอน 180 ย่อจากไฟล์ 192 ของแบบ; ภาพแชร์ OG และ web manifest ยังไม่ได้เพิ่ม; การใช้ตรายังเป็น PROPOSED รอ owner รับรอง
 
+## ข้อความหน้าแรกภาษาไทย (2026-12-14)
+
+CR-10 · DOCS-R01 / DOCS-AC01 · ตรวจชื่อเว็บ หัวเรื่อง และคำอธิบายใน HTML ที่ build สำหรับหน้า `/` ตรงตามข้อความที่ผู้ใช้ระบุ
+`pnpm docs:build` และ `pnpm content:audit` ตรวจไฟล์ 112 ไฟล์ผ่าน รวมไฟล์ static, search index, knowledge index, sitemap และ bundles
+[Playwright](../../tests/e2e/site.spec.ts) บน Edge ผ่าน 5/5 รวมการนำทางและการตรวจการล้นแนวนอนของหน้าแรกที่ 320, 768 และ 1440 px ผลนี้ใช้เป็นหลักฐานบางส่วนสำหรับ DOCS-AC01
+
+## Footer (2026-12-14)
+
+CR-10 · DOCS-R09 / DOCS-AC09 · ตรวจ HTML ที่ build จาก `docs/.vitepress/config.ts` บน `/` และ `/en/` พบข้อความ `© 2027 RMUTL Docs, All right reserved. V.1.0.0` ตรงกัน
+ตรวจไฟล์ build ผ่าน 112 ไฟล์ และรัน `pnpm test:e2e` ซ้ำด้วย Edge ผ่าน 5/5 รวมการตรวจข้อความและการแสดงผลหน้าแรกทั้งสองภาษาที่ 320, 768 และ 1440 px โดยไม่มีการเลื่อนแนวนอน
+ผลจาก [Playwright](../../tests/e2e/site.spec.ts) เป็นหลักฐานเฉพาะหน้าแรกในเครื่อง สถานะตรวจรับ WP03 คงเดิม
+
 ## ร่างคู่มือหมวดลายมือชื่อดิจิทัล (2026-12-14)
 
 อ่านบทความต้นทางทั้ง 5 รายการในหมวด category=7 ของ RMUTL Help Desk แบบอ่านอย่างเดียว ไม่ login และไม่ดาวน์โหลดไฟล์แนบ ได้แก่ H013, H014, H017, H018 และ H019 (ข้อความบทความระบุปรับปรุง 2026-10-20 ยกเว้น H013 ฉบับอัปเดต 2024)
@@ -362,3 +374,18 @@ inventory, migration-decision และ owner_approval ของ A001–A012 ค
 ผู้ใช้สั่งให้ร่าง P001 "Open API getting started" ยังไม่ได้ร่าง เพราะไม่พบเอกสาร API สาธารณะของมหาวิทยาลัย; คู่มือเริ่มต้นใช้ API ต้องระบุ base URL วิธียืนยันตัวตน วิธีขอสิทธิ endpoint และข้อจำกัด ซึ่งถ้าเขียนโดยไม่มีหลักฐานจะเป็นการสร้างข้อมูลต้นทางสมมติ
 ตรวจแบบอ่านอย่างเดียว: `api.rmutl.ac.th`, `openapi.rmutl.ac.th`, `developer.rmutl.ac.th` และ `data.rmutl.ac.th` เชื่อมต่อไม่ได้; `e-service.rmutl.ac.th/api` ตอบ 404; `dev.rmutl.ac.th` เป็นหน้าแนะนำงานพัฒนาระบบสารสนเทศ สำนักวิทยบริการฯ กล่าวถึง API เฉพาะโครงการเชื่อมต่อภายใน (LINE Messaging API, API Direct Link Payment, API UApp RMUTL) ไม่มีเอกสารสำหรับนักพัฒนาภายนอก; `e-data.rmutl.ac.th` เป็นระบบศูนย์กลางข้อมูลสารสนเทศ ไม่ได้ตรวจหาเอกสาร API ในระบบ
 สิ่งที่ owner ต้องให้ก่อนร่าง P001: ยืนยันว่ามี Open API ที่เปิดให้ใช้สาธารณะ, OpenAPI specification หรือเอกสาร API, base URL, วิธีขอและยืนยันสิทธิ (API key หรือ OAuth), เงื่อนไขการใช้ข้อมูลและ rate limit, ผู้ดูแลและช่องทางติดต่อ; P001 คง NOT_AUTHORED
+
+## ชุดตรวจ pilot รอบที่ 1 (2026-12-14)
+
+CR-05 · DOCS-R06 / DOCS-R10 / DOCS-R31 · จัดทำดัชนี `.work/reviews/pilot-01-index.md` รวมร่าง 9 เรื่องในกลุ่มสำคัญตามแผน migration และแบบเสนอตรวจเพิ่ม 4 ชุด: Microsoft 365 MFA (A031), FortiClient VPN บน Windows (A043), ลายมือชื่อดิจิทัล (H017, H018, H013) และ Office 2021 (H009) พร้อม SHA-256 ของร่างและประเด็นให้ยืนยัน; แบบเสนอตรวจ RMUTL Account เดิมใช้ต่อ เพราะ SHA-256 ของร่างทั้ง 4 เรื่องยังตรงกับไฟล์ปัจจุบัน
+ร่าง DOCS-ACC-HT-005, DOCS-NET-HT-001, DOCS-DSG-HT-001 และ 002 มีลิงก์ไปบทความนอกชุด ต้องเพิ่มเข้าชุดหรือแก้ลิงก์ก่อนลงนาม
+ขอบเขตต้องยืนยัน: ผู้ขอเผยแพร่เคยขอเฉพาะ 4 เรื่องของ RMUTL Account; เจ้าของเนื้อหาของอีก 4 หมวดยังไม่มีผู้ระบุ (OD-02); สถานะ owner_approval ของทุกรายการคง PENDING/HOLD
+
+## ยกเลิกขั้นตอนลงนามและอนุมัติ (2026-12-14)
+
+ADR-010 · OD-06 DECIDED · CR-12 CLOSED · DOCS-R10 · ผู้ดูแลโครงการสั่งให้จบการอนุมัติและ deploy ที่นักพัฒนา
+ลบการตรวจลายเซ็น Ed25519, `content/manifests/` และ Production HOLD จาก `scripts/publication.ts` และ `scripts/site.ts`; schema ให้ status approved/published ต้องมีเพียง `reviewed_at`
+ปรับ unit test และ E2E fixture ให้ไม่ใช้กุญแจ เพิ่มกรณีเผยแพร่โดยไม่มี owner/reviewer, ต้องมี `reviewed_at`, source ID ที่ไม่มีใน inventory, ภาพที่ไม่มีไฟล์ และลิงก์ภายในที่ไม่มีปลายทาง
+แบบเสนอตรวจใน `.work/reviews/` ไม่จำเป็นต่อการเผยแพร่อีกต่อไป ใช้เป็นรายการตรวจของนักพัฒนาได้
+เอา header `X-Robots-Tag: noindex, nofollow` ออกจาก `vercel.json` ตามคำสั่งผู้ดูแลโครงการ เพื่อให้ search engine index เว็บ production ได้; header ความปลอดภัยอื่นคงเดิม
+เพิ่ม `robots.txt` (อนุญาตทุก crawler และชี้ไป `sitemap.xml`) และขยาย sitemap ให้รวมหน้าแรกกับหน้าหมวดทั้งสองภาษา (26 หน้า) บวกบทความที่เผยแพร่ พร้อม `lastmod` และ hreflang; artifact audit เทียบทั้งสองไฟล์กับค่าที่คาดไว้ ผ่าน unit 17 tests และ E2E 5 tests (รันบน Microsoft Edge เพราะ Chromium 1255 ของ Playwright ยังไม่ติดตั้ง)

@@ -12,6 +12,6 @@ Portable static output, no server secrets in client bundle, approved commit hash
 
 ## WP02 implementation
 
-ขั้นตอน build ตรวจ signed manifest และ schema เดิมก่อนเขียน Markdown ที่คัดข้อมูลส่วนตัวออกแล้วลง staging แยกต่อรอบ
+ขั้นตอน build เลือกเฉพาะบทความ public ที่ status เป็น approved หรือ published และตรวจ schema กับกฎ Markdown ก่อนเขียน Markdown ที่คัดข้อมูลส่วนตัวออกแล้วลง staging แยกต่อรอบ
 Rollup ส่ง manifest ของ browser bundles ให้ตัวตรวจหลัง build ตรวจ SHA-256, HTML routes, relative links, sitemap, Local Search, page chunk map และ knowledge index
 Local preview ใช้ receipt ที่เก็บนอก dist และตรวจ SHA-256 ก่อนส่งแต่ละไฟล์ ดู [ADR-009](adr/ADR-009.md)

@@ -1,5 +1,3 @@
-import { createHash } from 'node:crypto'
-
 export const privateMarkers = ['SYNTHETIC_DRAFT_NEVER_PUBLIC', 'SYNTHETIC_RESTRICTED_NEVER_PUBLIC', 'SYNTHETIC_UNAUTHORIZED_ASSET']
 export const fixtureImage = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGOo8NP+DwAEJAHxAJhfBgAAAABJRU5ErkJggg==', 'base64')
 
@@ -28,17 +26,4 @@ export function article(overrides: Record<string, unknown> = {}, body = '## аЄДа
     ...overrides,
   }
   return `---\n${JSON.stringify(metadata)}\n---\n${body}\n`
-}
-
-export function approvalFor(markdown: string, lang = 'th', file = 'th.md') {
-  return {
-    schema: 1,
-    mode: 'test',
-    file,
-    doc_id: 'DOCS-ACC-KB-901',
-    lang,
-    approval_ref: 'SYNTHETIC-REVIEW-01',
-    sha256: createHash('sha256').update(markdown).digest('hex'),
-    assets: {},
-  }
 }

@@ -16,17 +16,10 @@ const receipt = join(work, 'dist-sha256.json')
 
 function publication() {
   const content = join(root, 'content')
-  const manifests = join(content, 'manifests')
   assertPath(content, 'directory')
-  assertPath(manifests, 'directory')
-  const template = readJson(join(manifests, 'trusted-signers.json'))
-  if (!isDeepStrictEqual(template, {})) throw new Error('The repository signer template must remain empty')
-  const trusted = process.env.DOCS_TRUSTED_SIGNERS ? JSON.parse(process.env.DOCS_TRUSTED_SIGNERS) : template
   const inventory = readFileSync(join(root, 'inventory', 'content-inventory.csv'), 'utf8')
   const sourceIds = new Set([...inventory.matchAll(/^([AH][0-9]{3}),/gm)].map(match => match[1]))
-  return readPublication(join(content, 'approved'), trusted, {
-    approvalFile: join(manifests, 'approvals.json'), sourceIds,
-  })
+  return readPublication(join(content, 'approved'), { sourceIds })
 }
 
 export function newRun() {
@@ -49,7 +42,7 @@ export async function buildSite(run: string, content: Publication, markers: stri
   await build(docs, { onAfterConfigResolve(config) { config.tempDir = join(run, 'ssr') } })
   const bundles = readJson(join(run, 'rollup.json')) as Record<string, string>
   const hashes = auditSite(output, content, markers, bundles)
-  console.log('Artifact audit:', Object.keys(hashes).length, 'files;', content.articles.length, 'signed articles;', content.assets.size, 'approved assets')
+  console.log('Artifact audit:', Object.keys(hashes).length, 'files;', content.articles.length, 'published articles;', content.assets.size, 'assets')
   return { output, hashes, bundles }
 }
 
@@ -76,7 +69,7 @@ function installBuild(output: string, buildReceipt: Record<string, Record<string
 }
 
 const contentTypes: Record<string, string> = {
-  '.html': 'text/html; charset=UTF-8', '.xml': 'application/xml', '.json': 'application/json',
+  '.html': 'text/html; charset=UTF-8', '.xml': 'application/xml', '.json': 'application/json', '.txt': 'text/plain; charset=UTF-8',
   '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2',
   '.png': 'image/png', '.webp': 'image/webp',
 }
@@ -113,14 +106,10 @@ export function serveSite(directory: string, hashes: Record<string, string>, por
 
 async function main() {
   const command = process.argv[2]
-  if (process.env.VERCEL === '1' &&
-      (process.env.VERCEL_ENV !== 'preview' || process.env.DOCS_PROTECTED_PREVIEW !== '1')) {
-    throw new Error('Production HOLD: Vercel build requires an authorized protected preview')
-  }
   const content = publication()
   switch (command) {
     case 'validate':
-      console.log('Publication metadata and signatures valid:', content.articles.length, 'public articles')
+      console.log('Publication metadata valid:', content.articles.length, 'public articles')
       return
     case 'prepare': {
       const run = newRun()

@@ -15,7 +15,7 @@ BR mappings อยู่ใน Charter
 | DOCS-R07 | FR | Duplicate and legacy decision | each candidate has approved decision before publishing | WP05 |
 | DOCS-R08 | FR | Thai root and English /en/ | same doc_id paired; missing translation clear fallback | WP06 |
 | DOCS-R09 | FR | Responsive clean UI light/dark | 320/768/1440 viewport no horizontal overflow except code | WP03 |
-| DOCS-R10 | FR | Author/reviewer PR workflow | unapproved PR cannot release; CODEOWNERS and evidence | WP04 |
+| DOCS-R10 | FR | Developer PR workflow | draft or restricted content cannot release; PR passes checks (ADR-010) | WP04 |
 | DOCS-R11 | FR | Status/review/date/version | valid approved metadata displays verified review date | WP04 |
 | DOCS-R12 | FR | Review reminders and archival | due list produced; retired path mapped or 410 policy | WP04 |
 | DOCS-R13 | FR | Report issue and feedback | support link and anonymous enum feedback only | WP07 |

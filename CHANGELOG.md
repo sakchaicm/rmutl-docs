@@ -16,6 +16,14 @@
 - เพิ่มตรา RMUTL Docs (ตัวเลือก C "R บนหน้ากระดาษ" จากหน้า Logo & Favicon ใน Design canvas) ใน header ทั้งโหมดสว่างและมืด พร้อม `favicon.svg` (สลับสีตามโหมดระบบ), `favicon.ico` 16/32/48 และ `apple-touch-icon.png` 180
 - static audit รับไฟล์ตราเฉพาะ 3 ไฟล์ที่ตรงกับต้นฉบับใน `docs/.vitepress/theme/brand/` แบบ byte ต่อ byte
 
+## นักพัฒนาอนุมัติและ deploy เอง (ADR-010)
+
+- ยกเลิกการลงนาม Ed25519, approval manifest, signer registry และ Production HOLD ใน build
+- บทความ public ที่ status เป็น approved หรือ published และมี `reviewed_at` เผยแพร่ได้ทันที ไม่ต้องมี owner, reviewer หรือ approval_ref
+- คงการกันร่างและเนื้อหาจำกัด, กฎ Markdown, ตรวจลิงก์ภายใน, ตรวจภาพ และ artifact audit
+- เอา header `X-Robots-Tag: noindex, nofollow` ออกจาก `vercel.json` เพื่อให้ search engine index เว็บ production ได้
+- เพิ่ม `robots.txt` ที่ชี้ไป sitemap และขยาย `sitemap.xml` ให้มีหน้าแรก หน้าหมวดทั้งสองภาษา, `lastmod` จาก `reviewed_at` และลิงก์ hreflang ไทย/อังกฤษ; audit ตรวจทั้งสองไฟล์ทุกไบต์
+
 ## ร่างคู่มือลายมือชื่อดิจิทัล (PROPOSED)
 
 - ร่างคู่มือ HT 4 เรื่องจาก RMUTL Help Desk หมวดลายมือชื่อดิจิทัล: เตรียม Digital ID, ลงนาม PDF, ตั้งค่าความเชื่อถือ TUC-CA และตรวจสอบลายมือชื่อ/แก้ปัญหา (source H013, H014, H017, H018, H019)

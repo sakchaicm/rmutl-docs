@@ -6,8 +6,8 @@
 | --- | --- |
 | `pnpm lint` | ตรวจ Markdown ในขอบเขต WP02 |
 | `pnpm typecheck` | ตรวจ TypeScript และ Vue SFC แบบ strict |
-| `pnpm test` | รัน Vitest ตรวจ metadata, signature, asset และผล build |
-| `pnpm content:validate` | ตรวจ candidate และสิทธิ์ตาม manifest |
+| `pnpm test` | รัน Vitest ตรวจ metadata, กฎ Markdown, asset และผล build |
+| `pnpm content:validate` | ตรวจ metadata และเนื้อหาของบทความที่จะเผยแพร่ |
 | `pnpm content:prepare` | สร้าง staging ใหม่และพิมพ์ path สำหรับตรวจสอบ |
 | `pnpm docs:build` | สร้าง staging, build และ audit ก่อนแทนที่ dist |
 | `pnpm content:audit` | ตรวจ dist ที่มีอยู่เทียบกับ build receipt และ publication inputs ปัจจุบัน |
@@ -18,24 +18,21 @@
 
 - วาง Markdown ที่เข้าเกณฑ์เสนอเผยแพร่ใน `content/approved/articles/` และภาพที่อ้างถึงใน `content/approved/assets/`
 - ใช้ [metadata schema ของ WP01](../schema/metadata.schema.yaml) และ [เทมเพลต KB](../templates/kb.md) เอกสารจริงที่มาจากระบบต้นทางอ้าง `inventory_id` ของรายการเดิม
-- การอนุมัติใช้ JSON array ใน `content/manifests/approvals.json` แต่ละ envelope มี `signer`, `payload` และ `signature`
-- Payload คือ UTF-8 JSON ที่เข้ารหัส base64url มีฟิลด์ `schema: 1`, `mode: publication`, `file`, `doc_id`, `lang`, `approval_ref`, `sha256` และ `assets` ที่ map ชื่อไฟล์ไป SHA-256
-- `signature` คือ base64url ของลายเซ็น Ed25519 บน payload bytes เดิม Owner เก็บ private key และหลักฐานฉบับเต็มไว้ในพื้นที่ที่ได้รับอนุญาต
-- Build อ่าน public keys จาก `DOCS_TRUSTED_SIGNERS` ในสภาพแวดล้อมที่ดูแลแยกจาก PR ค่า JSON map signer ID ไปยัง `key` (PEM), `owner` และ `categories` (category slugs)
+- นักพัฒนาเป็นผู้อนุมัติ: ตรวจเนื้อหาแล้วตั้ง `status: approved`, `visibility: public` และ `reviewed_at` เป็นวันที่ตรวจ ไม่ต้องมี `owner`, `reviewer`, `approval_ref` หรือลายเซ็น (ADR-010)
+- Build ข้ามบทความ draft, in_review, internal และ restricted โดยไม่ออก error
+- `source_ids` ต้องมีอยู่ใน `inventory/content-inventory.csv` ลิงก์ภายในต้องชี้ถึงบทความที่เผยแพร่ในรอบเดียวกัน และภาพที่อ้างถึงต้องมีไฟล์จริงใน `content/approved/assets/`
 - เอกสารคู่แปลใช้ ID, slug และหมวดเดียวกัน ภาษาอังกฤษระบุเวอร์ชันไทยปัจจุบัน เอกสารไทยที่ขาดคู่แปลมีลิงก์ไปยังหมวดภาษาอังกฤษ
 - Markdown บทความใช้ลิงก์แบบ root-relative, anchor หรือ HTTPS ไฟล์รูปใช้ PNG/WebP ผ่าน `/media/` พร้อม alt text ฟิลด์ที่แสดงเป็นข้อความธรรมดาและรั้วโค้ดรับเฉพาะชื่อภาษา ส่วนหน้าเว็บไซต์และ component อยู่ในโค้ดที่ review แยกกัน
 
-ชุดทดสอบสร้างกุญแจชั่วคราวและใช้ mode `test` ใน fixture workspace ที่แยกจาก output สำหรับส่งมอบ
-ผู้ดูแลต้องมี owner ที่แต่งตั้งและ branch protection ก่อนนำ signer registry ไปใช้กับเอกสารจริง
+ชุดทดสอบใช้ข้อมูลสังเคราะห์ใน fixture workspace ที่แยกจาก output สำหรับส่งมอบ
 
 ## CI และ Preview
 
 GitHub Actions ใช้ checkout และ setup-node ที่ pin ด้วย commit SHA แล้วติดตั้ง frozen lockfile และรัน `pnpm verify` ภายใต้สิทธิ์ read-only
 เมื่อเชื่อม repo ให้ตั้ง required checks และ independent review ตามนโยบายโครงการ
 
-Vercel config ปิด Git deployments ค่า build ยอมรับเฉพาะ Vercel Preview ที่ตั้ง `DOCS_PROTECTED_PREVIEW=1`
-ตั้งค่านี้หลังตรวจ Deployment Protection จากบัญชีที่มีสิทธิ์ แล้วตรวจว่า request ที่ไม่ยืนยันตัวตนถูกปฏิเสธ
-ไฟล์ config มี header พื้นฐานและ noindex การยืนยัน cloud protection และ CSP สำหรับ production อยู่ใน WP08
+Vercel config ปิด Git deployments นักพัฒนา deploy เองเมื่อ `pnpm verify` ผ่าน ทั้ง Preview และ Production
+ไฟล์ config มี header พื้นฐาน ไม่ส่ง noindex เพื่อให้ search engine index เว็บ production ได้ การยืนยัน cloud protection และ CSP สำหรับ production อยู่ใน WP08
 อ้างอิง [Vercel Git Configuration](https://vercel.com/docs/project-configuration/git-configuration) และ [Deployment Protection](https://vercel.com/docs/deployment-protection)
 
 ## ตรวจและส่งมอบ ZIP

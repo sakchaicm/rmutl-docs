@@ -5,7 +5,7 @@ import ts from 'typescript'
 import { origin, shellRoutes } from './catalog.ts'
 import { assertPath, digest } from './publication.ts'
 import type { Publication } from './publication.ts'
-import { brandDirectory, brandFiles, knowledgeIndex, pageName, sitemap } from './stage.ts'
+import { brandDirectory, brandFiles, knowledgeIndex, pageName, robots, sitemap } from './stage.ts'
 
 const bundleName = /^assets\/(?:chunks\/)?(@?[a-zA-Z0-9_-]+(?:\.md)?|[a-zA-Z0-9_-]+-italic)\.[\w-]{8}(?:\.lean)?\.(?:js|css|woff2)$/
 const secretLike = /-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----|\b(?:gh[pousr]_[A-Za-z0-9_]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16})\b/u
@@ -33,7 +33,7 @@ function auditSearch(bundle: string, path: string, publication: Publication) {
   const english = path.startsWith('assets/chunks/@localSearchIndexen.')
   const routes = new Set(publication.articles.filter(article => (article.metadata.lang === 'en') === english).map(article => article.route))
   const found = new Set(Object.values(index.documentIds).map(value => value.split('#')[0]))
-  if (!isDeepStrictEqual(found, routes)) throw new Error('Local Search routes differ from signed routes: ' + path)
+  if (!isDeepStrictEqual(found, routes)) throw new Error('Local Search routes differ from published routes: ' + path)
 }
 
 function auditLinks(html: Map<string, string>, fileSet: Set<string>) {
@@ -60,7 +60,7 @@ function auditLinks(html: Map<string, string>, fileSet: Set<string>) {
 export function auditSite(root: string, publication: Publication, markers: string[] = [], bundles: Record<string, string> = {}) {
   const contentPages = [...shellRoutes, ...publication.articles.map(article => article.route)]
   const htmlPaths = new Set([...contentPages.map(route => pageName(route) + '.html'), '404.html'])
-  const fixedPaths = new Set([...htmlPaths, ...brandFiles, 'knowledge-index.json', 'sitemap.xml', 'hashmap.json', 'vp-icons.css'])
+  const fixedPaths = new Set([...htmlPaths, ...brandFiles, 'knowledge-index.json', 'sitemap.xml', 'robots.txt', 'hashmap.json', 'vp-icons.css'])
   const hashes: Record<string, string> = {}
   const html = new Map<string, string>()
   const search = new Set<string>()
@@ -92,6 +92,7 @@ export function auditSite(root: string, publication: Publication, markers: strin
           throw new Error('Unexpected knowledge index')
         }
         if (path === 'sitemap.xml' && text !== sitemap(publication.articles)) throw new Error('Unexpected sitemap')
+        if (path === 'robots.txt' && text !== robots()) throw new Error('Unexpected robots.txt')
         if (path === 'hashmap.json') {
           const map = JSON.parse(text) as Record<string, string>
           const pageKeys = contentPages.map(route => pageName(route).replaceAll('/', '_') + '.md').sort()

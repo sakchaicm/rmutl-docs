@@ -145,23 +145,9 @@ allOf:
         - published
   then:
     properties:
-      owner: &id001
-        type: string
-        minLength: 1
-      reviewer: *id001
-      approval_ref: *id001
       reviewed_at:
         type: string
         format: date
-      next_review_at:
-        type: string
-        format: date
-    anyOf:
-    - properties:
-        source_ids:
-          minItems: 1
-    - properties:
-        original_author_ref: *id001
 - if:
     properties:
       lang:

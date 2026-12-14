@@ -46,7 +46,7 @@ function theme(lang: Language): DefaultTheme.Config {
     docFooter: { prev: th ? 'ก่อนหน้า' : 'Previous', next: th ? 'ถัดไป' : 'Next' },
     footer: {
       message: th ? 'มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา' : 'Rajamangala University of Technology Lanna',
-      copyright: th ? '© 2569 RMUTL Docs' : '© 2026 RMUTL Docs',
+      copyright: '© 2027 RMUTL Docs, All right reserved. V.1.0.0',
     },
   }
 }

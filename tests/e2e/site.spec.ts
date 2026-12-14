@@ -19,7 +19,7 @@ test('Thai and English category navigation and translated article', async ({ pag
   await expect(page.locator('h1')).toContainText('Synthetic English lotus guide')
 })
 
-test('local search and public indexes use signed fixtures', async ({ page, request }) => {
+test('local search and public indexes use published fixtures', async ({ page, request }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'ค้นหา' }).click()
   await page.locator('#localsearch-input').fill('lotusguide')
@@ -36,8 +36,16 @@ test('local search and public indexes use signed fixtures', async ({ page, reque
     'https://docs.rmutl.ac.th/network/thai-only',
   ])
   const sitemap = await (await request.get('/sitemap.xml')).text()
-  expect(sitemap).toContain('/account/sample-fixture</loc>')
+  expect(sitemap).toContain('<loc>https://docs.rmutl.ac.th/account/sample-fixture</loc>')
+  expect(sitemap).toContain('<loc>https://docs.rmutl.ac.th/</loc>')
+  expect(sitemap).toContain('<loc>https://docs.rmutl.ac.th/en/network/</loc>')
+  expect(sitemap).toContain('<lastmod>2026-12-04</lastmod>')
+  expect(sitemap).toContain('hreflang="en" href="https://docs.rmutl.ac.th/en/account/sample-fixture"')
   expect(sitemap).not.toContain('restricted-fixture')
+  expect(sitemap).not.toContain('draft-fixture')
+  const robots = await request.get('/robots.txt')
+  expect(robots.headers()['content-type']).toContain('text/plain')
+  expect(await robots.text()).toContain('Sitemap: https://docs.rmutl.ac.th/sitemap.xml')
   for (const marker of privateMarkers) {
     expect(sitemap).not.toContain(marker)
     expect(JSON.stringify(knowledge)).not.toContain(marker)
@@ -56,12 +64,22 @@ test('Thai-only article offers the English category without a fictitious transla
   await expect(page).toHaveURL(/\/network\/thai-only$/)
 })
 
-test('Thai homepage fits tested viewports and passes automated WCAG AA checks', async ({ page }) => {
-  for (const width of [320, 768, 1440]) {
-    await page.setViewportSize({ width, height: 850 })
-    await page.goto('/')
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+test('Thai and English homepages show the same copyright and fit tested viewports', async ({ page }) => {
+  for (const path of ['/', '/en/']) {
+    await page.goto(path)
+    const copyright = page.locator('footer .copyright')
+    await expect(copyright).toHaveText('© 2027 RMUTL Docs, All right reserved. V.1.0.0')
+    for (const width of [320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 850 })
+      await expect(copyright).toBeVisible()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    }
   }
+})
+
+test('Thai homepage passes automated WCAG AA checks', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 850 })
+  await page.goto('/')
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
   expect(results.violations).toEqual([])
   await page.emulateMedia({ colorScheme: 'dark' })

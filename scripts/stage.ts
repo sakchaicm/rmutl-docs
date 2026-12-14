@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { categories, locales, localizedPath, origin } from './catalog.ts'
+import { categories, locales, localizedPath, origin, shellRoutes } from './catalog.ts'
+import type { Language } from './catalog.ts'
 import type { Publication, PublishedArticle } from './publication.ts'
 
 // Site brand files from the design canvas (Logo & Favicon page). Audit admits exactly these, byte for byte.
@@ -26,11 +27,38 @@ export function pageName(route: string): string {
   return route.slice(1) + (route.endsWith('/') ? 'index' : '')
 }
 
+function sitemapEntry(route: string, alternates: Partial<Record<Language, string>>, lastmod?: string | null) {
+  const lines = ['  <url>', '    <loc>' + origin + route + '</loc>']
+  if (lastmod) lines.push('    <lastmod>' + lastmod + '</lastmod>')
+  if (alternates.th && alternates.en) {
+    for (const lang of locales) {
+      lines.push('    <xhtml:link rel="alternate" hreflang="' + lang + '" href="' + origin + alternates[lang] + '"/>')
+    }
+  }
+  lines.push('  </url>')
+  return lines.join('\n')
+}
+
+// Lists every public page: homepages, category pages and published articles, with Thai/English alternates.
 export function sitemap(articles: PublishedArticle[]) {
-  const entries = articles.map(({ route }) => '  <url><loc>' + origin + route + '</loc></url>')
+  const shells = shellRoutes.map(route => {
+    const base = route.startsWith('/en/') ? route.slice(3) : route
+    return sitemapEntry(route, { th: base, en: localizedPath('en', base) })
+  })
+  const pages = articles.map(({ metadata, route }) => {
+    const alternates: Partial<Record<Language, string>> = { [metadata.lang]: route }
+    for (const other of articles) {
+      if (other.metadata.doc_id === metadata.doc_id) alternates[other.metadata.lang] = other.route
+    }
+    return sitemapEntry(route, alternates, metadata.reviewed_at)
+  })
   return ['<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...entries, '</urlset>', ''].join('\n')
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...shells, ...pages, '</urlset>', ''].join('\n')
+}
+
+export function robots() {
+  return ['User-agent: *', 'Allow: /', '', 'Sitemap: ' + origin + '/sitemap.xml', ''].join('\n')
 }
 
 function frontmatter(data: Record<string, unknown>) {
@@ -59,7 +87,7 @@ export function stageSite(run: string, publication: Publication) {
   for (const lang of locales) {
     const home = localizedPath(lang)
     write(pageName(home) + '.md', frontmatter({
-      title: lang === 'th' ? 'ศูนย์คู่มือและคลังความรู้' : 'Documentation & Knowledge Base',
+      title: lang === 'th' ? 'ศูนย์กลางคู่มือและคลังความรู้' : 'Documentation & Knowledge Base',
       search: false, layout: 'home', catalogLanguage: lang, markdownStyles: false,
     }))
     for (const category of categories) {
@@ -97,4 +125,5 @@ export function stageSite(run: string, publication: Publication) {
   for (const name of brandFiles) write('public/' + name, readFileSync(join(brandDirectory, name)))
   write('public/knowledge-index.json', JSON.stringify(knowledgeIndex(publication.articles), null, 2) + '\n')
   write('public/sitemap.xml', sitemap(publication.articles))
+  write('public/robots.txt', robots())
 }

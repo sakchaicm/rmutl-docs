@@ -10,3 +10,4 @@ All decisions PROPOSED, not owner approved.
 - [ADR-007 Versioning](ADR-007.md)
 - [ADR-008 Integration](ADR-008.md)
 - [ADR-009 WP02 publication staging and artifact audit](ADR-009.md)
+- [ADR-010 Developer approval and deployment](ADR-010.md) (ACCEPTED)

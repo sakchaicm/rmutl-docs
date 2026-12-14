@@ -1,5 +1,5 @@
 ﻿acceptance_id,requirement_id,phase,expected,evidence_required,status,evidence_ref
-DOCS-AC01,DOCS-R01,WP03,homepage/category routes render and navigation usable,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
+DOCS-AC01,DOCS-R01,WP03,homepage/category routes render and navigation usable,"authorized lab / capture logs, commit and reviewer",NOT_RUN,governance/wp02/validation-record.md
 DOCS-AC02,DOCS-R02,WP02,valid fixture builds and invalid rejected,"authorized lab / capture logs, commit and reviewer",PASS,governance/wp02/evidence/local-verify.log
 DOCS-AC03,DOCS-R03,WP03,article keyboard navigation and links tested,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
 DOCS-AC04,DOCS-R04,WP06,≥90% top-5 on frozen 30-query suite,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
