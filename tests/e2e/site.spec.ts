@@ -88,3 +88,15 @@ test('Thai homepage passes automated WCAG AA checks', async ({ page }) => {
   const darkResults = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
   expect(darkResults.violations).toEqual([])
 })
+
+test('local and preview builds load no analytics and show no consent banner', async ({ page }) => {
+  const analytics: string[] = []
+  page.on('request', request => {
+    if (/google-analytics\.com|googletagmanager\.com/.test(request.url())) analytics.push(request.url())
+  })
+  await page.goto('/')
+  await page.goto('/account/sample-fixture')
+  await expect(page.locator('.consent')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'ตั้งค่าคุกกี้วิเคราะห์' })).toHaveCount(0)
+  expect(analytics).toEqual([])
+})

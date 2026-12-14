@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
+import AnalyticsConsent from './AnalyticsConsent.vue'
 import { categories, localizedPath } from '../../../scripts/catalog.ts'
 import type { Category, Language } from '../../../scripts/catalog.ts'
 
@@ -160,6 +161,9 @@ function articleCount(slug: Category) {
           {{ thai ? (article.hasTranslation ? 'English' : 'ไปยังหมวดภาษาอังกฤษ') : 'ไทย' }}
         </a>
       </aside>
+    </template>
+    <template #layout-bottom>
+      <AnalyticsConsent />
     </template>
   </DefaultTheme.Layout>
 </template>

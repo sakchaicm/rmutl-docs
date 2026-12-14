@@ -16,6 +16,12 @@
 - เพิ่มตรา RMUTL Docs (ตัวเลือก C "R บนหน้ากระดาษ" จากหน้า Logo & Favicon ใน Design canvas) ใน header ทั้งโหมดสว่างและมืด พร้อม `favicon.svg` (สลับสีตามโหมดระบบ), `favicon.ico` 16/32/48 และ `apple-touch-icon.png` 180
 - static audit รับไฟล์ตราเฉพาะ 3 ไฟล์ที่ตรงกับต้นฉบับใน `docs/.vitepress/theme/brand/` แบบ byte ต่อ byte
 
+## Google Analytics 4
+
+- ติดตั้ง GA4 `G-6XBB8KK6T0` แบบ opt-in: แสดงแถบขอความยินยอมภาษาไทย/อังกฤษ และโหลด `gtag.js` หลังผู้ใช้ยอมรับเท่านั้น เปลี่ยนใจได้จากปุ่มท้ายหน้า
+- ส่ง `page_view` เองหนึ่งครั้งต่อหน้า ตัด query string และ fragment ปิด Google signals และ ad personalization
+- โหลดเฉพาะ production build (`VERCEL_ENV=production` หรือ `DOCS_ANALYTICS=1`); local, test และ preview ไม่โหลด
+
 ## นักพัฒนาอนุมัติและ deploy เอง (ADR-010)
 
 - ยกเลิกการลงนาม Ed25519, approval manifest, signer registry และ Production HOLD ใน build

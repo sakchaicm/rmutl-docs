@@ -389,3 +389,9 @@ ADR-010 · OD-06 DECIDED · CR-12 CLOSED · DOCS-R10 · ผู้ดูแลโ
 แบบเสนอตรวจใน `.work/reviews/` ไม่จำเป็นต่อการเผยแพร่อีกต่อไป ใช้เป็นรายการตรวจของนักพัฒนาได้
 เอา header `X-Robots-Tag: noindex, nofollow` ออกจาก `vercel.json` ตามคำสั่งผู้ดูแลโครงการ เพื่อให้ search engine index เว็บ production ได้; header ความปลอดภัยอื่นคงเดิม
 เพิ่ม `robots.txt` (อนุญาตทุก crawler และชี้ไป `sitemap.xml`) และขยาย sitemap ให้รวมหน้าแรกกับหน้าหมวดทั้งสองภาษา (26 หน้า) บวกบทความที่เผยแพร่ พร้อม `lastmod` และ hreflang; artifact audit เทียบทั้งสองไฟล์กับค่าที่คาดไว้ ผ่าน unit 17 tests และ E2E 5 tests (รันบน Microsoft Edge เพราะ Chromium 1255 ของ Playwright ยังไม่ติดตั้ง)
+
+## ติดตั้ง Google Analytics 4 (2026-12-14)
+
+DOCS-R14 / DOCS-R26 · ADR-006 · ผู้ดูแลโครงการให้ measurement ID `G-6XBB8KK6T0`; snippet ที่ได้รับใช้ URL `gtm.js?id=G-…` ซึ่งเป็นของ Google Tag Manager และไม่มีคำสั่ง `config` จึงติดตั้งด้วย `gtag/js` ตาม design/08-analytics.md แทน
+ใช้ opt-in: ไม่มี request ไป Google ก่อนยอมรับ, `page_view` แบบ manual หนึ่งครั้งต่อ route, ตัด query/fragment, ปิด Google signals และ ad personalization, ไม่ยอมรับแล้วหยุดส่งและลบคุกกี้ `_ga`; local, test และ preview ไม่โหลด GA
+ยังค้าง: OD-05 (PDPA) และ CR-08 การตรวจของ DPO, หน้าประกาศความเป็นส่วนตัว, การปิด Enhanced measurement ใน GA Admin และการตรวจใน DebugView

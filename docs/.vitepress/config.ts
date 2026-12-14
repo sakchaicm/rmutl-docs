@@ -10,6 +10,12 @@ import type { Language } from '../../scripts/catalog.ts'
 const run = process.env.DOCS_INTERNAL_STAGE
 if (!run || !isAbsolute(run)) throw new Error('Use pnpm docs:dev or pnpm docs:build to prepare the publication source')
 
+// GA4 loads only in production builds (Vercel production or DOCS_ANALYTICS=1), never in local or preview builds.
+const analyticsId = process.env.VERCEL_ENV === 'production' || process.env.DOCS_ANALYTICS === '1'
+  ? process.env.DOCS_GA_ID ?? 'G-6XBB8KK6T0'
+  : ''
+if (analyticsId && !/^G-[A-Z0-9]{4,16}$/.test(analyticsId)) throw new Error('Invalid DOCS_GA_ID')
+
 const articles = JSON.parse(readFileSync(join(run, 'articles.json'), 'utf8')) as {
   id: string; lang: Language; category: string; title: string; route: string
 }[]
@@ -73,6 +79,7 @@ export default defineConfig({
     externalLinks: { target: '_blank', rel: 'noopener noreferrer' },
   },
   vite: {
+    define: { __DOCS_GA_ID__: JSON.stringify(analyticsId) },
     build: { sourcemap: false },
     plugins: [{
       name: 'docs:dev-filesystem-boundary',

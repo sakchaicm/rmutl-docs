@@ -26,6 +26,15 @@
 
 ชุดทดสอบใช้ข้อมูลสังเคราะห์ใน fixture workspace ที่แยกจาก output สำหรับส่งมอบ
 
+## Google Analytics
+
+ติดตั้ง GA4 (`G-6XBB8KK6T0`) ตาม [design/08-analytics.md](../design/08-analytics.md) ใน `docs/.vitepress/theme/analytics.ts` และ `AnalyticsConsent.vue`
+
+- โหลดเฉพาะ build ที่ `VERCEL_ENV=production` หรือ `DOCS_ANALYTICS=1` ส่วน local, test และ Vercel Preview ไม่โหลด เปลี่ยน ID ได้ด้วย `DOCS_GA_ID`
+- ไม่ส่งข้อมูลจนกว่าผู้ใช้กด "ยอมรับ" ในแถบแจ้งการใช้คุกกี้ เปลี่ยนใจได้จากปุ่ม "ตั้งค่าคุกกี้วิเคราะห์" ท้ายหน้า เมื่อไม่ยอมรับจะหยุดส่งและลบคุกกี้ `_ga`
+- ส่ง `page_view` เองหนึ่งครั้งต่อหน้า พร้อม `locale` และ `doc_id`, `doc_category`, `content_version` ของบทความ ตัด query string และ fragment ออกจาก `page_location` และ `page_referrer` ปิด Google signals และ ad personalization
+- ใน GA Admin ต้องปิด Enhanced measurement ข้อ "Page changes based on browser history events", "Site search", "File downloads" และ "Outbound clicks" เพื่อไม่ให้นับซ้ำและไม่เก็บคำค้นหา
+
 ## CI และ Preview
 
 GitHub Actions ใช้ checkout และ setup-node ที่ pin ด้วย commit SHA แล้วติดตั้ง frozen lockfile และรัน `pnpm verify` ภายใต้สิทธิ์ read-only
