@@ -15,3 +15,70 @@
 - ใช้ชุดฟอนต์เดียวกับ ARIT NET 11: Anuphan (หัวข้อ), Inter + Noto Sans Thai (เนื้อหา) และ IBM Plex Mono (โค้ด) self-host จาก `@fontsource` ที่ pin เวอร์ชัน (SIL OFL 1.1) เฉพาะ woff2 ไม่เรียก Google Fonts; Inter มากับ VitePress
 - เพิ่มตรา RMUTL Docs (ตัวเลือก C "R บนหน้ากระดาษ" จากหน้า Logo & Favicon ใน Design canvas) ใน header ทั้งโหมดสว่างและมืด พร้อม `favicon.svg` (สลับสีตามโหมดระบบ), `favicon.ico` 16/32/48 และ `apple-touch-icon.png` 180
 - static audit รับไฟล์ตราเฉพาะ 3 ไฟล์ที่ตรงกับต้นฉบับใน `docs/.vitepress/theme/brand/` แบบ byte ต่อ byte
+
+## ร่างคู่มือลายมือชื่อดิจิทัล (PROPOSED)
+
+- ร่างคู่มือ HT 4 เรื่องจาก RMUTL Help Desk หมวดลายมือชื่อดิจิทัล: เตรียม Digital ID, ลงนาม PDF, ตั้งค่าความเชื่อถือ TUC-CA และตรวจสอบลายมือชื่อ/แก้ปัญหา (source H013, H014, H017, H018, H019)
+- ร่างอยู่ในพื้นที่ทำงานนอก Git `.work/drafts/digital-signature/` สถานะ draft; ยังไม่เข้า `content/` หรือ public build จนกว่า owner ตรวจและลงนามอนุมัติ
+
+## ร่างคู่มือ Adobe Creative Cloud (PROPOSED)
+
+- ร่างคู่มือ HT 2 เรื่องจาก RMUTL Help Desk หมวด Adobe Creative Cloud: ติดตั้ง Creative Cloud Desktop บน macOS และถอนการติดตั้งด้วย Cleaner Tool (source H010, H011)
+- ร่างอยู่ใน `.work/drafts/software/` สถานะ draft; ยังไม่เข้า `content/` หรือ public build จนกว่า owner ตรวจและลงนามอนุมัติ
+
+## ร่างคู่มือ RMUTL Account (PROPOSED)
+
+- ร่างคู่มือ HT 4 เรื่องจาก RMUTL Help Desk หมวด RMUTL Account: สมัครใช้งาน, รีเซ็ตรหัสผ่านเมื่อลืม, เปลี่ยนรหัสผ่านและเปิด 2FA, อัปเดตข้อมูลส่วนตัว (source H005, H006, H016, H008)
+- ร่างอยู่ใน `.work/drafts/account/` สถานะ draft; ยังไม่เข้า `content/` หรือ public build จนกว่า owner ตรวจและลงนามอนุมัติ
+
+## ร่างคู่มือ RMUTL Checkin และ ONE RMUTL LINE OA (PROPOSED)
+
+- ร่างคู่มือ HT 2 เรื่องจาก RMUTL Help Desk หมวดระบบสารสนเทศ: ติดตั้ง RMUTL Checkin บน iPhone ผ่าน TestFlight (source H003) และเชื่อมต่อ LINE OA ONE RMUTL เพื่อรับการแจ้งเตือน (source H015)
+- ร่างอยู่ใน `.work/drafts/systems/` และ `.work/drafts/communication/` สถานะ draft; ยังไม่เข้า `content/` หรือ public build จนกว่า owner ตรวจและลงนามอนุมัติ
+
+## ร่างคู่มือแก้ปัญหาติดตั้ง Office 2021 (PROPOSED)
+
+- ร่างคู่มือ TS จาก RMUTL Help Desk บทความ "การติดตั้ง office2021 ไม่ได้" (source H009) ตามการตัดสิน UPDATE
+- ร่างอยู่ใน `.work/drafts/software/` สถานะ draft; ยังไม่เข้า `content/` หรือ public build จนกว่า owner ตรวจและลงนามอนุมัติ
+
+## ร่างคู่มือจาก ARIT how-to (PROPOSED)
+
+- ร่างคู่มือ HT 9 เรื่องจาก PDF ใน ARIT how-to ที่ตัดสิน MIGRATE หรือ UPDATE: FortiClient VPN บน Windows, Wi-Fi @Internet-RMUTL (รวม Android, iPhone, Windows), eduroam, ยืนยันตัวตน LAN, ตรวจ MAC Address, Microsoft MFA, Adobe Creative Cloud บน Windows, Autodesk for Education และอีเมลมหาวิทยาลัยบนมือถือ (source A018, A019, A023, A027, A030, A031, A036, A039, A043, A054, A059)
+- ร่างอยู่ใน `.work/drafts/` สถานะ draft; ยังไม่เข้า `content/` หรือ public build จนกว่า owner ตรวจและลงนามอนุมัติ
+
+## ร่างคู่มือ FortiClient VPN บน Android, iOS และ macOS (PROPOSED)
+
+- ร่างคู่มือ HT 3 เรื่องจาก PDF ใน ARIT how-to ที่ยังมีสถานะ REVIEW (source A040, A041, A042); A044 เป็นไฟล์เดียวกับ A043 จึงไม่ทำร่างแยก
+- ร่างอยู่ใน `.work/drafts/network/` สถานะ draft; ยังไม่เข้า `content/` หรือ public build จนกว่า owner ตัดสินการย้ายและลงนามอนุมัติ
+
+## ร่างคู่มือ Digital Card, @IoT, IP Phone และระบบจัดการเว็บไซต์ (PROPOSED)
+
+- ร่างคู่มือ HT 4 เรื่องจาก PDF ใน ARIT how-to ที่ยังมีสถานะ REVIEW (source A014, A017, A029, A032, A033); A013 ไม่ได้ร่างและเสนอ ARCHIVE เพราะล้าสมัย
+- ร่างอยู่ใน `.work/drafts/` สถานะ draft; ยังไม่เข้า `content/` หรือ public build จนกว่า owner ตัดสินการย้ายและลงนามอนุมัติ
+
+## ร่างคู่มือ Microsoft Forms, ปฏิทิน Outlook และแอป Outlook (PROPOSED)
+
+- ร่างคู่มือ HT 3 เรื่องจาก PDF ปี 2016 ที่ลิงก์ goo.gl ใน ARIT how-to ชี้ไป (source A055, A056, A057)
+- ประเมินคู่มือ ERP (A045–A053) แล้วไม่ร่าง เสนอโครงให้ owner ตัดสินใน validation record
+- ร่างอยู่ใน `.work/drafts/` สถานะ draft; ยังไม่เข้า `content/` หรือ public build จนกว่า owner ตัดสินการย้ายและลงนามอนุมัติ
+
+## ร่างคู่มืออัปเดต Windows (PROPOSED)
+
+- ร่างคู่มือ HT หมวด security 1 เรื่องจาก PDF ปี 2017 ใน ARIT how-to (source A010); A001–A009, A011, A012 เสนอ ARCHIVE และไม่ดาวน์โหลดไฟล์ patch
+- ร่างอยู่ใน `.work/drafts/` สถานะ draft; ยังไม่เข้า `content/` หรือ public build จนกว่า owner ตัดสินการย้ายและลงนามอนุมัติ
+
+## ร่างคู่มือแจ้งปัญหาไอทีผ่าน RMUTL Help Desk (PROPOSED)
+
+- ร่างเนื้อหาเสนอใหม่ P002 เป็นคู่มือ HT หมวด support ไม่มีเอกสารต้นทางใน inventory อ้างอิงหน้า RMUTL Help Desk ที่เปิดอ่านอย่างเดียว
+- ร่างอยู่ใน `.work/drafts/` สถานะ draft; ยังไม่เข้า `content/` หรือ public build จนกว่า owner ตรวจและลงนามอนุมัติ
+
+## ร่างคู่มือ RMUTL e-Service ศูนย์รวมบริการดิจิทัล (PROPOSED)
+
+- ร่างเนื้อหาเสนอใหม่ P003 เป็นคู่มือ HT หมวด systems ไม่มีเอกสารต้นทางใน inventory อ้างอิงหน้า RMUTL e-Service ที่เปิดอ่านอย่างเดียว
+- เพิ่มคำแนะนำบริการแจ้งปัญหาเขตพื้นที่เชียงรายในร่าง P002
+- ร่างอยู่ใน `.work/drafts/` สถานะ draft; ยังไม่เข้า `content/` หรือ public build จนกว่า owner ตรวจและลงนามอนุมัติ
+
+## ร่างคู่มือสังเกตและรับมืออีเมลฟิชชิ่ง (PROPOSED)
+
+- ร่างเนื้อหาเสนอใหม่ P004 เป็นคู่มือ HT หมวด security ไม่มีเอกสารต้นทางใน inventory อ้างอิงข่าวเตือนภัยฟิชชิ่งของสำนักวิทยบริการฯ ที่เปิดอ่านอย่างเดียว
+- ร่างอยู่ใน `.work/drafts/` สถานะ draft; ยังไม่เข้า `content/` หรือ public build จนกว่า owner ตรวจและลงนามอนุมัติ
