@@ -29,7 +29,7 @@ A027,UPDATE,owner and rights review; verify current procedure; redact; QA,HOLD
 A028,REFERENCE,owner and rights review; verify current procedure; redact; QA,HOLD
 A029,REVIEW,owner and rights review; verify current procedure; redact; QA,HOLD
 A030,UPDATE,owner and rights review; verify current procedure; redact; QA,HOLD
-A031,UPDATE,owner and rights review; verify current procedure; redact; QA,HOLD
+A031,UPDATE,DOCS-ACC-HT-005; current Microsoft Security info flow; separate from H016 under DUP-06,APPROVED
 A032,REVIEW,owner and rights review; verify current procedure; redact; QA,HOLD
 A033,REVIEW,owner and rights review; verify current procedure; redact; QA,HOLD
 A034,RESTRICTED,owner and rights review; verify current procedure; redact; QA,HOLD

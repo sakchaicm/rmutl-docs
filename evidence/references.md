@@ -149,3 +149,11 @@ Lint, typecheck, unit tests 24 รายการ, metadata validation, build �
 ตัวตรวจอ่านดัชนี Local Search ได้ทั้งแบบสตริงปกติและ template literal ที่ไม่มีการแทรกนิพจน์ เพื่อรองรับรูปแบบที่ตัว minify เลือกใช้กับดัชนีภาษาอังกฤษหลังเพิ่มคำแปล แล้วตรวจ URL กับรายการบทความอนุมัติในแต่ละภาษา [RTM](../validation/rtm.csv)
 
 ตรวจโครงสร้างของคำแปลเทียบกับฉบับไทยทั้ง 4 เรื่องแล้ว หัวข้อ ขั้นตอน ตาราง คำเตือน ลิงก์ และภาพประกอบครบ ใน build ท้องถิ่น หน้าหมวดแสดงครบทั้งสองภาษาและสลับฉบับได้ทั้งสองทิศทาง ตรวจพบคู่ภาษาใน sitemap และ knowledge index และค้นหาด้วย Local Search ภาษาอังกฤษได้ Unit tests ผ่าน 27 รายการ Playwright ผ่าน 14 รายการ และตัวตรวจรับไฟล์ build ผ่าน 222 ไฟล์
+
+## Microsoft 365 MFA publication review
+
+วันที่ 15 ธันวาคม 2569 อนุมัติ DOCS-ACC-HT-005 ฉบับไทย 1.0.0 ตาม ADR-010 จากร่างที่อ้าง A031 โดยตรวจจากหลักฐานการอ่านข้อความ PDF เดิมและตรวจว่าต้นทางตอบ HTTP 200 ทวนเส้นทาง Security info การเพิ่ม Microsoft Authenticator การตั้งค่าจากหน้าเข้าสู่ระบบ และการยืนยันด้วยตัวเลขกับคู่มือ Microsoft [ต้นทาง A031](https://e-cms.rmutl.ac.th/assets/upload/files/2026/02/20260210114803_28386.pdf) · [เพิ่มบัญชีใน Microsoft Authenticator](https://support.microsoft.com/en-us/authenticator/how-to-add-your-accounts-to-microsoft-authenticator) · [ตั้งค่า Security info ตอนเข้าสู่ระบบ](https://support.microsoft.com/en-us/accounts-billing/work-school/set-up-security-info-from-a-sign-in-page) · [การยืนยันด้วยตัวเลข](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-number-match)
+
+ระบุ SMS เป็นตัวเลือกเมื่อบัญชีรองรับ ใช้ข้อมูลติดต่อหมวดบัญชีและตัวตนตามเบอร์ของงานพัฒนาระบบสารสนเทศ และจัด Microsoft 365 MFA กับ RMUTL Account 2FA เป็นคนละคู่มือตาม DUP-06 การทวนครั้งนี้ใช้เอกสารสาธารณะและ build ในเครื่อง โดยไม่มีการเข้าสู่บัญชี Microsoft 365 ของมหาวิทยาลัยหรือคัดลอกภาพหน้าจอจาก PDF [บทความ DOCS-ACC-HT-005](../content/approved/articles/set-up-microsoft-mfa.md) · [ช่องทางติดต่อ ARIT](https://arit.rmutl.ac.th/page/contact) · [ทะเบียนรายการซ้ำ](../inventory/duplicate-register.csv)
+
+ตรวจจาก build ในเครื่องแล้วพบคู่มือในหมวดบัญชีและตัวตน, Local Search ด้วยคำว่า MFA, sitemap และ knowledge index รวมถึงลิงก์ไปยังหน้าหมวดภาษาอังกฤษสำหรับคู่มือที่มีฉบับไทยเท่านั้น ตัวตรวจผ่าน 231 ไฟล์ Unit tests ผ่าน 30 รายการ และ Playwright ผ่าน 15 รายการ ขณะตรวจ URL บนเว็บจริงยังตอบ HTTP 404

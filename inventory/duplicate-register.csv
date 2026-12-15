@@ -4,4 +4,4 @@ DUP-02,A026 (two placements),same listing link,one reference,OPEN
 DUP-03,A035;H010,same exact article URL,one canonical source H010,CONFIRMED_LINK_ONLY
 DUP-04,H013;H018,similar signing topic,prefer H018 and retain H013 in DOCS-DSG-HT-002,RESOLVED
 DUP-05,A043;A044,Windows VPN variants,verify protocol; do not auto merge,OPEN
-DUP-06,A031;H016,related MFA but distinct identity scope,separate Microsoft MFA vs Account 2FA,OPEN
+DUP-06,A031;H016,related MFA but distinct identity scope,keep Microsoft 365 MFA as DOCS-ACC-HT-005 and RMUTL Account 2FA as DOCS-ACC-HT-003,RESOLVED
