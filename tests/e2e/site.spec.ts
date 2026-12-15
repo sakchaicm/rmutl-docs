@@ -100,3 +100,18 @@ test('local and preview builds load no analytics and show no consent banner', as
   await expect(page.getByRole('button', { name: 'ตั้งค่าคุกกี้วิเคราะห์' })).toHaveCount(0)
   expect(analytics).toEqual([])
 })
+
+test('language menu opens the same page in the other language', async ({ page }) => {
+  const menuLink = () => page.locator('.VPNavBarTranslations .menu a').first()
+  for (const [path, target] of [
+    ['/', '/en/'],
+    ['/account/', '/en/account/'],
+    ['/en/network/', '/network/'],
+    ['/account/sample-fixture', '/en/account/sample-fixture'],
+    ['/en/account/sample-fixture', '/account/sample-fixture'],
+    ['/network/thai-only', '/en/network/'],
+  ]) {
+    await page.goto(path)
+    await expect(menuLink()).toHaveAttribute('href', target)
+  }
+})

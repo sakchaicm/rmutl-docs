@@ -402,3 +402,9 @@ ADR-010 · CR-05 · DOCS-R31 · ผู้ดูแลโครงการสั
 ย้ายร่างไปไว้ที่ `content/approved/articles/` เป็น DOCS-ACC-HT-001 ถึง 004 เวอร์ชัน 1.0.0, `status: approved`, `reviewed_at: 2026-12-14`, `next_review_at: 2027-12-14`; แก้แถวประวัติเวอร์ชันจาก "ร่างแรก รอ owner ยืนยัน" เป็น "เผยแพร่ครั้งแรก"
 content-inventory: owner_approval เป็น NOT_REQUIRED และ publication เป็น APPROVED; migration-decision เป็น APPROVED; ลิงก์ภายในชี้กันเองภายในชุด ไม่มีภาพ และค้นหาข้อมูลส่วนบุคคลแล้วไม่พบ
 ยังไม่ได้ทดสอบขั้นตอนกับ account.rmutl.ac.th จริง ประเด็นในแบบเสนอตรวจ `.work/reviews/rmutl-account-owner-review.md` ยังไม่มีคำตอบ ให้ใช้เป็นรายการตรวจหลังเผยแพร่
+
+## แปลคู่มือ Account & Identity เป็นภาษาอังกฤษ (2026-12-15)
+
+DOCS-R02 / DOCS-R03 · ADR-002 · ADR-010 · เพิ่ม `*-en.md` 4 ไฟล์ใน `content/approved/articles/` แปลจาก DOCS-ACC-HT-001 ถึง 004 ฉบับไทย 1.0.0 (`translated_from_version: '1.0.0'`, source_ids เดิม H005, H006, H016, H008) ระบบบัญชีมีหน้าจอภาษาไทย จึงคงชื่อปุ่มภาษาไทยและวงเล็บคำแปล; ชื่อหน่วยงานใช้ "Office of Academic Resources and Information Technology, RMUTL" ซึ่งควรเทียบกับชื่อทางการอีกครั้ง
+เมนูสลับภาษาเดิมตั้ง `i18nRouting: false` จึงพาไปหน้าแรกของอีกภาษาเสมอ แทน `useLangs` ของ theme-default ด้วย `docs/.vitepress/theme/langs.ts` (Vite alias) ให้ใช้ `article.alternate` ที่ staging คำนวณ และสลับหน้าแรกหรือหน้าหมวดคู่กัน บทความไทยที่ไม่มีคำแปลยังไปหมวดภาษาอังกฤษตาม design/05-search-i18n.md
+ผ่าน lint, typecheck, unit 21 tests, validate 8 บทความ, build/audit 137 ไฟล์ และ E2E 7 tests (เพิ่มเทสต์ลิงก์เมนูภาษา); ตรวจในเบราว์เซอร์ทั้งเดสก์ท็อปและมือถือ ยังไม่มีผู้แปลที่เป็นมนุษย์ตรวจคำแปลตาม design/05

@@ -80,6 +80,10 @@ export default defineConfig({
   },
   vite: {
     define: { __DOCS_GA_ID__: JSON.stringify(analyticsId) },
+    resolve: {
+      // Language menu links to the same page in the other language (see theme/langs.ts).
+      alias: [{ find: /^\.{1,2}\/composables\/langs(?:\.js)?$/, replacement: join(import.meta.dirname, 'theme/langs.ts') }],
+    },
     build: { sourcemap: false },
     plugins: [{
       name: 'docs:dev-filesystem-boundary',

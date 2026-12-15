@@ -225,6 +225,18 @@
 .VPDocFooter .pager-link:hover { border-color: var(--vp-c-brand-1); }
 .VPDocFooter .pager-link .desc { font-size: .75rem; line-height: 1.25rem; color: var(--vp-c-text-3); }
 .VPDocFooter .pager-link .title { font-size: .875rem; line-height: 1.5rem; font-weight: 500; }
+/* Language switch: globe icon (same drawing as the home "network" shortcut) plus the current language code. */
+.vpi-languages {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'/%3E%3C/svg%3E");
+}
+.VPNavBarTranslations .text { gap: 0; }
+.VPNavBarTranslations .text::after {
+  order: 1; margin-left: 6px;
+  font-size: .8125rem; line-height: 1; font-weight: 600; letter-spacing: .04em;
+  content: 'TH';
+}
+:root[lang='en-US'] .VPNavBarTranslations .text::after { content: 'EN'; }
+.VPNavBarTranslations .text .text-icon { order: 2; }
 @media print {
   .VPNav, .VPSidebar, .VPDocAside, .VPDocFooter { display: none !important; }
   .VPDoc .content { padding: 0 !important; }

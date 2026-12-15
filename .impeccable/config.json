@@ -20,6 +20,25 @@
         ],
         "createdAt": "2026-12-11T06:46:30.606Z",
         "reason": "Agent: The grid sits on the SVG architecture diagram canvas, with orthogonal connectors aligned on a shared coordinate system."
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          ".work/stack-diagram/current-layout.html",
+          "diagrams/rmutl-docs-system-architecture.html"
+        ],
+        "createdAt": "2026-12-15T01:32:21.746Z",
+        "reason": "Agent: The requested stack-diagram convention uses icon tiles as service nodes and connector anchors in this architecture diagram."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "files": [
+          ".work/stack-diagram/current-layout.html"
+        ],
+        "createdAt": "2026-12-15T01:32:21.844Z",
+        "reason": "Agent: Geist is the embedded display face supplied by the requested stack-diagram template and preserves typography across the source, offline HTML, and PNG."
       }
     ]
   }

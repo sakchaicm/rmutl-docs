@@ -147,6 +147,12 @@ export function readPublication(root: string, options: PublicationOptions = {}):
       if (!routes.has(target) && !shellRoutes.includes(target)) throw new Error('Unpublished internal link from ' + route)
     }
   }
-  articles.sort((a, b) => a.route < b.route ? -1 : 1)
+  // Category pages, the sidebar and indexes list articles in doc_id order (DOCS-ACC-HT-001 before 002), Thai before English.
+  const rank = (article: PublishedArticle) => [article.metadata.doc_id, article.metadata.lang === 'th' ? 0 : 1] as const
+  articles.sort((a, b) => {
+    const [aId, aLang] = rank(a)
+    const [bId, bLang] = rank(b)
+    return aId === bId ? aLang - bLang : aId < bId ? -1 : 1
+  })
   return { articles, assets }
 }

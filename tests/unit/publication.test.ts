@@ -71,6 +71,14 @@ describe('publication boundary', () => {
     expect(() => readPublication(root)).toThrow(/asset/i)
   })
 
+  it('orders articles by doc_id rather than by URL', () => {
+    file('articles/a.md', article({ doc_id: 'DOCS-ACC-HT-003', type: 'HT', slug: 'change-password' }))
+    file('articles/b.md', article({ doc_id: 'DOCS-ACC-HT-001', type: 'HT', slug: 'register' }))
+    file('articles/c.md', article({ doc_id: 'DOCS-ACC-HT-002', type: 'HT', slug: 'reset-password' }))
+    expect(readPublication(root).articles.map(entry => entry.route))
+      .toEqual(['/account/register', '/account/reset-password', '/account/change-password'])
+  })
+
   it('rejects raw HTML and broken internal links', () => {
     file('articles/th.md', article({}, '<span>Untrusted HTML</span>'))
     expect(() => readPublication(root)).toThrow(/markup/i)
