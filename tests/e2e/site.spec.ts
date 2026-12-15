@@ -174,3 +174,17 @@ test('language menu opens the same page in the other language', async ({ page })
     await expect(menuLink()).toHaveAttribute('href', target)
   }
 })
+
+test('hero search opens Local Search and articles carry breadcrumb data', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('.home-search').click()
+  await expect(page.locator('#localsearch-input')).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#localsearch-input')).toHaveCount(0)
+
+  await page.goto('/account/sample-fixture')
+  const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '{}')
+  expect(data['@type']).toBe('BreadcrumbList')
+  expect(data.itemListElement.map((item: { name: string }) => item.name))
+    .toEqual(['หน้าหลัก', 'บัญชีและตัวตน', (await page.title()).replace(/ \| RMUTL Docs$/, '')])
+})

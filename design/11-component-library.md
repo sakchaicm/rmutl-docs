@@ -66,7 +66,7 @@
 
 ## ลำดับงานที่แนะนำ
 
-1. **Phase 1:** แยก component จาก `Layout.vue` และเพิ่มข้อมูลใน `articles.json` ได้แก่ KnowledgeHero, ServiceCategoryGrid, ServiceCard, ArticleList, ArticleCard, DocBreadcrumb, DocMetadata, SupportBanner และ RecentlyUpdated ไม่ต้องเปลี่ยนสัญญาการเผยแพร่ และ E2E เดิมใช้ตรวจว่าหน้าตาไม่เปลี่ยนได้
+1. **Phase 1 (เสร็จ 2026-12-15):** แยก component จาก `Layout.vue` และเพิ่มข้อมูลใน `articles.json` ได้แก่ KnowledgeHero, ServiceCategoryGrid, ServiceCard, ArticleList, ArticleCard, DocBreadcrumb, DocMetadata, SupportBanner และ RecentlyUpdated ไม่ต้องเปลี่ยนสัญญาการเผยแพร่ และ E2E เดิมใช้ตรวจว่าหน้าตาไม่เปลี่ยนได้ ผลจริง: ArticleCard รวมอยู่ใน ArticleList และ ServiceCard อยู่ใน ServiceShortcuts ตามการตัดสินใน [component inventory](../governance/design/component-inventory.md) KnowledgeHero มีช่องค้นหาที่เปิด Local Search และหน้าบทความมี BreadcrumbList structured data ส่วน SupportBanner ยังไม่ใส่ท้ายบทความ เพราะบทความมีหัวข้อช่องทางติดต่ออยู่แล้ว
 2. **Phase 2:** เพิ่ม renderer สำหรับภาพและขั้นตอน ได้แก่ DocImage, ImageViewer และ StepGuide ให้เสร็จก่อนนำภาพหน้าจอชุดแรกขึ้นเว็บ
 3. **Phase 3:** ขยาย schema ด้วยฟิลด์ `related`, `videos` และ `downloads` แล้วทำ RelatedArticles, FaqAccordion, ArticleFeedback, FileDownload และ VideoEmbed พร้อมปรับ audit, CSP และ event catalog
 4. **Phase 4:** ทำเมื่อมีเนื้อหาหรือข้อมูลรองรับ ได้แก่ PlatformTabs, DocumentFilter, LearningPath, PopularArticles, ApiEndpoint และ CopyMarkdown

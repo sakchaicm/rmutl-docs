@@ -36,3 +36,8 @@
 Playwright ผ่านทั้ง 9 กรณี โดยเพิ่มการวัดว่าคำว่า “Knowledge Base” อยู่บรรทัดเดียวที่ 320, 768 และ 1440 px ตาม DOCS-R09 ผลตรวจ static build และ artifact audit ผ่าน 149 ไฟล์
 
 Production Release Status สำหรับ WP03 คือ **HOLD**
+
+## Component library Phase 1 (2026-12-15)
+
+เพิ่มช่องค้นหาใน `KnowledgeHero` ที่กดเปิด Local Search ตัวเดียวกับแถบนำทาง และ BreadcrumbList JSON-LD ในหน้าบทความผ่าน `transformHead` ใน `docs/.vitepress/config.ts` ตาม [design/11](../../design/11-component-library.md)
+ผ่าน lint, typecheck, unit 21 กรณี, validate 8 บทความ, build/audit 149 ไฟล์ และ Playwright 10 กรณี (เพิ่มกรณีช่องค้นหาใน hero และ JSON-LD) ตรวจในเบราว์เซอร์ที่ 1440 px light และ 320 px dark ไม่มี horizontal overflow ค้นหา "รีเซ็ต" จากช่องใน hero พบคู่มือรีเซ็ตรหัสผ่าน และ JSON-LD ของ `/en/account/reset-rmutl-account-password` มี Home, Account & Identity และชื่อบทความ

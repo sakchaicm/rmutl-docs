@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { isAbsolute, join, resolve } from 'node:path'
 import { normalizePath } from 'vite'
 import { defineConfig } from 'vitepress'
-import type { DefaultTheme } from 'vitepress'
+import type { DefaultTheme, HeadConfig } from 'vitepress'
 import { categories, localizedPath, origin } from '../../scripts/catalog.ts'
 import type { CatalogEntry, Language } from '../../scripts/catalog.ts'
 
@@ -145,10 +145,25 @@ export default defineConfig({
     const article = pageData.frontmatter.article
     if (!article) return []
     const route = '/' + pageData.relativePath.replace(/\.md$/, '')
-    const tags: [string, Record<string, string>][] = [
+    const tags: HeadConfig[] = [
       ['meta', { name: 'description', content: description }],
       ['link', { rel: 'canonical', href: origin + route }],
     ]
+    const lang = article.lang as Language
+    const category = categories.find(entry => entry.slug === article.category)
+    if (category) {
+      // BreadcrumbList structured data mirrors the visible breadcrumb (DocBreadcrumb) plus the page itself.
+      const crumbs = [
+        { name: lang === 'th' ? 'หน้าหลัก' : 'Home', url: origin + localizedPath(lang) },
+        { name: category[lang], url: origin + localizedPath(lang, '/' + category.slug + '/') },
+        { name: pageData.title, url: origin + route },
+      ]
+      tags.push(['script', { type: 'application/ld+json' }, JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, name: crumb.name, item: crumb.url })),
+      }).replaceAll('<', '\\u003c')])
+    }
     if (article.hasTranslation) {
       tags.push(['link', { rel: 'alternate', hreflang: 'th', href: origin + (article.lang === 'th' ? route : article.alternate) }])
       tags.push(['link', { rel: 'alternate', hreflang: 'en', href: origin + (article.lang === 'en' ? route : article.alternate) }])

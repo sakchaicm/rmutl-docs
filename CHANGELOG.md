@@ -1,5 +1,11 @@
 # Changelog
 
+## Component library Phase 1
+
+- KnowledgeHero มีช่องค้นหาที่เปิด Local Search ตัวเดียวกับแถบนำทาง คำค้นไม่ออกนอกหน้าและไม่ส่งไป GA
+- หน้าบทความมี BreadcrumbList JSON-LD ตรงกับ breadcrumb ที่แสดง (หน้าหลัก, หมวด, บทความ)
+- design/11 บันทึกว่า Phase 1 เสร็จ ArticleCard และ ServiceCard รวมอยู่ใน ArticleList และ ServiceShortcuts ตาม component inventory
+
 ## DOCS-WP02 Foundation v1.0
 
 - เพิ่ม VitePress, Thai/English locale, 12 หมวดบริการ, layout บทความ และ Local Search
