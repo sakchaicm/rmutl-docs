@@ -1,78 +1,37 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useData } from 'vitepress'
+import { computed, onMounted, ref } from 'vue'
+import { useData, useRoute } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import AnalyticsConsent from './AnalyticsConsent.vue'
+import ArticleList from './components/ArticleList.vue'
+import CatalogPage from './components/CatalogPage.vue'
+import DocBreadcrumb from './components/DocBreadcrumb.vue'
+import DocMetadata from './components/DocMetadata.vue'
+import KnowledgeHero from './components/KnowledgeHero.vue'
+import ServiceCategoryGrid from './components/ServiceCategoryGrid.vue'
+import ServiceShortcuts from './components/ServiceShortcuts.vue'
+import SupportBanner from './components/SupportBanner.vue'
 import { categories, localizedPath } from '../../../scripts/catalog.ts'
 import type { Category, Language } from '../../../scripts/catalog.ts'
 
 const { frontmatter, theme } = useData()
-const language = computed<Language>(() => frontmatter.value.catalogLanguage ?? frontmatter.value.article?.lang ?? 'th')
+const route = useRoute()
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
+
+const language = computed<Language>(() => frontmatter.value.catalogLanguage ?? frontmatter.value.article?.lang ??
+  (mounted.value && route.path.startsWith('/en/') ? 'en' : 'th'))
 const thai = computed(() => language.value === 'th')
 const article = computed(() => frontmatter.value.article)
-const articleCategory = computed(() => categories.find(category => category.slug === article.value?.category))
+const parent = computed(() => {
+  const category = categories.find(entry => entry.slug === article.value?.category)
+  return category && {
+    title: category[language.value],
+    route: localizedPath(language.value, '/' + category.slug + '/'),
+  }
+})
 
-const homeText = {
-  th: {
-    lead: 'รวมคู่มือการใช้งานระบบสารสนเทศ บริการดิจิทัล และองค์ความรู้ของมหาวิทยาลัยไว้ในที่เดียว ค้นหาง่าย เข้าถึงสะดวก พร้อมเรียนรู้ได้ทุกเวลา',
-    start: 'เริ่มต้นใช้งาน',
-    systems: 'ดูระบบทั้งหมด',
-    support: 'ความช่วยเหลือ',
-    shortcuts: 'ทางลัด',
-    open: 'ดูคู่มือ',
-    categories: 'คู่มือตามหมวดบริการ',
-    articles: 'บทความ',
-    helpTitle: 'ไม่พบคำตอบที่ต้องการ?',
-    helpBody: 'ดูช่องทางแจ้งปัญหาและขอคู่มือเพิ่มเติมได้ในหมวดความช่วยเหลือและการสนับสนุน',
-    helpAction: 'ไปที่หมวดความช่วยเหลือ',
-  },
-  en: {
-    lead: 'Guides for the university’s information systems and digital services, in one place and ready to search.',
-    start: 'Get started',
-    systems: 'All systems',
-    support: 'Help',
-    shortcuts: 'Shortcuts',
-    open: 'View guides',
-    categories: 'Guides by service category',
-    articles: 'articles',
-    helpTitle: 'Can’t find the answer?',
-    helpBody: 'See how to report a problem or request a new guide in Help & Support.',
-    helpAction: 'Go to Help & Support',
-  },
-} as const
-const text = computed(() => homeText[language.value])
-
-// One card per design slot; every card points at a category that exists in the catalog.
-const shortcuts: { slug: Category; icon: string; th: string; en: string }[] = [
-  {
-    slug: 'account', icon: 'user',
-    th: 'บัญชีผู้ใช้ การเข้าสู่ระบบ และการยืนยันตัวตน',
-    en: 'User accounts, sign-in and identity',
-  },
-  {
-    slug: 'network', icon: 'network',
-    th: 'การเชื่อมต่อเครือข่ายและอินเทอร์เน็ตของมหาวิทยาลัย',
-    en: 'Connecting to the university network and internet',
-  },
-  {
-    slug: 'systems', icon: 'grid',
-    th: 'คู่มือระบบสารสนเทศของมหาวิทยาลัย',
-    en: 'Guides for university information systems',
-  },
-  {
-    slug: 'support', icon: 'help',
-    th: 'ช่องทางขอความช่วยเหลือและการสนับสนุน',
-    en: 'Where to get help and support',
-  },
-]
-const shortcutCards = computed(() => shortcuts.map(shortcut => ({
-  ...shortcut,
-  title: categories.find(category => category.slug === shortcut.slug)![language.value],
-  description: shortcut[language.value],
-  link: localizedPath(language.value, '/' + shortcut.slug + '/'),
-})))
-
-// The sidebar group of a category holds its overview link plus one link per published article.
+// The category sidebar group has an overview followed by the published articles.
 function articleCount(slug: Category) {
   const sidebar = theme.value.sidebar as Record<string, { items?: unknown[] }[]> | undefined
   const group = sidebar?.[localizedPath(language.value, '/' + slug + '/')]?.[0]
@@ -92,75 +51,82 @@ function articleCount(slug: Category) {
     </template>
     <template v-if="frontmatter.layout === 'home'" #home-hero-before>
       <main class="catalog">
-        <header class="home-hero">
-          <p class="home-brand">RMUTL Docs</p>
-          <h1>{{ frontmatter.title }}</h1>
-          <div class="home-rule" aria-hidden="true"></div>
-          <p class="home-lead">{{ text.lead }}</p>
-          <div class="home-actions">
-            <a class="home-button primary" href="#categories">{{ text.start }}</a>
-            <a class="home-button" :href="localizedPath(language, '/systems/')">{{ text.systems }}</a>
-            <a class="home-button" :href="localizedPath(language, '/support/')">{{ text.support }}</a>
-          </div>
-        </header>
+        <KnowledgeHero :title="frontmatter.title" :language="language">
+          <!-- Hero image (design option B): fanned documents with a search bar. Decorative. -->
+          <svg class="home-hero-art" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+            <defs>
+              <filter id="hero-art-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="48" /></filter>
+              <filter id="hero-art-lift" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1040" height="1040"><feDropShadow class="hero-art-shadow" dx="0" dy="14" stdDeviation="14" flood-color="#2a1806" /></filter>
+            </defs>
+            <g filter="url(#hero-art-blur)">
+              <circle class="hero-art-glow-1" cx="250" cy="240" r="130" fill="#e0b36a" />
+              <circle class="hero-art-glow-2" cx="390" cy="340" r="160" fill="#c8962e" />
+              <circle class="hero-art-glow-3" cx="300" cy="450" r="110" fill="#92602c" />
+            </g>
+            <g transform="translate(0 -36)">
+              <g transform="rotate(-15 320 360)">
+                <rect class="hero-art-back" x="186" y="120" width="248" height="330" rx="26" />
+                <rect class="hero-art-back-line" x="216" y="160" width="100" height="12" rx="6" /><rect class="hero-art-back-line" x="216" y="188" width="60" height="10" rx="5" />
+              </g>
+              <g transform="rotate(-4 320 360)">
+                <rect x="196" y="116" width="248" height="330" rx="26" fill="#92602c" />
+                <rect x="226" y="150" width="110" height="12" rx="6" fill="#c89a5c" />
+              </g>
+              <g transform="rotate(8 320 360)">
+                <g filter="url(#hero-art-lift)"><rect x="204" y="112" width="248" height="330" rx="26" fill="#ffffff" stroke="#6b3f17" stroke-width="10" /></g>
+                <g transform="translate(232 140) scale(1.25)"><path class="hero-art-page" d="M14 0H44L64 20V50a14 14 0 0 1-14 14H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z" /><path class="hero-art-gold" d="M44 0V14a6 6 0 0 0 6 6H64Z" /><path fill="#ffffff" fill-rule="evenodd" d="M17 20H33a10 10 0 0 1 3.6 19.3L44 50H35l-6.3-10H25V50H17ZM25 27v6h7.5a3 3 0 0 0 0-6Z" /></g>
+                <rect class="hero-art-gold" x="232" y="246" width="110" height="14" rx="7" />
+                <rect x="232" y="276" width="190" height="10" rx="5" fill="#e4ddd3" /><rect x="232" y="298" width="190" height="10" rx="5" fill="#e4ddd3" /><rect x="232" y="320" width="130" height="10" rx="5" fill="#e4ddd3" />
+              </g>
+              <g filter="url(#hero-art-lift)">
+                <rect x="150" y="424" width="340" height="68" rx="34" fill="#f8f6f3" stroke="#6b3f17" stroke-width="5" />
+                <circle cx="190.8" cy="457" r="11.56" fill="none" stroke="#7a4a1e" stroke-width="5" /><path d="M199.47 465.67l9.25 9.25" stroke="#7a4a1e" stroke-width="5" stroke-linecap="round" />
+                <rect x="221.4" y="449.84" width="153" height="16.32" rx="8.16" fill="#d9cfc2" />
+                <rect x="418" y="444" width="48" height="28" rx="8" fill="#ffffff" stroke="#d9cfc2" stroke-width="2" /><rect x="430" y="455" width="24" height="6" rx="3" fill="#8f8475" />
+              </g>
+            </g>
+          </svg>
+        </KnowledgeHero>
+        <ServiceShortcuts :language="language" />
+        <ServiceCategoryGrid :language="language" :count-articles="articleCount" />
 
-        <ul class="shortcuts" :aria-label="text.shortcuts">
-          <li v-for="card in shortcutCards" :key="card.slug">
-            <a :href="card.link">
-              <span class="shortcut-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <template v-if="card.icon === 'user'"><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></template>
-                  <template v-else-if="card.icon === 'network'"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></template>
-                  <template v-else-if="card.icon === 'grid'"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></template>
-                  <template v-else><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.7" /><path d="M12 17h.01" /></template>
-                </svg>
-              </span>
-              <h2>{{ card.title }}</h2>
-              <p>{{ card.description }}</p>
-              <span class="shortcut-more">{{ text.open }} <span aria-hidden="true">→</span></span>
-            </a>
-          </li>
-        </ul>
+        <div v-if="frontmatter.recommended?.length || frontmatter.recent?.length" class="home-editorial">
+          <section v-if="frontmatter.recommended?.length" aria-labelledby="recommended-title">
+            <h2 id="recommended-title">{{ thai ? 'คู่มือแนะนำ' : 'Recommended guides' }}</h2>
+            <ArticleList :entries="frontmatter.recommended" :language="language" />
+          </section>
+          <section v-if="frontmatter.recent?.length" aria-labelledby="recent-title">
+            <h2 id="recent-title">{{ thai ? 'อัปเดตล่าสุด' : 'Recently updated' }}</h2>
+            <ArticleList :entries="frontmatter.recent" :language="language" dates />
+          </section>
+        </div>
 
-        <section class="home-section" aria-labelledby="categories">
-          <h2 id="categories">{{ text.categories }}</h2>
-          <ul class="categories">
-            <li v-for="category in categories" :key="category.slug">
-              <a :href="localizedPath(language, '/' + category.slug + '/')">
-                <h3>{{ category[language] }}</h3>
-                <span class="category-count">{{ articleCount(category.slug) }} {{ text.articles }}</span>
-              </a>
-            </li>
-          </ul>
-        </section>
-
-        <aside class="home-help" aria-labelledby="home-help-title">
-          <div>
-            <h2 id="home-help-title">{{ text.helpTitle }}</h2>
-            <p>{{ text.helpBody }}</p>
-          </div>
-          <a class="home-button" :href="localizedPath(language, '/support/')">{{ text.helpAction }}</a>
-        </aside>
+        <SupportBanner :language="language" />
       </main>
     </template>
-    <template #doc-before>
-      <nav v-if="article && articleCategory" class="breadcrumb" :aria-label="thai ? 'ตำแหน่งในเว็บไซต์' : 'Breadcrumb'">
-        <a :href="localizedPath(language)">{{ thai ? 'หน้าหลัก' : 'Home' }}</a>
-        <span aria-hidden="true"> / </span>
-        <a :href="localizedPath(language, '/' + article.category + '/')">{{ articleCategory[language] }}</a>
-      </nav>
+    <template v-if="frontmatter.catalogPage" #page-top>
+      <CatalogPage :title="frontmatter.title" :language="language" :section="frontmatter.catalogPage"
+        :entries="frontmatter.entries" />
+    </template>
+    <template v-if="article && parent" #doc-before>
+      <DocBreadcrumb :language="language" :parent="parent" />
     </template>
     <template v-if="article" #doc-after>
-      <aside class="article-details" :aria-label="thai ? 'ข้อมูลเอกสาร' : 'Document information'">
-        <dl>
-          <div><dt>{{ thai ? 'รหัสเอกสาร' : 'Document ID' }}</dt><dd>{{ article.id }}</dd></div>
-          <div><dt>{{ thai ? 'เวอร์ชัน' : 'Version' }}</dt><dd>{{ article.version }}</dd></div>
-          <div><dt>{{ thai ? 'ทบทวนล่าสุด' : 'Last reviewed' }}</dt><dd><time :datetime="article.reviewed">{{ article.reviewed }}</time></dd></div>
-        </dl>
-        <a :href="article.alternate" :hreflang="thai ? 'en' : 'th'">
-          {{ thai ? (article.hasTranslation ? 'English' : 'ไปยังหมวดภาษาอังกฤษ') : 'ไทย' }}
-        </a>
+      <DocMetadata :article="article" :language="language" />
+      <aside v-if="frontmatter.related?.length" class="related-articles" aria-labelledby="related-title">
+        <h2 id="related-title">{{ thai ? 'บทความที่เกี่ยวข้อง' : 'Related articles' }}</h2>
+        <ArticleList :entries="frontmatter.related" :language="language" />
       </aside>
+    </template>
+    <template #not-found>
+      <main class="catalog-page not-found" :lang="language">
+        <h1>{{ thai ? 'ไม่พบหน้าที่ต้องการ' : 'Page not found' }}</h1>
+        <p>{{ thai ? 'หน้านี้อาจถูกย้าย หรือ URL อาจไม่ถูกต้อง' : 'The page may have moved or the address may be incorrect.' }}</p>
+        <div class="not-found-actions">
+          <a class="home-button primary" :href="localizedPath(language)">{{ thai ? 'กลับหน้าหลัก' : 'Back to home' }}</a>
+          <a class="home-button" :href="localizedPath(language, '/articles/')">{{ thai ? 'ดูบทความทั้งหมด' : 'Browse all articles' }}</a>
+        </div>
+      </main>
     </template>
     <template #layout-bottom>
       <AnalyticsConsent />

@@ -26,6 +26,13 @@
 
 ชุดทดสอบใช้ข้อมูลสังเคราะห์ใน fixture workspace ที่แยกจาก output สำหรับส่งมอบ
 
+## ธีมและรายการบทความ
+
+- เพิ่มหรือแก้ชื่อหมวดและ shell route ใน `scripts/catalog.ts` แล้วตรวจหน้าไทยและอังกฤษ `scripts/stage.ts` สร้างหน้าหมวดและรายการจากบทความที่ผ่านการตรวจ
+- เรียงบทความล่าสุดตาม `reviewed_at` รายการแนะนำอ้าง `doc_id` ใน staging และแสดงเมื่อมีบทความภาษานั้นใน build
+- ใช้ component และ CSS tokens ใน `docs/.vitepress/theme/` หน้า article เน้น Markdown ที่ผ่าน gate โดยใช้หัวข้อและลำดับขั้นแทนการฝัง Vue หรือ HTML จากเนื้อหา
+- ดัชนีสำหรับเครื่องมืออยู่ที่ `/knowledge-index.json` ใช้ URL จากผล build และ `doc_id` ร่วมกับภาษาเพื่อระบุฉบับเอกสาร [Design system](../governance/design/design-system.md)
+
 ## Google Analytics
 
 ติดตั้ง GA4 (`G-6XBB8KK6T0`) ตาม [design/08-analytics.md](../design/08-analytics.md) ใน `docs/.vitepress/theme/analytics.ts` และ `AnalyticsConsent.vue`

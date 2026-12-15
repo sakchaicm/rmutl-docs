@@ -19,6 +19,21 @@ export const categories = [
 
 export type Category = typeof categories[number]['slug']
 
+export interface CatalogEntry {
+  id: string
+  lang: Language
+  category: Category
+  title: string
+  description: string
+  route: string
+  reviewed: string | null
+}
+
+export const guidePages = [
+  { slug: 'articles', th: 'บทความทั้งหมด', en: 'All articles' },
+  { slug: 'faq', th: 'คำถามที่พบบ่อยและการแก้ปัญหา', en: 'FAQ and troubleshooting' },
+] as const
+
 export function localizedPath(lang: Language, path = '/') {
   return lang === 'en' ? '/en' + path : path
 }
@@ -26,4 +41,5 @@ export function localizedPath(lang: Language, path = '/') {
 export const shellRoutes = locales.flatMap(lang => [
   localizedPath(lang),
   ...categories.map(category => localizedPath(lang, '/' + category.slug + '/')),
+  ...guidePages.map(page => localizedPath(lang, '/' + page.slug + '/')),
 ])

@@ -1,0 +1,16 @@
+<script setup lang="ts">
+import { localizedPath } from '../../../../scripts/catalog.ts'
+import type { Language } from '../../../../scripts/catalog.ts'
+
+defineProps<{ language: Language; parent?: { title: string; route: string } }>()
+</script>
+
+<template>
+  <nav class="breadcrumb" :aria-label="language === 'th' ? 'ตำแหน่งในเว็บไซต์' : 'Breadcrumb'">
+    <a :href="localizedPath(language)">{{ language === 'th' ? 'หน้าหลัก' : 'Home' }}</a>
+    <template v-if="parent">
+      <span aria-hidden="true"> / </span>
+      <a :href="parent.route">{{ parent.title }}</a>
+    </template>
+  </nav>
+</template>

@@ -1,12 +1,14 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { categories, locales, localizedPath, origin, shellRoutes } from './catalog.ts'
-import type { Language } from './catalog.ts'
+import { categories, guidePages, locales, localizedPath, origin, shellRoutes } from './catalog.ts'
+import type { CatalogEntry, Language } from './catalog.ts'
 import type { Publication, PublishedArticle } from './publication.ts'
 
 // Site brand files from the design canvas (Logo & Favicon page). Audit admits exactly these, byte for byte.
 export const brandDirectory = join(import.meta.dirname, '../docs/.vitepress/theme/brand')
 export const brandFiles = ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png'] as const
+const recommendedIds = ['DOCS-ACC-HT-001', 'DOCS-ACC-HT-002']
+const faqIds = new Set(['DOCS-ACC-HT-002', 'DOCS-ACC-HT-003'])
 
 export function knowledgeIndex(articles: PublishedArticle[]) {
   return {
@@ -72,9 +74,9 @@ function markdownText(text: string) {
 export function stageSite(run: string, publication: Publication) {
   const source = join(run, 'source')
   mkdirSync(source)
-  const articles = publication.articles.map(({ metadata, route }) => ({
+  const articles: CatalogEntry[] = publication.articles.map(({ metadata, route }) => ({
     id: metadata.doc_id, lang: metadata.lang, category: metadata.category,
-    title: metadata.title, route,
+    title: metadata.title, description: metadata.description, route, reviewed: metadata.reviewed_at,
   }))
   writeFileSync(join(run, 'articles.json'), JSON.stringify(articles))
 
@@ -86,25 +88,33 @@ export function stageSite(run: string, publication: Publication) {
 
   for (const lang of locales) {
     const home = localizedPath(lang)
+    const local = articles.filter(entry => entry.lang === lang)
+    const recent = [...local].filter(entry => entry.reviewed)
+      .sort((a, b) => (b.reviewed ?? '').localeCompare(a.reviewed ?? '') || a.route.localeCompare(b.route))
+    const recommended = recommendedIds.flatMap(id => local.filter(entry => entry.id === id))
     write(pageName(home) + '.md', frontmatter({
       title: lang === 'th' ? 'ศูนย์กลางคู่มือและคลังความรู้' : 'Documentation & Knowledge Base',
       search: false, layout: 'home', catalogLanguage: lang, markdownStyles: false,
+      recommended, recent: recent.slice(0, 4),
     }))
     for (const category of categories) {
       const route = localizedPath(lang, '/' + category.slug + '/')
-      const entries = articles.filter(entry => entry.lang === lang && entry.category === category.slug)
-        .map(entry => '- [' + markdownText(entry.title) + '](' + entry.route + ')')
+      const entries = local.filter(entry => entry.category === category.slug)
       if (lang === 'en') {
         entries.push(...articles.filter(entry => entry.lang === 'th' && entry.category === category.slug &&
-          !articles.some(translation => translation.id === entry.id && translation.lang === 'en'))
-          .map(entry => '- [' + markdownText(entry.title) + ' (Read in Thai)](' + entry.route + ')'))
+          !local.some(translation => translation.id === entry.id)))
       }
-      const listing = entries.length
-        ? entries.join('\n')
-        : lang === 'th' ? 'หมวดนี้ยังไม่มีบทความเผยแพร่' : 'No articles are published in this category yet.'
       write(pageName(route) + '.md', frontmatter({
-        title: category[lang], search: false, layout: 'doc', sidebar: true,
-      }) + '\n# ' + markdownText(category[lang]) + '\n\n' + listing + '\n')
+        title: category[lang], search: false, layout: 'page', sidebar: true,
+        catalogLanguage: lang, catalogPage: category.slug, entries,
+      }))
+    }
+    for (const guide of guidePages) {
+      write(pageName(localizedPath(lang, '/' + guide.slug + '/')) + '.md', frontmatter({
+        title: guide[lang], search: false, layout: 'page', sidebar: false,
+        catalogLanguage: lang, catalogPage: guide.slug,
+        entries: guide.slug === 'articles' ? local : local.filter(entry => faqIds.has(entry.id)),
+      }))
     }
   }
 
@@ -112,6 +122,8 @@ export function stageSite(run: string, publication: Publication) {
     const alternate = articles.find(entry => entry.id === metadata.doc_id && entry.lang !== metadata.lang)
     write(pageName(route) + '.md', frontmatter({
       title: metadata.title, description: metadata.description,
+      related: articles.filter(entry => entry.category === metadata.category &&
+        entry.lang === metadata.lang && entry.route !== route).slice(0, 3),
       article: {
         id: metadata.doc_id, category: metadata.category, lang: metadata.lang,
         version: metadata.version, reviewed: metadata.reviewed_at,

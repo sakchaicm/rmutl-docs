@@ -21,11 +21,16 @@ test('Thai and English category navigation and translated article', async ({ pag
 
 test('local search and public indexes use published fixtures', async ({ page, request }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: 'ค้นหา' }).click()
+  const search = page.locator('#local-search').getByRole('button')
+  await search.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#localsearch-input')).toBeFocused()
   await page.locator('#localsearch-input').fill('lotusguide')
   await expect(page.locator('#localsearch-list')).toContainText('คู่มือดอกบัว')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#localsearch-input')).toHaveCount(0)
   await page.goto('/en/')
-  await page.getByRole('button', { name: 'Search' }).click()
+  await page.locator('#local-search').getByRole('button').click()
   await page.locator('#localsearch-input').fill('lotusguide')
   await expect(page.locator('#localsearch-list')).toContainText('Lotus reference')
   await expect(page.locator('#localsearch-list')).not.toContainText('คู่มือดอกบัว')
@@ -39,6 +44,7 @@ test('local search and public indexes use published fixtures', async ({ page, re
   expect(sitemap).toContain('<loc>https://docs.rmutl.ac.th/account/sample-fixture</loc>')
   expect(sitemap).toContain('<loc>https://docs.rmutl.ac.th/</loc>')
   expect(sitemap).toContain('<loc>https://docs.rmutl.ac.th/en/network/</loc>')
+  expect(sitemap).toContain('<loc>https://docs.rmutl.ac.th/en/faq/</loc>')
   expect(sitemap).toContain('<lastmod>2026-12-04</lastmod>')
   expect(sitemap).toContain('hreflang="en" href="https://docs.rmutl.ac.th/en/account/sample-fixture"')
   expect(sitemap).not.toContain('restricted-fixture')
@@ -55,6 +61,30 @@ test('local search and public indexes use published fixtures', async ({ page, re
   expect((await request.get('/account/restricted-fixture')).status()).toBe(404)
 })
 
+test('catalog, FAQ, support, developer index and 404 routes work in both languages', async ({ page }) => {
+  for (const locale of ['', '/en']) {
+    await page.goto(locale + '/articles/')
+    await expect(page.locator('main .article-list a')).toHaveCount(locale ? 1 : 2)
+    for (const marker of privateMarkers) await expect(page.locator('main')).not.toContainText(marker)
+    await page.goto(locale + '/support/')
+    await expect(page.locator('main').getByRole('link', { name: 'RMUTL Help Desk' }))
+      .toHaveAttribute('href', 'https://help.rmutl.ac.th/')
+    await page.locator('main a[href="' + locale + '/faq/"]').click()
+    await expect(page).toHaveURL(new RegExp(locale + '/faq/$'))
+    await expect(page.locator('main details[open]')).toHaveCount(0)
+    const summary = page.locator('main summary').first()
+    await summary.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('main details[open] a')).toHaveAttribute('href', locale + '/articles/')
+    await page.goto(locale + '/developer/')
+    await expect(page.locator('main a[href="/knowledge-index.json"]')).toBeVisible()
+    const response = await page.goto(locale + '/page-that-does-not-exist')
+    expect(response?.status()).toBe(404)
+    await expect(page.locator('main h1')).toHaveText(locale ? 'Page not found' : 'ไม่พบหน้าที่ต้องการ')
+    await expect(page.locator('main a').first()).toHaveAttribute('href', locale + '/')
+  }
+})
+
 test('Thai-only article offers the English category without a fictitious translation', async ({ page }) => {
   await page.goto('/network/thai-only')
   await expect(page.locator('link[rel="alternate"]')).toHaveCount(0)
@@ -68,12 +98,29 @@ test('Thai and English homepages show the same copyright and fit tested viewport
   for (const path of ['/', '/en/']) {
     await page.goto(path)
     const copyright = page.locator('footer .copyright')
+    await expect(page.locator('.home-actions a')).toHaveCount(3)
+    await expect(page.locator('.shortcuts a')).toHaveCount(4)
+    await expect(page.locator('.categories a')).toHaveCount(12)
     await expect(copyright).toHaveText('© 2027 RMUTL Docs, All right reserved. V.1.0.0')
     for (const width of [320, 768, 1440]) {
       await page.setViewportSize({ width, height: 850 })
       await expect(copyright).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+      if (path === '/en/') {
+        const phraseRects = await page.locator('.home-hero h1').evaluate(async heading => {
+          await document.fonts.ready
+          const title = heading.firstChild as Text
+          const phrase = 'Knowledge Base'
+          const start = title.data.replaceAll('\u00a0', ' ').indexOf(phrase)
+          const range = document.createRange()
+          range.setStart(title, start)
+          range.setEnd(title, start + phrase.length)
+          return range.getClientRects().length
+        })
+        expect(phraseRects).toBe(1)
+      }
     }
+    await expect(page.locator('.home-hero-art')).toBeVisible()
   }
 })
 
@@ -87,6 +134,18 @@ test('Thai homepage passes automated WCAG AA checks', async ({ page }) => {
   await expect(page.locator('html')).toHaveClass(/dark/)
   const darkResults = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
   expect(darkResults.violations).toEqual([])
+})
+
+test('catalog pages retain readable mobile layout and accessible controls', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 850 })
+  await page.emulateMedia({ colorScheme: 'dark' })
+  for (const path of ['/articles/', '/account/', '/en/faq/', '/support/', '/en/developer/']) {
+    await page.goto(path)
+    await expect(page.locator('main h1')).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+    expect(results.violations).toEqual([])
+  }
 })
 
 test('local and preview builds load no analytics and show no consent banner', async ({ page }) => {

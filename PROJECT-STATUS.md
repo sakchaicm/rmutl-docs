@@ -2,9 +2,10 @@
 
 - WP01 · ยืนยัน ZIP ต้นฉบับด้วย SHA-256, CRC และ manifest แล้ว Design candidate ยังรอ signed review
 - WP02 · มี VitePress Foundation และชุดหลักฐาน local acceptance สำหรับ DOCS-R02/R24
-- Content migration · 74 รายการใน inventory ยัง HOLD, บทความจริงที่เผยแพร่ 0 รายการ
+- WP03 · เพิ่มหน้ารวมบทความ FAQ หน้านักพัฒนา หน้าช่วยเหลือ และ 404 พร้อมรายการจาก metadata ที่ผ่าน gate หน้าแรกใช้ hero และการ์ดตามแบบที่ผู้ใช้ยืนยัน [เอกสารออกแบบ](governance/design/design-system.md) · [ผลตรวจและภาพก่อน–หลัง](governance/design/validation-record.md)
+- Content migration · ทะเบียน WP01 มี 74 รายการ ใน build ท้องถิ่นมีคู่มือ RMUTL Account 4 เรื่อง คู่ภาษาไทยและอังกฤษรวม 8 หน้าจาก H005, H006, H016, H008
 - Owner, content rights, CI identity, cloud และ privacy review · OPEN
-- Production · นักพัฒนาตรวจเนื้อหา ตั้ง status เป็น approved และ deploy เองเมื่อ `pnpm verify` ผ่าน ไม่มีขั้นลงนาม (ADR-010)
+- **Production Release Status · HOLD สำหรับ WP03 ตามขอบเขตงานนี้** กระบวนการ deploy ยังคงอ้าง [ADR-010](adr/ADR-010.md)
 - Notion · รอ URL ปลายทางที่ยืนยันได้ ดู notion-handoff.md
 
-ดู [Validation WP02](governance/wp02/validation-record.md) และ [WP03 handoff](governance/wp02/wp03-handoff.md)
+ดู [Validation WP02](governance/wp02/validation-record.md) และ [ส่งต่องานหลัง WP03](governance/design/next-work-package.md)

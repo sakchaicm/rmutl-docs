@@ -5,7 +5,7 @@ import { normalizePath } from 'vite'
 import { defineConfig } from 'vitepress'
 import type { DefaultTheme } from 'vitepress'
 import { categories, localizedPath, origin } from '../../scripts/catalog.ts'
-import type { Language } from '../../scripts/catalog.ts'
+import type { CatalogEntry, Language } from '../../scripts/catalog.ts'
 
 const run = process.env.DOCS_INTERNAL_STAGE
 if (!run || !isAbsolute(run)) throw new Error('Use pnpm docs:dev or pnpm docs:build to prepare the publication source')
@@ -16,9 +16,7 @@ const analyticsId = process.env.VERCEL_ENV === 'production' || process.env.DOCS_
   : ''
 if (analyticsId && !/^G-[A-Z0-9]{4,16}$/.test(analyticsId)) throw new Error('Invalid DOCS_GA_ID')
 
-const articles = JSON.parse(readFileSync(join(run, 'articles.json'), 'utf8')) as {
-  id: string; lang: Language; category: string; title: string; route: string
-}[]
+const articles = JSON.parse(readFileSync(join(run, 'articles.json'), 'utf8')) as CatalogEntry[]
 
 function theme(lang: Language): DefaultTheme.Config {
   const th = lang === 'th'
@@ -31,6 +29,7 @@ function theme(lang: Language): DefaultTheme.Config {
           text: category[lang], link: localizedPath(lang, '/' + category.slug + '/'),
         })),
       },
+      { text: th ? 'บทความทั้งหมด' : 'All articles', link: localizedPath(lang, '/articles/') },
     ],
     sidebar: Object.fromEntries(categories.map(category => {
       const route = localizedPath(lang, '/' + category.slug + '/')

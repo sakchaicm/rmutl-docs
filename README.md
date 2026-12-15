@@ -46,6 +46,14 @@ GitHub Actions รัน `pnpm verify` นักพัฒนา deploy ไป Ve
 
 [เอกสารสถาปัตยกรรม](ARCHITECTURE.md) · [หลักฐานและข้อกำหนดที่เกี่ยวข้อง](evidence/references.md#system-architecture-snapshot-2026-12-15)
 
+## DOCS-WP03
+
+สถานะการเผยแพร่ production สำหรับ WP03 คือ **HOLD**
+
+- [Showcase research และ Design Reference Matrix](governance/design/showcase-research.md)
+- [UI/UX และ design system](governance/design/design-system.md) · [รายการส่วนประกอบ](governance/design/component-inventory.md)
+- [ผลตรวจและภาพก่อน–หลัง](governance/design/validation-record.md) · [ส่งต่องาน](governance/design/next-work-package.md)
+
 ## โครงสร้าง repository
 
 | ตำแหน่ง | ใช้สำหรับ |

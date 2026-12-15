@@ -15,6 +15,7 @@
 - ใช้ชุดฟอนต์เดียวกับ ARIT NET 11: Anuphan (หัวข้อ), Inter + Noto Sans Thai (เนื้อหา) และ IBM Plex Mono (โค้ด) self-host จาก `@fontsource` ที่ pin เวอร์ชัน (SIL OFL 1.1) เฉพาะ woff2 ไม่เรียก Google Fonts; Inter มากับ VitePress
 - เพิ่มตรา RMUTL Docs (ตัวเลือก C "R บนหน้ากระดาษ" จากหน้า Logo & Favicon ใน Design canvas) ใน header ทั้งโหมดสว่างและมืด พร้อม `favicon.svg` (สลับสีตามโหมดระบบ), `favicon.ico` 16/32/48 และ `apple-touch-icon.png` 180
 - static audit รับไฟล์ตราเฉพาะ 3 ไฟล์ที่ตรงกับต้นฉบับใน `docs/.vitepress/theme/brand/` แบบ byte ต่อ byte
+- เพิ่ม hero image (แบบ B คลังเอกสาร) ข้างข้อความ hero บนจอกว้างตั้งแต่ 960px เป็น SVG ในหน้า มีสีสำหรับโหมดสว่างและมืด
 
 ## คู่มือ Account & Identity ภาษาอังกฤษ
 

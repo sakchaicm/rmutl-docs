@@ -8,6 +8,6 @@ CR-06,pin versions and prove fail-closed artifact gate,Platform,WP02,OPEN,,gover
 CR-07,Thai/English search and translations,QA,WP06,OPEN,,governance/wp02/validation-record.md; evidence/references.md#readme-project-overview
 CR-08,DPO and GA consent/privacy approval,DPO,WP07,OPEN,,
 CR-09,Vercel plan/protection and domain ownership,Platform,WP08,OPEN,,guides/development.md; evidence/references.md#system-architecture-snapshot-2026-12-15
-CR-10,"runtime (including DOCS-R01 homepage copy and DOCS-R09 footer checks), accessibility, recovery and owner release",QA,WP09/10,OPEN,,governance/wp02/validation-record.md
+CR-10,"runtime (including DOCS-R01 homepage copy and DOCS-R09 footer checks), accessibility, recovery and owner release",QA,WP09/10,OPEN,,governance/wp02/validation-record.md; governance/design/validation-record.md; governance/design/validation-record.md#การตัดบรรทัดหัวข้อ-hero-ภาษาอังกฤษ
 CR-11,Notion destination exact page not found,KM,WP01,OPEN,,
 CR-12,verify CI identity and publication authorization separation,Security,WP08,CLOSED,adr/ADR-010.md,adr/ADR-009.md; diagrams/rmutl-docs-system-architecture.html; README.md#สถาปัตยกรรมระบบ-stack-diagram
