@@ -76,7 +76,7 @@
 }
 /* Design-mapped VitePress variables, shared by both modes. */
 :root {
-  --vp-sidebar-bg-color: var(--docs-surface-sunken);
+  --vp-sidebar-bg-color: var(--vp-c-bg);
   --vp-code-color: var(--docs-code-text);
   --vp-code-bg: var(--docs-surface);
   --vp-code-block-bg: var(--docs-surface-sunken);
@@ -94,6 +94,11 @@
 /* Site header */
 .VPNavBar.home { background-color: var(--vp-c-bg); border-bottom: 1px solid var(--vp-c-divider); }
 .VPNavBarMenuLink.active { box-shadow: inset 0 -2px 0 var(--vp-c-brand-1); }
+/* The sidebar shares the page background, so the header rule runs unbroken across it. */
+@media (min-width: 960px) {
+  .VPNavBarTitle.has-sidebar .title { border-bottom-color: transparent !important; }
+  .VPNavBar.has-sidebar .divider { padding-left: 0 !important; }
+}
 @media (min-width: 768px) {
   .VPNav .VPNavBarSearch .DocSearch-Button {
     height: 44px; padding: 0 12px; border-radius: 8px;
@@ -425,8 +430,6 @@
     display: block;
     flex: 0 0 18rem;
     padding: var(--docs-space-6);
-    border-right: 1px solid var(--vp-c-divider);
-    background: var(--docs-surface-sunken);
     font-size: .875rem;
     line-height: 1.5rem;
   }
@@ -535,7 +538,6 @@
 }
 
 /* Document page: sidebar */
-.VPSidebar { border-right: 1px solid var(--vp-c-divider); }
 .VPSidebarItem.level-0 > .item .text { font-weight: 600; color: var(--vp-c-text-1); }
 .VPSidebarItem.level-1 .text { color: var(--vp-c-text-2); }
 .VPSidebarItem.level-1 > .item { margin-inline: -.75rem; padding-inline: .75rem; border-radius: .25rem; }
