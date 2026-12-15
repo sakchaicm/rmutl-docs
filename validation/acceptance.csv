@@ -1,12 +1,12 @@
 acceptance_id,requirement_id,phase,expected,evidence_required,status,evidence_ref
 DOCS-AC01,DOCS-R01,WP03,homepage/category routes render and navigation usable,"authorized lab / capture logs, commit and reviewer",PASS,governance/design/validation-record.md
-DOCS-AC02,DOCS-R02,WP02,valid fixture builds and invalid rejected,"authorized lab / capture logs, commit and reviewer",PASS,governance/wp02/evidence/local-verify.log
+DOCS-AC02,DOCS-R02,WP02,valid fixture builds and invalid rejected,"authorized lab / capture logs, commit and reviewer",PASS,governance/wp02/evidence/local-verify.log; evidence/references.md#article-keyword-metadata
 DOCS-AC03,DOCS-R03,WP03,article keyboard navigation and links tested,"authorized lab / capture logs, commit and reviewer",PASS,governance/design/validation-record.md
 DOCS-AC04,DOCS-R04,WP06,≥90% top-5 on frozen 30-query suite,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
-DOCS-AC05,DOCS-R05,WP05,approved assets accessible; restricted assets absent,"authorized lab / capture logs, commit and reviewer",NOT_RUN,evidence/references.md#rmutl-account-registration-images; evidence/references.md#rmutl-account-password-reset-images; evidence/references.md#rmutl-account-password-change-and-2fa-images; evidence/references.md#rmutl-account-profile-update-images
-DOCS-AC06,DOCS-R06,WP05,each migrated doc links source ID and review evidence,"authorized lab / capture logs, commit and reviewer",NOT_RUN,evidence/references.md#rmutl-account-registration-images; evidence/references.md#rmutl-account-password-reset-images; evidence/references.md#rmutl-account-password-change-and-2fa-images; evidence/references.md#rmutl-account-profile-update-images
-DOCS-AC07,DOCS-R07,WP05,each candidate has approved decision before publishing,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
-DOCS-AC08,DOCS-R08,WP06,same doc_id paired; missing translation clear fallback,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
+DOCS-AC05,DOCS-R05,WP05,approved assets accessible; restricted assets absent,"authorized lab / capture logs, commit and reviewer",NOT_RUN,evidence/references.md#rmutl-account-registration-images; evidence/references.md#rmutl-account-password-reset-images; evidence/references.md#rmutl-account-password-change-and-2fa-images; evidence/references.md#rmutl-account-profile-update-images; evidence/references.md#digital-signature-draft-illustrations; evidence/references.md#digital-signature-publication-review
+DOCS-AC06,DOCS-R06,WP05,each migrated doc links source ID and review evidence,"authorized lab / capture logs, commit and reviewer",NOT_RUN,evidence/references.md#rmutl-account-registration-images; evidence/references.md#rmutl-account-password-reset-images; evidence/references.md#rmutl-account-password-change-and-2fa-images; evidence/references.md#rmutl-account-profile-update-images; evidence/references.md#digital-signature-draft-illustrations; evidence/references.md#digital-signature-publication-review; evidence/references.md#digital-signature-english-translations
+DOCS-AC07,DOCS-R07,WP05,each candidate has approved decision before publishing,"authorized lab / capture logs, commit and reviewer",NOT_RUN,evidence/references.md#digital-signature-publication-review
+DOCS-AC08,DOCS-R08,WP06,same doc_id paired; missing translation clear fallback,"authorized lab / capture logs, commit and reviewer",NOT_RUN,evidence/references.md#digital-signature-english-translations
 DOCS-AC09,DOCS-R09,WP03,320/768/1440 viewport no horizontal overflow except code,"authorized lab / capture logs, commit and reviewer",PASS,governance/design/validation-record.md
 DOCS-AC10,DOCS-R10,WP04,unapproved PR cannot release; CODEOWNERS and evidence,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
 DOCS-AC11,DOCS-R11,WP04,valid approved metadata displays verified review date,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
@@ -16,18 +16,18 @@ DOCS-AC14,DOCS-R14,WP07,initial + each route exactly once when opted in,"authori
 DOCS-AC15,DOCS-R15,WP07,allowlisted events/parameters only; no raw query,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
 DOCS-AC16,DOCS-R16,WP07,restricted dashboard; actual data only,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
 DOCS-AC17,DOCS-R17,WP08,approved commit reproducible from frozen lockfile,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
-DOCS-AC18,DOCS-R18,WP08,"assigned DNS record, valid cert, redirect, canonical","authorized lab / capture logs, commit and reviewer",NOT_RUN,
-DOCS-AC19,DOCS-R19,WP09,only public approved ID/URL/version/language,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
-DOCS-AC20,DOCS-R20,WP09,no action against ticket system; approved URLs work,"authorized lab / capture logs, commit and reviewer",NOT_RUN,evidence/references.md#rmutl-account-support-contacts
+DOCS-AC18,DOCS-R18,WP08,"assigned DNS record, valid cert, redirect, canonical","authorized lab / capture logs, commit and reviewer",NOT_RUN,evidence/references.md#homepage-seo-metadata; evidence/references.md#homepage-json-ld
+DOCS-AC19,DOCS-R19,WP09,only public approved ID/URL/version/language,"authorized lab / capture logs, commit and reviewer",NOT_RUN,evidence/references.md#digital-signature-english-translations
+DOCS-AC20,DOCS-R20,WP09,no action against ticket system; approved URLs work,"authorized lab / capture logs, commit and reviewer",NOT_RUN,evidence/references.md#rmutl-account-support-contacts; evidence/references.md#digital-signature-support-contacts; evidence/references.md#digital-signature-plain-text-department
 DOCS-AC21,DOCS-R21,WP09,"axe + manual keyboard, focus and screenreader review","authorized lab / capture logs, commit and reviewer",NOT_RUN,
 DOCS-AC22,DOCS-R22,WP09,LCP≤2.5s INP≤200ms CLS≤0.1 p75; field data later,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
-DOCS-AC23,DOCS-R23,WP09,build/link audit zero failures,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
+DOCS-AC23,DOCS-R23,WP09,build/link audit zero failures,"authorized lab / capture logs, commit and reviewer",NOT_RUN,evidence/references.md#homepage-seo-metadata
 DOCS-AC24,DOCS-R24,WP02,draft/restricted/sensitive fixture absent in HTML/assets/index/map,"authorized lab / capture logs, commit and reviewer",PASS,governance/wp02/evidence/local-verify.log
-DOCS-AC25,DOCS-R25,WP05,"redacted test screenshots; no personal data, QR secrets, tokens","authorized lab / capture logs, commit and reviewer",NOT_RUN,evidence/references.md#rmutl-account-registration-images; evidence/references.md#rmutl-account-password-reset-images; evidence/references.md#rmutl-account-password-change-and-2fa-images; evidence/references.md#rmutl-account-profile-update-images
+DOCS-AC25,DOCS-R25,WP05,"redacted test screenshots; no personal data, QR secrets, tokens","authorized lab / capture logs, commit and reviewer",NOT_RUN,evidence/references.md#rmutl-account-registration-images; evidence/references.md#rmutl-account-password-reset-images; evidence/references.md#rmutl-account-password-change-and-2fa-images; evidence/references.md#rmutl-account-profile-update-images; evidence/references.md#digital-signature-draft-illustrations; evidence/references.md#digital-signature-publication-review
 DOCS-AC26,DOCS-R26,WP07,denied/no consent no GA requests; strip query/referrer,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
 DOCS-AC27,DOCS-R27,WP08,unauthorized request denied; no GA real property,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
 DOCS-AC28,DOCS-R28,WP08,"locked dependency, action SHA pin, audit and secret scan","authorized lab / capture logs, commit and reviewer",NOT_RUN,
 DOCS-AC29,DOCS-R29,WP09,restore known approved build on local NGINX; rollback exercise,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
 DOCS-AC30,DOCS-R30,WP10,monitor externally after release; not guaranteed by design,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
-DOCS-AC31,DOCS-R31,WP04,100% approved docs valid with evidence reference,"authorized lab / capture logs, commit and reviewer",NOT_RUN,
+DOCS-AC31,DOCS-R31,WP04,100% approved docs valid with evidence reference,"authorized lab / capture logs, commit and reviewer",NOT_RUN,evidence/references.md#digital-signature-publication-review; evidence/references.md#article-keyword-metadata
 DOCS-AC32,DOCS-R32,FUTURE,retrieval authorization test before any internal integration,"authorized lab / capture logs, commit and reviewer",NOT_RUN,

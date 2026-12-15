@@ -79,3 +79,73 @@ The [README](../README.md) summarizes the project scope and local workflow using
 คู่มือ DOCS-ACC-HT-004 ฉบับไทยเวอร์ชัน 1.0.3 ใช้ภาพ `update-rmutl-account-profile-step-01.webp` ถึง `update-rmutl-account-profile-step-11.webp` รวม 224,322 ไบต์ ฉบับอังกฤษอ้างเวอร์ชันต้นฉบับล่าสุดเพราะขั้นตอนที่แปลตรงกัน หลักฐานนี้ครอบคลุม DOCS-R05, DOCS-R06 และ DOCS-R25 ในส่วนรูปประกอบของคู่มือนี้ [บทความภาษาไทย](../content/approved/articles/update-rmutl-account-profile.md) · [RTM](../validation/rtm.csv)
 
 ตรวจหน้าเว็บใน Chromium ที่ 1440 และ 390 px ภาพทั้ง 11 โหลดด้วย `image/webp` อยู่ใต้ขั้นตอนที่ตรงกัน มีข้อความอธิบายภาพ และอยู่ในขอบจอ `pnpm content:audit` ตรวจผ่าน 178 ไฟล์และพบเฉพาะ WebP ที่เตรียมไว้ 11 ไฟล์สำหรับคู่มือนี้ในรายการไฟล์เผยแพร่
+
+## Digital signature draft illustrations
+
+วันที่ 15 ธันวาคม 2569 เพิ่มแผนภาพ WebP ที่วาดขึ้นใหม่ 8 ภาพ รวม 287,020 ไบต์ ในร่างภาษาไทยเวอร์ชัน 0.1.1 ทั้ง 4 เรื่อง ภาพใช้ชื่อเมนูตามร่างและตัวอย่างเอกสารสมมติ ไม่มีข้อมูลส่วนบุคคล ลายมือชื่อจริง ค่า Fingerprint จริง หรือ EXIF/XMP [RMUTL Help Desk หมวด 7](https://help.rmutl.ac.th/knowledgebase.php?category=7) · [ทะเบียนเนื้อหา](../inventory/content-inventory.csv)
+
+| ร่าง | รหัสต้นทาง | แผนภาพที่เพิ่ม |
+| --- | --- | --- |
+| DOCS-DSG-HT-001 | H017 | เพิ่ม Digital ID และตรวจข้อมูลใน Certificate Details |
+| DOCS-DSG-HT-002 | H018, H013 | เปิดเครื่องมือลงลายมือชื่อและวางกรอบบน PDF |
+| DOCS-DSG-HT-003 | H014 | ตรวจ Fingerprint ก่อนนำเข้าและอ่าน Certification Path |
+| DOCS-DSG-HT-004 | H019 | ตรวจลายมือชื่อทุกรายการและอ่านสถานะผลตรวจ |
+
+เก็บภาพคู่กับร่างใน `.work/drafts/digital-signature/media/` และอ้างด้วยพาธสัมพัทธ์เพื่อเปิดจากร่างในเครื่อง ตรวจ Markdown และตรวจทั้ง 8 ภาพใน Chromium ที่ 1440 และ 390 px แล้ว ภาพโหลดครบ มีข้อความอธิบายภาพและคำบรรยาย `pnpm content:audit` ตรวจผ่าน 178 ไฟล์ และไม่พบเส้นทางร่างหรือไฟล์ภาพชุดนี้ในรายการเผยแพร่ HTML, index, sitemap และ bundles หลักฐานนี้ครอบคลุมการเตรียมร่างในส่วน DOCS-R05, DOCS-R06 และ DOCS-R25 [RTM](../validation/rtm.csv)
+
+## Digital signature publication review
+
+วันที่ 15 ธันวาคม 2569 ตรวจเนื้อหาและอนุมัติคู่มือภาษาไทย DOCS-DSG-HT-001 ถึง DOCS-DSG-HT-004 เวอร์ชัน 1.0.0 ตาม ADR-010 นำบทความและแผนภาพ WebP ที่จัดทำเอง 8 ภาพเข้า `content/approved/` พร้อมระบุช่องทางติดต่อของงานพัฒนาระบบสารสนเทศ ใช้ H018 เป็นแหล่งหลักของคู่มือลงนามและเก็บ H013 ฉบับปี 2024 เป็นแหล่งอ้างอิงในเรื่องเดียวกันตาม DUP-04 [RMUTL Help Desk หมวด 7](https://help.rmutl.ac.th/knowledgebase.php?category=7) · [ช่องทางติดต่อ ARIT](https://arit.rmutl.ac.th/page/contact) · [ทะเบียนเนื้อหา](../inventory/content-inventory.csv) · [ทะเบียนเนื้อหาซ้ำ](../inventory/duplicate-register.csv)
+
+ตรวจเส้นทางเมนูลงนามและการตรวจลายมือชื่อเทียบกับเอกสาร Adobe ตรวจลิงก์ไฟล์ใบรับรองที่ H014 ระบุด้วยคำขอ HEAD ได้ HTTP 200 คู่มือกำหนดให้ขอค่า Fingerprint ที่ยืนยันแล้วจากผู้ดูแลผ่านอีกช่องทางก่อนนำเข้า การตรวจรอบนี้ใช้ต้นทางสาธารณะและเว็บไซต์ที่ build ในเครื่อง โดยไม่มีการนำเข้าใบรับรองหรือทดสอบลงนามด้วย Digital ID จริง [การลงนามใน Adobe Acrobat](https://helpx.adobe.com/acrobat/desktop/e-sign-documents/fill-sign-documents/add-digital-sign.html) · [การตรวจลายมือชื่อใน Adobe Acrobat](https://helpx.adobe.com/acrobat/desktop/e-sign-documents/manage-digital-signatures/validate-digital-sign.html) · [ต้นทาง H014](https://help.rmutl.ac.th/knowledgebase.php?article=14)
+
+ตรวจ Chromium ที่ 1440 และ 390 px แล้ว หน้าหมวดแสดงครบ 4 เรื่องและทุกภาพโหลดในขอบจอ ตรวจพบทั้ง 4 หน้าใน knowledge index และ sitemap และค้นหาคู่มือผ่าน Local Search ได้ `pnpm content:audit` ตรวจผ่านไฟล์ build 204 ไฟล์ ชุด build มีบทความสาธารณะ 12 หน้าและ assets 37 ไฟล์ หลักฐานนี้ครอบคลุมเอกสารชุดนี้ใน DOCS-R05, DOCS-R06, DOCS-R07, DOCS-R25 และ DOCS-R31 [RTM](../validation/rtm.csv)
+
+Lint, typecheck, unit tests 24 รายการ, metadata validation, build และ artifact audit ผ่าน ชุด Playwright 13 รายการผ่านบน Chromium Headless Shell revision 1255 เมื่อเปิด fixture server แยก เนื่องจากคำสั่งรวมบน Windows ไม่คืนผลหลังรายงานผลทดสอบแต่ละรายการ
+
+## Digital signature support contacts
+
+วันที่ 15 ธันวาคม 2569 ปรับช่องทางติดต่อในคู่มือลายมือชื่อดิจิทัลภาษาไทย DOCS-DSG-HT-001 ถึง DOCS-DSG-HT-004 เป็นเวอร์ชัน 1.0.1 ครอบคลุมต้นทาง H017, H018, H013, H014 และ H019 ใช้เบอร์ 053-921444 ต่อ 1579 ตามที่ผู้ใช้ระบุ และเชื่อมชื่อหน่วยงานที่ดูแลการใช้งานไปยังหน้าติดต่อของสำนักฯ [หน้าติดต่อ ARIT](https://arit.rmutl.ac.th/page/contact) · [ทะเบียนเนื้อหา](../inventory/content-inventory.csv)
+
+ตรวจใน Chromium จาก build ในเครื่องแล้ว ทั้ง 4 หน้าแสดงเบอร์ต่อ 1579 และลิงก์ชื่อหน่วยงานถูกต้อง ดัชนีระบุเวอร์ชัน 1.0.1 การตรวจไฟล์ build ทั้ง 204 ไฟล์และการทดสอบ Playwright ทั้ง 13 รายการผ่าน
+
+### Digital signature plain-text department
+
+วันที่ 15 ธันวาคม 2569 ปรับคู่มือ DOCS-DSG-HT-001 ถึง DOCS-DSG-HT-004 เป็นเวอร์ชัน 1.0.2 ให้แสดงชื่อหน่วยงานที่ดูแลการใช้งานเป็นข้อความธรรมดาตามที่ผู้ใช้ระบุ ช่องทางติดต่อในแต่ละเรื่องใช้เบอร์ต่อ 1579 และมีลิงก์ Help Desk สำหรับแจ้งปัญหา [ทะเบียนเนื้อหา](../inventory/content-inventory.csv)
+
+ตรวจ HTML ใน Chromium จาก build ในเครื่องแล้วทั้ง 4 หน้าแสดงชื่อหน่วยงานเป็นข้อความธรรมดา เบอร์ต่อ 1579 และลิงก์ Help Desk การตรวจไฟล์ build ผ่าน 204 ไฟล์
+
+## Homepage SEO metadata
+
+วันที่ 15 ธันวาคม 2569 เพิ่ม title, description, keywords, ข้อมูลผู้จัดทำ, Open Graph และ X/Twitter Card สำหรับหน้าแรกไทยและอังกฤษ ใช้ canonical ของแต่ละหน้าและ `hreflang` เฉพาะหน้าที่มีคู่ภาษา โดยให้ภาษาไทยเป็น `x-default` เพิ่มภาพ JPEG 1200 × 630 พิกเซลทั้งสองภาษาใน allowlist จากภาพประกอบและเครื่องหมายเดิมของเว็บไซต์ [การตั้งค่า VitePress](../docs/.vitepress/config.ts) · [ข้อมูลหน้าแรกตามภาษา](../scripts/seo.ts) · [VitePress transformPageData](https://vuejs.github.io/vitepress/v1/reference/site-config#transformpagedata)
+
+ใช้ `VERCEL_ENV=production` เปิด `index, follow, max-image-preview:large` สำหรับหน้าที่เผยแพร่ได้ ส่วน build ในเครื่อง หน้า Preview และ 404 ใช้ `noindex, nofollow` เซิร์ฟเวอร์พรีวิวท้องถิ่นส่ง `X-Robots-Tag: noindex, nofollow` ด้วย [Vercel System Environment Variables](https://vercel.com/docs/environment-variables/system-environment-variables#VERCEL_ENV) · [Google Search Central: Robots meta tag](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
+
+ตรวจ HTML หน้าแรกทั้งสองภาษาและการอัปเดต metadata เมื่อเปลี่ยนหน้าใน Chromium ตรวจรอบ build แยกในโหมด production แล้วว่าหน้าสาธารณะเปิดให้จัดทำดัชนีและหน้า 404 ใช้ `noindex` ตัวตรวจรับไฟล์ build ผ่าน 206 ไฟล์ และ Playwright ผ่าน 14 รายการ หลักฐานครอบคลุม canonical และการตรวจลิงก์ในส่วนของ DOCS-R18 และ DOCS-R23 [RTM](../validation/rtm.csv)
+
+## Article keyword metadata
+
+วันที่ 15 ธันวาคม 2569 เพิ่ม `keywords` ใน frontmatter ของบทความสาธารณะทั้ง 12 หน้า ครอบคลุมภาษาไทยและอังกฤษ คู่มือรีเซ็ตรหัสผ่านฉบับไทยใช้คำทั้งห้าตามที่ผู้ใช้ให้มา ส่วนบทความอื่นใช้คำตามเนื้อหาและภาษาของแต่ละฉบับ สคีมารองรับบทความเดิมที่ไม่มีฟิลด์นี้และตรวจรูปแบบรายการก่อนส่งออกเป็น `<meta name="keywords">` [ตัวอย่างคู่มือรีเซ็ตรหัสผ่าน](../content/approved/articles/reset-rmutl-account-password.md) · [สคีมา](../schema/metadata.schema.yaml)
+
+ตรวจพบ meta keywords ตรงกับ frontmatter ทั้ง 12 หน้าใน build ท้องถิ่น Unit tests ผ่าน 27 รายการ Playwright ผ่าน 14 รายการ และ `pnpm content:audit` ตรวจผ่าน 206 ไฟล์ หลักฐานนี้ครอบคลุม DOCS-R02 และ DOCS-R31 [RTM](../validation/rtm.csv)
+
+## Homepage JSON-LD
+
+วันที่ 15 ธันวาคม 2569 เพิ่ม structured data ตามที่ผู้ใช้ให้มาใน `<head>` ของหน้าแรกไทยและอังกฤษด้วย `<script type="application/ld+json">` กราฟใช้ ID ชุดเดียวกันสำหรับมหาวิทยาลัย สำนักวิทยบริการและเทคโนโลยีสารสนเทศ และ RMUTL Docs โดยระบุทั้งสองภาษาของเว็บไซต์ [ข้อมูล SEO](../scripts/seo.ts)
+
+ตรวจจาก HTML ที่ build แล้วว่าทั้งสองหน้ามีกราฟเดียวและค่าตรงกับต้นฉบับครบ และหน้าเอกสารยังส่งออก BreadcrumbList การตรวจไฟล์ build ผ่าน 206 ไฟล์ [RTM](../validation/rtm.csv)
+
+## Digital signature English translations
+
+วันที่ 15 ธันวาคม 2569 เพิ่มคู่มือภาษาอังกฤษเวอร์ชัน 1.0.0 ทั้ง 4 เรื่องจากฉบับไทยเวอร์ชัน 1.0.2 ใช้ `doc_id` และรหัสต้นทางเดิม แปลหัวข้อ ขั้นตอน ตาราง คำเตือน และข้อความอธิบายภาพ พร้อมใช้ภาพประกอบเดิมทั้ง 8 ภาพและเบอร์ติดต่อ 053-921444 ต่อ 1579 [ทะเบียนเนื้อหา](../inventory/content-inventory.csv)
+
+| รหัสคู่มือ | แหล่งต้นทาง | ฉบับอังกฤษ |
+| --- | --- | --- |
+| DOCS-DSG-HT-001 | H017 | [Prepare Adobe Acrobat for digital signing](../content/approved/articles/prepare-adobe-acrobat-digital-id-en.md) |
+| DOCS-DSG-HT-002 | H018, H013 | [Digitally sign a PDF in Adobe Acrobat](../content/approved/articles/sign-pdf-adobe-acrobat-en.md) |
+| DOCS-DSG-HT-003 | H014 | [Set up trust for TUC-CA certificates in Adobe Acrobat](../content/approved/articles/trust-tuc-ca-certificate-en.md) |
+| DOCS-DSG-HT-004 | H019 | [Validate and troubleshoot digital signatures in Adobe Acrobat](../content/approved/articles/validate-signature-troubleshooting-en.md) |
+
+ตัวตรวจอ่านดัชนี Local Search ได้ทั้งแบบสตริงปกติและ template literal ที่ไม่มีการแทรกนิพจน์ เพื่อรองรับรูปแบบที่ตัว minify เลือกใช้กับดัชนีภาษาอังกฤษหลังเพิ่มคำแปล แล้วตรวจ URL กับรายการบทความอนุมัติในแต่ละภาษา [RTM](../validation/rtm.csv)
+
+ตรวจโครงสร้างของคำแปลเทียบกับฉบับไทยทั้ง 4 เรื่องแล้ว หัวข้อ ขั้นตอน ตาราง คำเตือน ลิงก์ และภาพประกอบครบ ใน build ท้องถิ่น หน้าหมวดแสดงครบทั้งสองภาษาและสลับฉบับได้ทั้งสองทิศทาง ตรวจพบคู่ภาษาใน sitemap และ knowledge index และค้นหาด้วย Local Search ภาษาอังกฤษได้ Unit tests ผ่าน 27 รายการ Playwright ผ่าน 14 รายการ และตัวตรวจรับไฟล์ build ผ่าน 222 ไฟล์

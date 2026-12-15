@@ -21,6 +21,12 @@ tags:
 - change-password
 - 2fa
 - google-authenticator
+keywords:
+  - RMUTL Account
+  - Change Password
+  - Two-Factor Authentication
+  - 2FA
+  - Google Authenticator
 translated_from_version: '1.0.3'
 audience:
 - student

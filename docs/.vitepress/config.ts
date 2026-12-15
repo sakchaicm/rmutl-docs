@@ -4,15 +4,17 @@ import { isAbsolute, join, resolve } from 'node:path'
 import { normalizePath } from 'vite'
 import { defineConfig } from 'vitepress'
 import type { DefaultTheme, HeadConfig } from 'vitepress'
-import { categories, localizedPath, origin } from '../../scripts/catalog.ts'
+import { categories, guidePages, localizedPath, origin, shellRoutes } from '../../scripts/catalog.ts'
 import type { CatalogEntry, Language } from '../../scripts/catalog.ts'
+import { homeSeo, jsonLd } from '../../scripts/seo.ts'
 import { articleMarkup } from './articleMarkup.ts'
 
 const run = process.env.DOCS_INTERNAL_STAGE
 if (!run || !isAbsolute(run)) throw new Error('Use pnpm docs:dev or pnpm docs:build to prepare the publication source')
 
 // GA4 loads only in production builds (Vercel production or DOCS_ANALYTICS=1), never in local or preview builds.
-const analyticsId = process.env.VERCEL_ENV === 'production' || process.env.DOCS_ANALYTICS === '1'
+const production = process.env.VERCEL_ENV === 'production'
+const analyticsId = production || process.env.DOCS_ANALYTICS === '1'
   ? process.env.DOCS_GA_ID ?? 'G-6XBB8KK6T0'
   : ''
 if (analyticsId && !/^G-[A-Z0-9]{4,16}$/.test(analyticsId)) throw new Error('Invalid DOCS_GA_ID')
@@ -32,7 +34,7 @@ function theme(lang: Language): DefaultTheme.Config {
       },
       { text: th ? 'บทความทั้งหมด' : 'All articles', link: localizedPath(lang, '/articles/') },
     ],
-    sidebar: Object.fromEntries(categories.map(category => {
+    sidebar: Object.fromEntries([...categories.map(category => {
       const route = localizedPath(lang, '/' + category.slug + '/')
       return [route, [{
         text: category[lang],
@@ -42,7 +44,10 @@ function theme(lang: Language): DefaultTheme.Config {
             .map(article => ({ text: article.title, link: article.route })),
         ],
       }]]
-    })),
+    }), [localizedPath(lang, '/getting-started/'), [{
+      text: th ? 'แนะนำ' : 'Introduction',
+      items: guidePages.map(page => ({ text: page[lang], link: localizedPath(lang, '/' + page.slug + '/') })),
+    }]]]),
     outline: { level: [2, 3], label: th ? 'ในหน้านี้' : 'On this page' },
     sidebarMenuLabel: th ? 'สารบัญ' : 'Menu',
     returnToTopLabel: th ? 'กลับด้านบน' : 'Return to top',
@@ -61,10 +66,16 @@ export default defineConfig({
   title: 'RMUTL Docs',
   description: 'ศูนย์คู่มือและคลังความรู้ มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา',
   head: [
-    ['link', { rel: 'icon', href: '/favicon.ico', sizes: '48x48' }],
+    ['meta', { name: 'author', content: 'สำนักวิทยบริการและเทคโนโลยีสารสนเทศ' }],
+    ['meta', { name: 'publisher', content: 'มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา' }],
+    ['meta', { name: 'copyright', content: 'มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา' }],
+    ['meta', { name: 'application-name', content: 'RMUTL Docs' }],
+    ['meta', { name: 'robots', content: 'noindex, nofollow' }],
+    ['link', { rel: 'icon', href: '/favicon.ico', sizes: 'any' }],
     ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
-    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
-    ['meta', { name: 'theme-color', content: '#6b3f17' }],
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' }],
+    ['meta', { name: 'theme-color', content: '#61402E' }],
+    ['meta', { name: 'color-scheme', content: 'light dark' }],
   ],
   srcDir: join(run, 'source'),
   outDir: join(run, 'dist'),
@@ -143,33 +154,50 @@ export default defineConfig({
       },
     },
   },
-  transformHead({ pageData, description }) {
+  transformPageData(pageData) {
     const article = pageData.frontmatter.article
-    if (!article) return []
-    const route = '/' + pageData.relativePath.replace(/\.md$/, '')
-    const tags: HeadConfig[] = [
-      ['meta', { name: 'description', content: description }],
-      ['link', { rel: 'canonical', href: origin + route }],
-    ]
+    const route = '/' + pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    const shell = shellRoutes.includes(route)
+    if (!shell && !article) return
+
+    const head: HeadConfig[] = [...(pageData.frontmatter.head ?? []), ['link', { rel: 'canonical', href: origin + route }]]
+    if (production) {
+      head.push(['meta', { name: 'robots', content: 'index, follow, max-image-preview:large' }])
+    }
+    const lang: Language = route.startsWith('/en/') ? 'en' : 'th'
+    if (shell || article?.hasTranslation) {
+      const thaiRoute = lang === 'th' ? route : shell ? route.slice(3) : article.alternate
+      const englishRoute = lang === 'en' ? route : shell ? localizedPath('en', route) : article.alternate
+      head.push(
+        ['link', { rel: 'alternate', hreflang: 'th', href: origin + thaiRoute }],
+        ['link', { rel: 'alternate', hreflang: 'en', href: origin + englishRoute }],
+        ['link', { rel: 'alternate', hreflang: 'x-default', href: origin + thaiRoute }],
+      )
+    }
+    pageData.frontmatter.head = head
+    if (route === localizedPath(lang)) {
+      const home = homeSeo(lang, route)
+      head.push(...home.head)
+      // Set the tab title without changing the visible title used by the home layout.
+      return { title: home.title, titleTemplate: false, description: home.description }
+    }
+  },
+  transformHead({ pageData }) {
+    const article = pageData.frontmatter.article
+    const category = categories.find(entry => entry.slug === article?.category)
+    if (!category) return []
+
+    // BreadcrumbList mirrors the visible breadcrumb (DocBreadcrumb) plus the page itself.
     const lang = article.lang as Language
-    const category = categories.find(entry => entry.slug === article.category)
-    if (category) {
-      // BreadcrumbList structured data mirrors the visible breadcrumb (DocBreadcrumb) plus the page itself.
-      const crumbs = [
-        { name: lang === 'th' ? 'หน้าหลัก' : 'Home', url: origin + localizedPath(lang) },
-        { name: category[lang], url: origin + localizedPath(lang, '/' + category.slug + '/') },
-        { name: pageData.title, url: origin + route },
-      ]
-      tags.push(['script', { type: 'application/ld+json' }, JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, name: crumb.name, item: crumb.url })),
-      }).replaceAll('<', '\\u003c')])
-    }
-    if (article.hasTranslation) {
-      tags.push(['link', { rel: 'alternate', hreflang: 'th', href: origin + (article.lang === 'th' ? route : article.alternate) }])
-      tags.push(['link', { rel: 'alternate', hreflang: 'en', href: origin + (article.lang === 'en' ? route : article.alternate) }])
-    }
-    return tags
+    const crumbs = [
+      { name: lang === 'th' ? 'หน้าหลัก' : 'Home', url: origin + localizedPath(lang) },
+      { name: category[lang], url: origin + localizedPath(lang, '/' + category.slug + '/') },
+      { name: pageData.title, url: origin + '/' + pageData.relativePath.replace(/\.md$/, '') },
+    ]
+    return [jsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, name: crumb.name, item: crumb.url })),
+    })]
   },
 })

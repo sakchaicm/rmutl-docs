@@ -71,7 +71,7 @@ function installBuild(output: string, buildReceipt: Record<string, Record<string
 const contentTypes: Record<string, string> = {
   '.html': 'text/html; charset=UTF-8', '.xml': 'application/xml', '.json': 'application/json', '.txt': 'text/plain; charset=UTF-8',
   '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2',
-  '.png': 'image/png', '.webp': 'image/webp',
+  '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg',
 }
 
 export function serveSite(directory: string, hashes: Record<string, string>, port: number) {
@@ -98,6 +98,7 @@ export function serveSite(directory: string, hashes: Record<string, string>, por
     response.writeHead(match ? 200 : 404, {
       'Content-Type': contentTypes[extname(file)] ?? 'application/octet-stream',
       'X-Content-Type-Options': 'nosniff',
+      'X-Robots-Tag': 'noindex, nofollow',
     })
     if (request.method === 'HEAD') response.end()
     else response.end(bytes)

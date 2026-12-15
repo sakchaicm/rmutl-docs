@@ -10,10 +10,13 @@ const articles = join(root, 'articles')
 const assets = join(root, 'assets')
 mkdirSync(articles, { recursive: true })
 mkdirSync(assets)
-const thai = article({}, '## คู่มือดอกบัว\n\nlotusguide synthetic fixture.\n\n![จุดสังเคราะห์](/media/dot.png)\n\n> [!NOTE] ข้อความตัวอย่าง')
+const thai = article({
+  keywords: ['คู่มือดอกบัว', 'ดอกบัว'],
+}, '## คู่มือดอกบัว\n\nlotusguide synthetic fixture.\n\n![จุดสังเคราะห์](/media/dot.png)\n\n> [!NOTE] ข้อความตัวอย่าง')
 const en = article({
   lang: 'en', translated_from_version: '1.0.0',
   title: 'Synthetic English lotus guide', description: 'Synthetic test data only',
+  keywords: ['Lotus Guide', 'Help & Support'],
 }, '## Lotus reference\n\nlotusguide synthetic fixture.')
 const second = article({
   doc_id: 'DOCS-NET-KB-902', category: 'network', slug: 'thai-only',
@@ -22,8 +25,8 @@ const second = article({
 writeFileSync(join(articles, 'th.md'), thai)
 writeFileSync(join(articles, 'en.md'), en)
 writeFileSync(join(articles, 'thai-only.md'), second)
-writeFileSync(join(articles, 'draft.md'), article({ status: 'draft', slug: 'draft-fixture' }, privateMarkers[0]))
-writeFileSync(join(articles, 'restricted.md'), article({ visibility: 'restricted', slug: 'restricted-fixture' }, privateMarkers[1]))
+writeFileSync(join(articles, 'draft.md'), article({ status: 'draft', slug: 'draft-fixture', keywords: [privateMarkers[0]] }, privateMarkers[0]))
+writeFileSync(join(articles, 'restricted.md'), article({ visibility: 'restricted', slug: 'restricted-fixture', keywords: [privateMarkers[1]] }, privateMarkers[1]))
 writeFileSync(join(assets, 'orphan.png'), privateMarkers[2])
 writeFileSync(join(assets, 'dot.png'), fixtureImage)
 

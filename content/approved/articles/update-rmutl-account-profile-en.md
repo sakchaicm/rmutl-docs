@@ -22,6 +22,12 @@ tags:
 - display-name
 - phone-number
 - backup-email
+keywords:
+  - RMUTL Account
+  - Update Profile
+  - Change Display Name
+  - Update Phone Number
+  - Backup Email
 translated_from_version: '1.0.3'
 audience:
 - student

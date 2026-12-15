@@ -22,6 +22,12 @@ tags:
 - display-name
 - แก้เบอร์โทร
 - อีเมลสำรอง
+keywords:
+  - RMUTL Account
+  - อัปเดตโปรไฟล์
+  - เปลี่ยนชื่อที่แสดง
+  - เปลี่ยนเบอร์โทรศัพท์
+  - อีเมลสำรอง
 translated_from_version: null
 audience:
 - student

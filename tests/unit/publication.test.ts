@@ -52,6 +52,11 @@ describe('publication boundary', () => {
     expect(() => readPublication(root)).toThrow(/metadata/i)
   })
 
+  it.each([{ keywords: 'lotus' }, { keywords: ['   '] }, { keywords: ['<b>lotus</b>'] }])('rejects malformed keywords: $keywords', ({ keywords }) => {
+    file('articles/th.md', article({ keywords }))
+    expect(() => readPublication(root)).toThrow(/metadata/i)
+  })
+
   it('rejects template delimiters decoded from Markdown entities', () => {
     file('articles/th.md', article({}, '&#123;&#123;Example&#125;&#125;'))
     expect(() => readPublication(root)).toThrow(/markup/i)

@@ -2,19 +2,83 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { privateMarkers } from '../fixtures/publication.ts'
 
-test('Thai and English category navigation and translated article', async ({ page }) => {
+test('localized homepages include metadata, structured data and a share image', async ({ page, request }) => {
+  const origin = 'https://docs.rmutl.ac.th'
+  const universityId = 'https://www.rmutl.ac.th/#organization'
+  const aritId = 'https://arit.rmutl.ac.th/#organization'
+  const homepages = [
+    { route: '/', lang: 'th', locale: 'th_TH', title: 'RMUTL Docs - ศูนย์กลางคู่มือและคลังความรู้ มทร.ล้านนา' },
+    { route: '/en/', lang: 'en', locale: 'en_US', title: 'RMUTL Docs - Documentation and Knowledge Base' },
+  ]
+  for (const { route, lang, locale, title } of homepages) {
+    const expectedImage = '/images/og-image-' + lang + '.jpg'
+    const html = await request.get(route)
+    expect(html.headers()['x-robots-tag']).toBe('noindex, nofollow')
+    const head = (await html.text()).split('</head>')[0]
+    expect(head).toContain('<meta name="robots" content="noindex, nofollow">')
+    const structuredData = [...head.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)]
+    expect(structuredData).toHaveLength(1)
+    expect(JSON.parse(structuredData[0][1])).toMatchObject({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'CollegeOrUniversity', '@id': universityId },
+        { '@type': 'Organization', '@id': aritId, parentOrganization: { '@id': universityId } },
+        {
+          '@type': 'WebSite',
+          '@id': origin + '/#website',
+          url: origin + '/',
+          inLanguage: ['th-TH', 'en-US'],
+          publisher: { '@id': aritId },
+        },
+      ],
+    })
+    await page.goto(route)
+    await expect(page).toHaveTitle(title)
+    await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', origin + route)
+    await expect(page.locator('head link[hreflang="th"]')).toHaveAttribute('href', origin + '/')
+    await expect(page.locator('head link[hreflang="en"]')).toHaveAttribute('href', origin + '/en/')
+    await expect(page.locator('head link[hreflang="x-default"]')).toHaveAttribute('href', origin + '/')
+    await expect(page.locator('head meta[property="og:locale"]')).toHaveAttribute('content', locale)
+    await expect(page.locator('head meta[property="og:image"]')).toHaveAttribute('content', origin + expectedImage)
+    await expect(page.locator('head meta[name="twitter:image"]')).toHaveAttribute('content', origin + expectedImage)
+    expect((await request.get(expectedImage)).headers()['content-type']).toBe('image/jpeg')
+    const dimensions = await page.evaluate(async path => {
+      const image = new Image()
+      image.src = path
+      await image.decode()
+      return [image.naturalWidth, image.naturalHeight]
+    }, expectedImage)
+    expect(dimensions).toEqual([1200, 630])
+  }
+
+  await page.locator('.home-actions a[href="/en/systems/"]').click()
+  await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', origin + '/en/systems/')
+  await expect(page.locator('head meta[property="og:image"]')).toHaveCount(0)
+  await expect(page.locator('head script[type="application/ld+json"]')).toHaveCount(0)
+
+  await page.goto('/network/thai-only')
+  await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', origin + '/network/thai-only')
+  await expect(page.locator('head link[hreflang]')).toHaveCount(0)
+  await expect(page.locator('head meta[name="keywords"]')).toHaveCount(0)
+})
+
+test('Thai and English category navigation and translated article', async ({ page, request }) => {
+  const english = await request.get('/en/account/sample-fixture')
+  expect(await english.text()).toContain('<meta name="keywords" content="Lotus Guide, Help &amp; Support">')
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('lang', 'th-TH')
   await expect(page.locator('.categories a')).toHaveCount(12)
   await page.locator('.categories a[href="/account/"]').click()
   await expect(page).toHaveURL(/\/account\/$/)
   await page.locator('main').getByRole('link', { name: 'บทความสังเคราะห์ดอกบัว' }).click()
+  await expect(page.locator('head meta[name="keywords"]')).toHaveAttribute('content', 'คู่มือดอกบัว, ดอกบัว')
   await expect(page.locator('.VPSidebar')).toContainText('บทความสังเคราะห์ดอกบัว')
   await expect(page.locator('main blockquote')).toContainText('[!NOTE] ข้อความตัวอย่าง')
   await expect.poll(() => page.getByRole('img', { name: 'จุดสังเคราะห์' })
     .evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1)
   await expect(page.locator('.article-details')).toContainText('DOCS-ACC-KB-901')
   await page.locator('.article-details').getByRole('link', { name: 'English' }).click()
+  await expect(page.locator('head meta[name="keywords"]')).toHaveAttribute('content', 'Lotus Guide, Help & Support')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en-US')
   await expect(page.locator('h1')).toContainText('Synthetic English lotus guide')
 })
@@ -128,6 +192,27 @@ test('article page shows its tags, summary bar, support banner and document box'
   expect(results.violations).toEqual([])
   await page.goto('/network/thai-only')
   await expect(page.locator('.article-header a')).toHaveCount(0)
+})
+
+test('getting-started guide is reachable from the hero and exists in both languages', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 850 })
+  await page.goto('/')
+  await page.locator('.home-actions a').first().click()
+  await expect(page).toHaveURL(/\/getting-started\/$/)
+  await expect(page.locator('.vp-doc h1')).toHaveText(/^เริ่มต้นใช้งาน/)
+  await expect(page.locator('.breadcrumb [aria-current="page"]')).toHaveText('เริ่มต้นใช้งาน')
+  await expect(page.locator('.VPSidebar a[href="/articles/"]')).toBeVisible()
+  await expect(page.locator('.VPDocAsideOutline')).toContainText('ค้นหาเอกสาร')
+  await expect(page.locator('.vp-doc a[href="/account/"]')).toHaveText('บัญชีและตัวตน')
+  await expect(page.locator('.vp-doc blockquote.doc-tip')).toHaveCount(2)
+  await expect(page.locator('.VPNavBarTranslations .menu a').first()).toHaveAttribute('href', '/en/getting-started/')
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+  expect(results.violations).toEqual([])
+  await page.goto('/en/getting-started/')
+  await expect(page.locator('.vp-doc h1')).toHaveText(/^Getting started/)
+  await expect(page.locator('.vp-doc a[href="/en/network/"]')).toHaveText('Network & Internet')
+  await page.setViewportSize({ width: 320, height: 850 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
 })
 
 test('Thai-only article offers the English category without a fictitious translation', async ({ page }) => {

@@ -120,6 +120,11 @@ properties:
     type: array
     items:
       type: string
+  keywords:
+    type: array
+    items:
+      type: string
+      minLength: 1
   translated_from_version:
     type:
     - string

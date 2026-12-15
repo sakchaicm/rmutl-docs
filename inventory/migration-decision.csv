@@ -65,11 +65,11 @@ H016,MIGRATE,owner and rights review; verify current procedure; redact; QA,APPRO
 H008,MIGRATE,owner and rights review; verify current procedure; redact; QA,APPROVED
 H003,REVIEW,owner and rights review; verify current procedure; redact; QA,HOLD
 H015,MIGRATE,owner and rights review; verify current procedure; redact; QA,HOLD
-H017,MIGRATE,owner and rights review; verify current procedure; redact; QA,HOLD
-H018,MIGRATE,owner and rights review; verify current procedure; redact; QA,HOLD
-H014,REVIEW,owner and rights review; verify current procedure; redact; QA,HOLD
-H019,MIGRATE,owner and rights review; verify current procedure; redact; QA,HOLD
-H013,MERGE,owner and rights review; verify current procedure; redact; QA,HOLD
+H017,MIGRATE,DOCS-DSG-HT-001; developer review under ADR-010,APPROVED
+H018,MIGRATE,DOCS-DSG-HT-002; use H018 as the primary source,APPROVED
+H014,MIGRATE,DOCS-DSG-HT-003; require independent fingerprint verification before trust,APPROVED
+H019,MIGRATE,DOCS-DSG-HT-004; developer review under ADR-010,APPROVED
+H013,MERGE,Historical menu variants in DOCS-DSG-HT-002; see DUP-04,APPROVED
 H011,REVIEW,owner and rights review; verify current procedure; redact; QA,HOLD
 H010,MIGRATE,owner and rights review; verify current procedure; redact; QA,HOLD
 H009,UPDATE,owner and rights review; verify current procedure; redact; QA,HOLD

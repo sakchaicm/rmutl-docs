@@ -23,6 +23,7 @@ export interface Metadata {
   source_ids: string[]
   original_author_ref: string | null
   tags: string[]
+  keywords?: string[]
   translated_from_version: string | null
   audience: string[]
   slug: string
@@ -44,7 +45,7 @@ export function readMarkdown(markdown: string, name: string) {
   }
   const category = categories.find(category => category.slug === metadata.category)
   if (!metadata.doc_id.startsWith('DOCS-' + category?.code + '-' + metadata.type + '-') ||
-      [metadata.title, metadata.description].some(value =>
+      [metadata.title, metadata.description, ...(metadata.keywords ?? [])].some(value =>
         !value.trim() || /[<>{}\x00-\x1f]|&(?:#[0-9]+|#x[0-9a-f]+|[a-z][a-z0-9]*);/iu.test(value))) {
     throw new Error('Inconsistent metadata: ' + name)
   }

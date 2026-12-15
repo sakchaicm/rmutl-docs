@@ -1,12 +1,17 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import type { HeadConfig } from 'vitepress'
 import { categories, guidePages, locales, localizedPath, origin, shellRoutes } from './catalog.ts'
 import type { CatalogEntry, Language } from './catalog.ts'
 import type { Publication, PublishedArticle } from './publication.ts'
+import { shareImagePaths } from './seo.ts'
 
-// Site brand files from the design canvas (Logo & Favicon page). Audit admits exactly these, byte for byte.
+// Audit admits exactly these site brand files, byte for byte.
 export const brandDirectory = join(import.meta.dirname, '../docs/.vitepress/theme/brand')
-export const brandFiles = ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png'] as const
+export const brandFiles = ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', ...Object.values(shareImagePaths)] as const
+// Site guide pages written in Markdown (docs/guide/<slug>.<lang>.md); the rest of guidePages are listing pages.
+export const guideDirectory = join(import.meta.dirname, '../docs/guide')
+const proseGuides = new Set(['getting-started'])
 const recommendedIds = ['DOCS-ACC-HT-001', 'DOCS-ACC-HT-002']
 const faqIds = new Set(['DOCS-ACC-HT-002', 'DOCS-ACC-HT-003'])
 
@@ -111,6 +116,16 @@ export function stageSite(run: string, publication: Publication) {
       }))
     }
     for (const guide of guidePages) {
+      if (proseGuides.has(guide.slug)) {
+        const links = categories.map(category =>
+          '- [' + markdownText(category[lang]) + '](' + localizedPath(lang, '/' + category.slug + '/') + ')').join('\n')
+        const body = readFileSync(join(guideDirectory, guide.slug + '.' + lang + '.md'), 'utf8')
+          .replace(/\r\n/g, '\n').replace('[[categories]]', links)
+        write(pageName(localizedPath(lang, '/' + guide.slug + '/')) + '.md', frontmatter({
+          title: guide[lang], search: false, layout: 'doc', catalogLanguage: lang, guide: guide.slug,
+        }) + '\n' + body)
+        continue
+      }
       write(pageName(localizedPath(lang, '/' + guide.slug + '/')) + '.md', frontmatter({
         title: guide[lang], search: false, layout: 'page', sidebar: false,
         catalogLanguage: lang, catalogPage: guide.slug,
@@ -121,8 +136,12 @@ export function stageSite(run: string, publication: Publication) {
 
   for (const { route, metadata, body } of publication.articles) {
     const alternate = articles.find(entry => entry.id === metadata.doc_id && entry.lang !== metadata.lang)
+    const head: HeadConfig[] | undefined = metadata.keywords?.length
+      ? [['meta', { name: 'keywords', content: metadata.keywords.join(', ') }]]
+      : undefined
     write(pageName(route) + '.md', frontmatter({
       title: metadata.title, description: metadata.description,
+      head,
       related: articles.filter(entry => entry.category === metadata.category &&
         entry.lang === metadata.lang && entry.route !== route).slice(0, 3),
       article: {

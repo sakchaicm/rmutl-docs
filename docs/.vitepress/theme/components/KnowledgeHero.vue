@@ -28,7 +28,7 @@ function openSearch() {
         <kbd aria-hidden="true">/</kbd>
       </button>
       <div class="home-actions">
-        <a class="home-button primary" href="#categories">{{ language === 'th' ? 'เริ่มต้นใช้งาน' : 'Get started' }}</a>
+        <a class="home-button primary" :href="localizedPath(language, '/getting-started/')">{{ language === 'th' ? 'เริ่มต้นใช้งาน' : 'Get started' }}</a>
         <a class="home-button" :href="localizedPath(language, '/systems/')">{{ language === 'th' ? 'ดูระบบทั้งหมด' : 'All systems' }}</a>
         <a class="home-button" :href="localizedPath(language, '/support/')">{{ language === 'th' ? 'ความช่วยเหลือ' : 'Help' }}</a>
       </div>

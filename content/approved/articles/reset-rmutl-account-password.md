@@ -21,6 +21,12 @@ tags:
 - ลืมรหัสผ่าน
 - reset-password
 - otp
+keywords:
+  - RMUTL Account
+  - ลืมรหัสผ่าน
+  - รีเซ็ตรหัสผ่าน
+  - Reset Password
+  - Forgot Password
 translated_from_version: null
 audience:
 - student

@@ -2,12 +2,12 @@ id,issue,proposed_owner_role,phase,status,closure_evidence,progress_evidence
 CR-01,resolve unchecked ARIT hrefs and clarify 3 images,KM,WP05,OPEN,,
 CR-02,"recover inaccessible Web CMS PDF, SharePoint and video via owner",Owner,WP05,OPEN,,
 CR-03,MFA PDF screenshot failure; verify provider scope,Owner,WP05,OPEN,,
-CR-04,verify legacy and conflicting duplicate labels,KM,WP05,OPEN,,
-CR-05,"owner/rights approvals, no publications",Owner,WP04/05,OPEN,,governance/wp02/validation-record.md; evidence/references.md#rmutl-account-registration-images; evidence/references.md#rmutl-account-password-reset-images; evidence/references.md#rmutl-account-password-change-and-2fa-images; evidence/references.md#rmutl-account-profile-update-images
-CR-06,pin versions and prove fail-closed artifact gate,Platform,WP02,OPEN,,governance/wp02/validation-record.md
-CR-07,Thai/English search and translations,QA,WP06,OPEN,,governance/wp02/validation-record.md; evidence/references.md#readme-project-overview
+CR-04,verify legacy and conflicting duplicate labels,KM,WP05,OPEN,,evidence/references.md#digital-signature-publication-review
+CR-05,"owner/rights approvals, no publications",Owner,WP04/05,OPEN,,governance/wp02/validation-record.md; evidence/references.md#rmutl-account-registration-images; evidence/references.md#rmutl-account-password-reset-images; evidence/references.md#rmutl-account-password-change-and-2fa-images; evidence/references.md#rmutl-account-profile-update-images; evidence/references.md#digital-signature-draft-illustrations; evidence/references.md#digital-signature-publication-review; evidence/references.md#digital-signature-support-contacts; evidence/references.md#digital-signature-plain-text-department
+CR-06,pin versions and prove fail-closed artifact gate,Platform,WP02,OPEN,,governance/wp02/validation-record.md; evidence/references.md#article-keyword-metadata
+CR-07,Thai/English search and translations,QA,WP06,OPEN,,governance/wp02/validation-record.md; evidence/references.md#readme-project-overview; evidence/references.md#digital-signature-english-translations
 CR-08,DPO and GA consent/privacy approval,DPO,WP07,OPEN,,
-CR-09,Vercel plan/protection and domain ownership,Platform,WP08,OPEN,,guides/development.md; evidence/references.md#system-architecture-snapshot-2026-12-15
+CR-09,Vercel plan/protection and domain ownership,Platform,WP08,OPEN,,guides/development.md; evidence/references.md#system-architecture-snapshot-2026-12-15; evidence/references.md#homepage-seo-metadata; evidence/references.md#homepage-json-ld
 CR-10,"runtime (including DOCS-R01 homepage copy and DOCS-R09 footer checks), accessibility, recovery and owner release",QA,WP09/10,OPEN,,governance/wp02/validation-record.md; governance/design/validation-record.md; governance/design/validation-record.md#การตัดบรรทัดหัวข้อ-hero-ภาษาอังกฤษ; evidence/references.md#contact-revision-102
 CR-11,Notion destination exact page not found,KM,WP01,OPEN,,
 CR-12,verify CI identity and publication authorization separation,Security,WP08,CLOSED,adr/ADR-010.md,adr/ADR-009.md; diagrams/rmutl-docs-system-architecture.html; README.md#สถาปัตยกรรมระบบ-stack-diagram

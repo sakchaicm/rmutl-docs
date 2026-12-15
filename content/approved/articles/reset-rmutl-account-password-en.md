@@ -21,6 +21,12 @@ tags:
 - forgot-password
 - reset-password
 - otp
+keywords:
+  - RMUTL Account
+  - Forgot Password
+  - Reset Password
+  - Account Recovery
+  - One-Time Password
 translated_from_version: '1.0.3'
 audience:
 - student

@@ -22,6 +22,12 @@ tags:
 - sign-up
 - otp
 - microsoft-365
+keywords:
+  - RMUTL Account
+  - Account Registration
+  - Register RMUTL Account
+  - Identity Verification
+  - SMS OTP
 translated_from_version: '1.0.3'
 audience:
 - student

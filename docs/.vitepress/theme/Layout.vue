@@ -109,12 +109,15 @@ function articleCount(slug: Category) {
       <CatalogPage :title="frontmatter.title" :language="language" :section="frontmatter.catalogPage"
         :entries="frontmatter.entries" :count-articles="articleCount" />
     </template>
-    <template v-if="article && parent" #doc-before>
-      <DocBreadcrumb :language="language" :parent="parent" />
-      <p v-if="article.type" class="article-tags">
-        <span class="doc-tag strong">{{ typeName(article.type, language) }}</span>
-        <span v-for="audience in article.audience" :key="audience" class="doc-tag">{{ audienceName(audience, language) }}</span>
-      </p>
+    <template #doc-before>
+      <template v-if="article && parent">
+        <DocBreadcrumb :language="language" :parent="parent" />
+        <p v-if="article.type" class="article-tags">
+          <span class="doc-tag strong">{{ typeName(article.type, language) }}</span>
+          <span v-for="audience in article.audience" :key="audience" class="doc-tag">{{ audienceName(audience, language) }}</span>
+        </p>
+      </template>
+      <DocBreadcrumb v-else-if="frontmatter.guide" :language="language" :current="frontmatter.title" />
     </template>
     <template v-if="article" #doc-footer-before>
       <aside v-if="frontmatter.related?.length" class="related-articles" aria-labelledby="related-title">

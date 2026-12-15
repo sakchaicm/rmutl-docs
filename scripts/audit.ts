@@ -22,13 +22,14 @@ function files(root: string, parent = ''): string[] {
 }
 
 function auditSearch(bundle: string, path: string, publication: Publication) {
-  // VitePress emits a string holding MiniSearch JSON. Parse the literal without executing generated code.
+  // VitePress emits MiniSearch JSON as a quoted string or a template literal without substitutions.
+  // Read either literal without executing the bundle.
   const script = ts.createSourceFile(path, bundle, ts.ScriptTarget.ESNext, false, ts.ScriptKind.JS)
   const declaration = script.statements[0]
   const value = declaration && ts.isVariableStatement(declaration)
     ? declaration.declarationList.declarations[0]?.initializer
     : undefined
-  if (!value || !ts.isStringLiteral(value)) throw new Error('Unknown Local Search bundle format: ' + path)
+  if (!value || !ts.isStringLiteralLike(value)) throw new Error('Unknown Local Search bundle format: ' + path)
   const index = JSON.parse(value.text) as { documentIds: Record<string, string> }
   const english = path.startsWith('assets/chunks/@localSearchIndexen.')
   const routes = new Set(publication.articles.filter(article => (article.metadata.lang === 'en') === english).map(article => article.route))

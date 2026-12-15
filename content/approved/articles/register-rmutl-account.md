@@ -21,6 +21,12 @@ tags:
 - สมัครบัญชี
 - otp
 - microsoft-365
+keywords:
+  - RMUTL Account
+  - สมัครบัญชี RMUTL
+  - ลงทะเบียนบัญชี
+  - ยืนยันตัวตน
+  - Account Registration
 translated_from_version: null
 audience:
 - student

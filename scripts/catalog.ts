@@ -33,6 +33,7 @@ export interface CatalogEntry {
 }
 
 export const guidePages = [
+  { slug: 'getting-started', th: 'เริ่มต้นใช้งาน', en: 'Getting started' },
   { slug: 'articles', th: 'บทความทั้งหมด', en: 'All articles' },
   { slug: 'faq', th: 'คำถามที่พบบ่อยและการแก้ปัญหา', en: 'FAQ and troubleshooting' },
 ] as const

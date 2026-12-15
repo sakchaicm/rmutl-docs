@@ -22,6 +22,12 @@ tags:
 - change-password
 - 2fa
 - google-authenticator
+keywords:
+  - RMUTL Account
+  - เปลี่ยนรหัสผ่าน
+  - การยืนยันตัวตนสองขั้นตอน
+  - 2FA
+  - Google Authenticator
 translated_from_version: null
 audience:
 - student
