@@ -2,7 +2,7 @@
 doc_id: DOCS-ACC-HT-003
 title: เปลี่ยนรหัสผ่านและเปิดใช้การยืนยันตัวตนสองขั้นตอน (2FA)
 description: เปลี่ยนรหัสผ่าน RMUTL Account จากเมนูความปลอดภัย และเปิดใช้การยืนยันตัวตนสองขั้นตอน (2FA) ด้วยแอป Google Authenticator
-version: 1.0.0
+version: 1.0.3
 lang: th
 category: account
 type: HT
@@ -11,7 +11,7 @@ visibility: public
 owner: null
 reviewer: null
 approval_ref: null
-reviewed_at: 2026-12-14
+reviewed_at: 2026-12-15
 next_review_at: 2027-12-14
 source_ids:
 - H016
@@ -52,6 +52,8 @@ slug: change-password-and-enable-2fa
 1. ที่แถบเมนูด้านซ้าย เลือก **ความปลอดภัย**
 2. คลิกปุ่ม **เปลี่ยนรหัสผ่าน** ท้ายหัวข้อรหัสผ่าน
 
+![เมนูความปลอดภัยของ RMUTL Account และปุ่มเปลี่ยนรหัสผ่าน](/media/change-password-and-enable-2fa-step-01.webp)
+
 ### 2. กรอกรหัสผ่าน
 
 | ช่อง | สิ่งที่กรอก |
@@ -59,6 +61,8 @@ slug: change-password-and-enable-2fa
 | รหัสผ่านเดิม | รหัสผ่านที่ใช้อยู่ |
 | ตั้งรหัสผ่านใหม่ | รหัสผ่านใหม่ |
 | ยืนยันรหัสผ่านใหม่ | รหัสผ่านใหม่อีกครั้งให้ตรงกัน |
+
+![หน้าต่างเปลี่ยนรหัสผ่าน แสดงช่องกรอกสามช่องและรายการข้อกำหนด](/media/change-password-and-enable-2fa-step-02.webp)
 
 ### 3. ตรวจข้อกำหนดและบันทึก
 
@@ -80,10 +84,14 @@ slug: change-password-and-enable-2fa
 1. ที่เมนู **ความปลอดภัย** หาหัวข้อ **การยืนยันตัวตนสองขั้นตอน**
 2. คลิก **เปิดใช้งาน**
 
+![หัวข้อการยืนยันตัวตนสองขั้นตอนในเมนูความปลอดภัย พร้อมปุ่มเปิดใช้งาน](/media/change-password-and-enable-2fa-step-03.webp)
+
 ### 2. ติดตั้งแอป Google Authenticator
 
 1. ติดตั้ง Google Authenticator ในโทรศัพท์จาก Google Play (Android) หรือ App Store (iOS)
 2. กลับมาที่หน้าจอคอมพิวเตอร์แล้วคลิก **ถัดไป**
+
+![หน้าต่างติดตั้ง Google Authenticator ที่แสดง Google Play, App Store และปุ่มถัดไป](/media/change-password-and-enable-2fa-step-04.webp)
 
 ### 3. สแกน QR Code
 
@@ -95,10 +103,14 @@ slug: change-password-and-enable-2fa
 
 > **คำเตือน:** QR Code นี้ผูกกับบัญชีของคุณ อย่าถ่ายภาพหรือส่งให้ผู้อื่น
 
+![หน้าต่างสแกน QR Code โดยปิดบังรหัสในภาพและยังแสดงปุ่มถัดไป](/media/change-password-and-enable-2fa-step-05.webp)
+
 ### 4. ยืนยันรหัส OTP
 
 1. กรอกรหัส 6 หลักที่แสดงในแอปลงในช่องบนหน้าจอ
 2. คลิก **ยืนยันรหัส OTP** เพื่อเปิดใช้ 2FA
+
+![หน้าต่างยืนยันรหัส OTP มีช่องกรอกหกหลักและปุ่มยืนยันรหัส OTP](/media/change-password-and-enable-2fa-step-06.webp)
 
 ## ผลลัพธ์ที่คาดหวัง
 
@@ -127,10 +139,15 @@ slug: change-password-and-enable-2fa
 
 ## ช่องทางติดต่อ
 
-แจ้งปัญหาผ่าน [RMUTL Help Desk](https://help.rmutl.ac.th/) ของสำนักวิทยบริการและเทคโนโลยีสารสนเทศ มทร.ล้านนา
+- **หน่วยงานที่ดูแลการใช้งาน** งานพัฒนาระบบสารสนเทศ สำนักวิทยบริการและเทคโนโลยีสารสนเทศ
+- **โทรศัพท์** 053-921444 ต่อ 1582, 1579
+- **แจ้งปัญหาและติดตามคำร้อง** [RMUTL Help Desk](https://help.rmutl.ac.th/)
 
 ## ประวัติการแก้ไข
 
 | เวอร์ชัน | วันที่ | รายละเอียด |
 | --- | --- | --- |
 | 1.0.0 | 2026-12-14 | เผยแพร่ครั้งแรก ปรับปรุงจากบทความ RMUTL Help Desk หมายเลข 16 |
+| 1.0.1 | 2026-12-15 | เพิ่มหน่วยงานที่ดูแลและเบอร์โทรศัพท์ภายใน |
+| 1.0.2 | 2026-12-15 | ระบุงานที่ดูแลและปรับเลขต่อโทรศัพท์ |
+| 1.0.3 | 2026-12-15 | เพิ่มภาพประกอบ WebP จาก [RMUTL Help Desk หมายเลข 16](https://help.rmutl.ac.th/knowledgebase.php?article=16) และปิดบัง QR Code |

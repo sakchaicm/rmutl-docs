@@ -2,7 +2,7 @@
 doc_id: DOCS-ACC-HT-002
 title: Reset a forgotten RMUTL Account password
 description: Recover a forgotten RMUTL Account password with a one-time passcode sent by SMS or to your registered backup email, then set a new password that meets the policy
-version: 1.0.0
+version: 1.0.2
 lang: en
 category: account
 type: HT
@@ -21,7 +21,7 @@ tags:
 - forgot-password
 - reset-password
 - otp
-translated_from_version: '1.0.0'
+translated_from_version: '1.0.3'
 audience:
 - student
 - staff
@@ -114,10 +114,14 @@ The system shows a message that the RMUTL Account password was reset. Click **เน
 
 ## Contact
 
-Report a problem through the [RMUTL Help Desk](https://help.rmutl.ac.th/) of the Office of Academic Resources and Information Technology, RMUTL.
+- **Support office** Information Systems Development Unit, Office of Academic Resources and Information Technology
+- **Phone** 053-921444 ext. 1582, 1579
+- **Report an issue or track a ticket** [RMUTL Help Desk](https://help.rmutl.ac.th/)
 
 ## Revision history
 
 | Version | Date | Details |
 | --- | --- | --- |
 | 1.0.0 | 2026-12-15 | English translation of Thai version 1.0.0 |
+| 1.0.1 | 2026-12-15 | Added the support office and phone extension |
+| 1.0.2 | 2026-12-15 | Specified the support unit and updated the phone extensions |

@@ -6,6 +6,7 @@ import { defineConfig } from 'vitepress'
 import type { DefaultTheme, HeadConfig } from 'vitepress'
 import { categories, localizedPath, origin } from '../../scripts/catalog.ts'
 import type { CatalogEntry, Language } from '../../scripts/catalog.ts'
+import { articleMarkup } from './articleMarkup.ts'
 
 const run = process.env.DOCS_INTERNAL_STAGE
 if (!run || !isAbsolute(run)) throw new Error('Use pnpm docs:dev or pnpm docs:build to prepare the publication source')
@@ -42,7 +43,7 @@ function theme(lang: Language): DefaultTheme.Config {
         ],
       }]]
     })),
-    outline: { label: th ? 'ในหน้านี้' : 'On this page' },
+    outline: { level: [2, 3], label: th ? 'ในหน้านี้' : 'On this page' },
     sidebarMenuLabel: th ? 'สารบัญ' : 'Menu',
     returnToTopLabel: th ? 'กลับด้านบน' : 'Return to top',
     darkModeSwitchLabel: th ? 'ธีม' : 'Appearance',
@@ -76,6 +77,7 @@ export default defineConfig({
     gfmAlerts: false,
     attrs: { disable: true },
     externalLinks: { target: '_blank', rel: 'noopener noreferrer' },
+    config: articleMarkup,
   },
   vite: {
     define: { __DOCS_GA_ID__: JSON.stringify(analyticsId) },

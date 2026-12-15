@@ -2,7 +2,7 @@
 doc_id: DOCS-ACC-HT-001
 title: Register an RMUTL Account
 description: Register an RMUTL Account as a student or staff member, verify your identity with a one-time passcode sent to your phone, then choose a username and password for university systems and Microsoft 365
-version: 1.0.0
+version: 1.0.2
 lang: en
 category: account
 type: HT
@@ -22,7 +22,7 @@ tags:
 - sign-up
 - otp
 - microsoft-365
-translated_from_version: '1.0.0'
+translated_from_version: '1.0.3'
 audience:
 - student
 - staff
@@ -115,10 +115,14 @@ You use this username and password for university systems, including Microsoft 3
 
 ## Contact
 
-Report a problem through the [RMUTL Help Desk](https://help.rmutl.ac.th/) of the Office of Academic Resources and Information Technology, RMUTL.
+- **Support office** Information Systems Development Unit, Office of Academic Resources and Information Technology
+- **Phone** 053-921444 ext. 1582, 1579
+- **Report an issue or track a ticket** [RMUTL Help Desk](https://help.rmutl.ac.th/)
 
 ## Revision history
 
 | Version | Date | Details |
 | --- | --- | --- |
 | 1.0.0 | 2026-12-15 | English translation of Thai version 1.0.0 |
+| 1.0.1 | 2026-12-15 | Added the support office and phone extension |
+| 1.0.2 | 2026-12-15 | Specified the support unit and updated the phone extensions |

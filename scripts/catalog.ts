@@ -27,6 +27,9 @@ export interface CatalogEntry {
   description: string
   route: string
   reviewed: string | null
+  type: string
+  version: string
+  audience: string[]
 }
 
 export const guidePages = [

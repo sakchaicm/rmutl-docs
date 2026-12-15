@@ -11,6 +11,7 @@ import KnowledgeHero from './components/KnowledgeHero.vue'
 import ServiceCategoryGrid from './components/ServiceCategoryGrid.vue'
 import ServiceShortcuts from './components/ServiceShortcuts.vue'
 import SupportBanner from './components/SupportBanner.vue'
+import { audienceName, typeName } from './components/docLabels.ts'
 import { categories, localizedPath } from '../../../scripts/catalog.ts'
 import type { Category, Language } from '../../../scripts/catalog.ts'
 
@@ -106,17 +107,22 @@ function articleCount(slug: Category) {
     </template>
     <template v-if="frontmatter.catalogPage" #page-top>
       <CatalogPage :title="frontmatter.title" :language="language" :section="frontmatter.catalogPage"
-        :entries="frontmatter.entries" />
+        :entries="frontmatter.entries" :count-articles="articleCount" />
     </template>
     <template v-if="article && parent" #doc-before>
       <DocBreadcrumb :language="language" :parent="parent" />
+      <p v-if="article.type" class="article-tags">
+        <span class="doc-tag strong">{{ typeName(article.type, language) }}</span>
+        <span v-for="audience in article.audience" :key="audience" class="doc-tag">{{ audienceName(audience, language) }}</span>
+      </p>
     </template>
-    <template v-if="article" #doc-after>
-      <DocMetadata :article="article" :language="language" />
+    <template v-if="article" #doc-footer-before>
       <aside v-if="frontmatter.related?.length" class="related-articles" aria-labelledby="related-title">
         <h2 id="related-title">{{ thai ? 'บทความที่เกี่ยวข้อง' : 'Related articles' }}</h2>
         <ArticleList :entries="frontmatter.related" :language="language" />
       </aside>
+      <SupportBanner :language="language" direct />
+      <DocMetadata :article="article" :language="language" />
     </template>
     <template #not-found>
       <main class="catalog-page not-found" :lang="language">

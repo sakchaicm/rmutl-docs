@@ -1,31 +1,19 @@
 <script setup lang="ts">
 import { categories, localizedPath } from '../../../../scripts/catalog.ts'
 import type { Language } from '../../../../scripts/catalog.ts'
+import { categoryNotes } from './categoryNotes.ts'
 
 defineProps<{ language: Language }>()
 
-const shortcuts = [
-  {
-    slug: 'account', icon: 'user',
-    th: 'บัญชีผู้ใช้ การเข้าสู่ระบบ และการยืนยันตัวตน',
-    en: 'User accounts, sign-in and identity',
-  },
-  {
-    slug: 'network', icon: 'network',
-    th: 'การเชื่อมต่อเครือข่ายและอินเทอร์เน็ตของมหาวิทยาลัย',
-    en: 'Connecting to the university network and internet',
-  },
-  {
-    slug: 'systems', icon: 'grid',
-    th: 'คู่มือระบบสารสนเทศของมหาวิทยาลัย',
-    en: 'Guides for university information systems',
-  },
-  {
-    slug: 'support', icon: 'help',
-    th: 'ช่องทางขอความช่วยเหลือและการสนับสนุน',
-    en: 'Where to get help and support',
-  },
-].map(shortcut => ({ ...shortcut, category: categories.find(category => category.slug === shortcut.slug)! }))
+const shortcuts = ([
+  { slug: 'account', icon: 'user' },
+  { slug: 'network', icon: 'network' },
+  { slug: 'systems', icon: 'grid' },
+  { slug: 'support', icon: 'help' },
+] as const).map(shortcut => ({
+  ...shortcut, ...categoryNotes[shortcut.slug]!,
+  category: categories.find(category => category.slug === shortcut.slug)!,
+}))
 </script>
 
 <template>

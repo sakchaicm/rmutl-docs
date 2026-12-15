@@ -77,6 +77,7 @@ export function stageSite(run: string, publication: Publication) {
   const articles: CatalogEntry[] = publication.articles.map(({ metadata, route }) => ({
     id: metadata.doc_id, lang: metadata.lang, category: metadata.category,
     title: metadata.title, description: metadata.description, route, reviewed: metadata.reviewed_at,
+    type: metadata.type, version: metadata.version, audience: metadata.audience,
   }))
   writeFileSync(join(run, 'articles.json'), JSON.stringify(articles))
 
@@ -105,7 +106,7 @@ export function stageSite(run: string, publication: Publication) {
           !local.some(translation => translation.id === entry.id)))
       }
       write(pageName(route) + '.md', frontmatter({
-        title: category[lang], search: false, layout: 'page', sidebar: true,
+        title: category[lang], search: false, layout: 'page', sidebar: false,
         catalogLanguage: lang, catalogPage: category.slug, entries,
       }))
     }
@@ -126,7 +127,8 @@ export function stageSite(run: string, publication: Publication) {
         entry.lang === metadata.lang && entry.route !== route).slice(0, 3),
       article: {
         id: metadata.doc_id, category: metadata.category, lang: metadata.lang,
-        version: metadata.version, reviewed: metadata.reviewed_at,
+        version: metadata.version, reviewed: metadata.reviewed_at, nextReview: metadata.next_review_at,
+        type: metadata.type, audience: metadata.audience,
         alternate: alternate?.route ?? localizedPath('en', '/' + metadata.category + '/'),
         hasTranslation: !!alternate,
       },
