@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import type { HeadConfig } from 'vitepress'
-import { categories, guidePages, locales, localizedPath, origin, shellRoutes } from './catalog.ts'
+import { categories, guidePages, knowledgeTypes, locales, localizedPath, origin, shellRoutes } from './catalog.ts'
 import type { CatalogEntry, Language } from './catalog.ts'
 import type { Publication, PublishedArticle } from './publication.ts'
 import { shareImagePaths } from './seo.ts'
@@ -76,7 +76,7 @@ function markdownText(text: string) {
   return text.replace(/[\\<>{}\x60*_[\]#~]/g, '\\$&')
 }
 
-export function stageSite(run: string, publication: Publication) {
+export function stageSite(run: string, publication: Publication, articleViews?: ReadonlyMap<string, number>) {
   const source = join(run, 'source')
   mkdirSync(source)
   const articles: CatalogEntry[] = publication.articles.map(({ metadata, route }) => ({
@@ -129,7 +129,10 @@ export function stageSite(run: string, publication: Publication) {
       write(pageName(localizedPath(lang, '/' + guide.slug + '/')) + '.md', frontmatter({
         title: guide[lang], search: false, layout: 'page', sidebar: false,
         catalogLanguage: lang, catalogPage: guide.slug,
-        entries: guide.slug === 'articles' ? local : local.filter(entry => faqIds.has(entry.id)),
+        entries: guide.slug === 'articles' ? local
+          : guide.slug === 'knowledge' ? local.filter(entry => (knowledgeTypes as readonly string[]).includes(entry.type))
+            : local.filter(entry => faqIds.has(entry.id)),
+        ...(guide.slug === 'knowledge' ? { faq: local.filter(entry => faqIds.has(entry.id)) } : {}),
       }))
     }
   }
@@ -146,6 +149,7 @@ export function stageSite(run: string, publication: Publication) {
         entry.lang === metadata.lang && entry.route !== route).slice(0, 3),
       article: {
         id: metadata.doc_id, category: metadata.category, lang: metadata.lang,
+        views: articleViews?.get(metadata.doc_id),
         version: metadata.version, reviewed: metadata.reviewed_at, nextReview: metadata.next_review_at,
         type: metadata.type, audience: metadata.audience,
         alternate: alternate?.route ?? localizedPath('en', '/' + metadata.category + '/'),

@@ -77,10 +77,12 @@ test('Thai and English category navigation and translated article', async ({ pag
   await expect.poll(() => page.getByRole('img', { name: 'จุดสังเคราะห์' })
     .evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1)
   await expect(page.locator('.article-details')).toContainText('DOCS-ACC-KB-901')
+  await expect(page.locator('.article-details').getByText('1,234 ครั้ง', { exact: true })).toBeVisible()
   await page.locator('.article-details').getByRole('link', { name: 'English' }).click()
   await expect(page.locator('head meta[name="keywords"]')).toHaveAttribute('content', 'Lotus Guide, Help & Support')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en-US')
   await expect(page.locator('h1')).toContainText('Synthetic English lotus guide')
+  await expect(page.locator('.article-details').getByText('1,234', { exact: true })).toBeVisible()
 })
 
 test('local search and public indexes use published fixtures', async ({ page, request }) => {
@@ -192,6 +194,7 @@ test('article page shows its tags, summary bar, support banner and document box'
   expect(results.violations).toEqual([])
   await page.goto('/network/thai-only')
   await expect(page.locator('.article-header a')).toHaveCount(0)
+  await expect(page.locator('.article-details').getByText('0 ครั้ง', { exact: true })).toBeVisible()
 })
 
 test('getting-started guide is reachable from the hero and exists in both languages', async ({ page }) => {
@@ -212,6 +215,38 @@ test('getting-started guide is reachable from the hero and exists in both langua
   await expect(page.locator('.vp-doc h1')).toHaveText(/^Getting started/)
   await expect(page.locator('.vp-doc a[href="/en/network/"]')).toHaveText('Network & Internet')
   await page.setViewportSize({ width: 320, height: 850 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
+
+test('Knowledge Base page lists explanatory articles apart from guides', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 850 })
+  await page.goto('/')
+  await page.locator('.VPNavBarMenu a[href="/knowledge/"]').click()
+  await expect(page.locator('main h1')).toHaveText('คลังความรู้')
+  await expect(page.locator('.kb-kind')).toHaveCount(4)
+  const cards = page.locator('main .article-list a')
+  await expect(cards).toHaveCount(2)
+  await expect(page.locator('.kb-kind').first()).toContainText('2 บทความ')
+  await page.getByRole('button', { name: /การแก้ปัญหา/ }).click()
+  await expect(cards).toHaveCount(0)
+  await expect(page.locator('.browse-empty')).toContainText('ยังไม่มีบทความประเภทนี้')
+  await page.getByRole('button', { name: /การแก้ปัญหา/ }).click()
+  await expect(cards).toHaveCount(2)
+  await expect(page.locator('.kb-compare a')).toHaveAttribute('href', '/articles/')
+  await expect(page.locator('.kb-topics a')).toHaveCount(12)
+  await page.locator('.kb-hero .home-search').click()
+  await expect(page.locator('#localsearch-input')).toBeFocused()
+  await page.keyboard.press('Escape')
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme })
+    await page.reload()
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+    expect(results.violations).toEqual([])
+  }
+  await page.setViewportSize({ width: 320, height: 850 })
+  await page.goto('/en/knowledge/')
+  await expect(page.locator('main h1')).toHaveText('Knowledge Base')
+  await expect(page.locator('main .article-list a')).toHaveCount(1)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
 })
 

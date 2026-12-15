@@ -32,7 +32,8 @@ writeFileSync(join(assets, 'dot.png'), fixtureImage)
 
 const publication = readPublication(root)
 try {
-  const { output, hashes } = await buildSite(run, publication, privateMarkers)
+  const views = new Map([['DOCS-ACC-KB-901', 1234], ['DOCS-NET-KB-902', 0]])
+  const { output, hashes } = await buildSite(run, publication, privateMarkers, views)
   const server = serveSite(output, hashes, Number(process.env.DOCS_E2E_PORT ?? '4174'))
   for (const signal of ['SIGINT', 'SIGTERM'] as const) {
     process.on(signal, () => server.close(() => process.exit(0)))

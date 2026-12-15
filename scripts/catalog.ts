@@ -32,9 +32,13 @@ export interface CatalogEntry {
   audience: string[]
 }
 
+// Document types listed on the Knowledge Base page; the other types are step-by-step guides.
+export const knowledgeTypes = ['KB', 'FAQ', 'TS', 'REF'] as const
+
 export const guidePages = [
   { slug: 'getting-started', th: 'เริ่มต้นใช้งาน', en: 'Getting started' },
   { slug: 'articles', th: 'บทความทั้งหมด', en: 'All articles' },
+  { slug: 'knowledge', th: 'คลังความรู้', en: 'Knowledge Base' },
   { slug: 'faq', th: 'คำถามที่พบบ่อยและการแก้ปัญหา', en: 'FAQ and troubleshooting' },
 ] as const
 

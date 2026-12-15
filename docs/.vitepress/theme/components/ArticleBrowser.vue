@@ -6,7 +6,7 @@ import { audienceName as docAudienceName, audienceNames, typeName as docTypeName
 
 // Article cards with an in-page text filter and sort. `facets` adds the category, type and audience
 // filters of the all-articles page. Filtering runs in the browser; nothing is sent anywhere.
-const props = defineProps<{ entries: CatalogEntry[]; language: Language; facets?: boolean }>()
+const props = defineProps<{ entries: CatalogEntry[]; language: Language; facets?: boolean; emptyTitle?: string; filterPlaceholder?: string }>()
 const thai = computed(() => props.language === 'th')
 
 const typeName = (type: string) => docTypeName(type, props.language)
@@ -94,7 +94,7 @@ const audienceText = (entry: CatalogEntry) => (thai.value ? 'สำหรับ'
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
             stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <input id="browse-query" v-model="query" type="search" autocomplete="off"
-            :placeholder="facets ? (thai ? 'ค้นหาชื่อบทความหรือรหัสเอกสาร' : 'Search by title or document ID')
+            :placeholder="filterPlaceholder ? filterPlaceholder : facets ? (thai ? 'ค้นหาชื่อบทความหรือรหัสเอกสาร' : 'Search by title or document ID')
               : (thai ? 'กรองบทความในหมวดนี้' : 'Filter articles in this category')">
         </div>
         <button v-if="facets" type="button" class="home-button browse-filter-toggle" aria-controls="browse-filters"
@@ -146,7 +146,7 @@ const audienceText = (entry: CatalogEntry) => (thai.value ? 'สำหรับ'
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
         stroke-linejoin="round" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
     </span>
-    <h2>{{ facets ? (thai ? 'ยังไม่มีบทความเผยแพร่' : 'No articles are published yet')
+    <h2>{{ emptyTitle ? emptyTitle : facets ? (thai ? 'ยังไม่มีบทความเผยแพร่' : 'No articles are published yet')
       : (thai ? 'หมวดนี้ยังไม่มีบทความเผยแพร่' : 'No articles are published in this category yet') }}</h2>
     <p>{{ thai ? 'บทความจะแสดงที่นี่เมื่อผ่านการทบทวนและเผยแพร่แล้ว' : 'Articles appear here once they are reviewed and published.' }}</p>
     <div class="browse-empty-actions">

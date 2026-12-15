@@ -6,7 +6,7 @@ const props = defineProps<{
   language: Language
   article: {
     id: string; version: string; reviewed: string | null; nextReview?: string | null
-    alternate: string; hasTranslation: boolean
+    alternate: string; hasTranslation: boolean; views?: number
   }
 }>()
 const dateFormat = computed(() => new Intl.DateTimeFormat(props.language === 'th' ? 'th-TH' : 'en-GB', {
@@ -20,6 +20,10 @@ const dateFormat = computed(() => new Intl.DateTimeFormat(props.language === 'th
     <dl class="doc-facts">
       <div><dt>{{ language === 'th' ? 'รหัสเอกสาร' : 'Document ID' }}</dt><dd class="doc-id">{{ article.id }}</dd></div>
       <div><dt>{{ language === 'th' ? 'เวอร์ชัน' : 'Version' }}</dt><dd class="doc-id">{{ article.version }}</dd></div>
+      <div v-if="article.views !== undefined">
+        <dt>{{ language === 'th' ? 'เข้าชม' : 'Views' }}</dt>
+        <dd>{{ article.views.toLocaleString(language === 'th' ? 'th-TH' : 'en-GB') }}{{ language === 'th' ? ' ครั้ง' : '' }}</dd>
+      </div>
       <div v-if="article.reviewed">
         <dt>{{ language === 'th' ? 'ทบทวนล่าสุด' : 'Last reviewed' }}</dt>
         <dd><time :datetime="article.reviewed">{{ dateFormat.format(new Date(article.reviewed)) }}</time></dd>

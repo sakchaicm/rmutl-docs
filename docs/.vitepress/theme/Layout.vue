@@ -8,6 +8,7 @@ import CatalogPage from './components/CatalogPage.vue'
 import DocBreadcrumb from './components/DocBreadcrumb.vue'
 import DocMetadata from './components/DocMetadata.vue'
 import KnowledgeHero from './components/KnowledgeHero.vue'
+import KnowledgePage from './components/KnowledgePage.vue'
 import ServiceCategoryGrid from './components/ServiceCategoryGrid.vue'
 import ServiceShortcuts from './components/ServiceShortcuts.vue'
 import SupportBanner from './components/SupportBanner.vue'
@@ -106,7 +107,9 @@ function articleCount(slug: Category) {
       </main>
     </template>
     <template v-if="frontmatter.catalogPage" #page-top>
-      <CatalogPage :title="frontmatter.title" :language="language" :section="frontmatter.catalogPage"
+      <KnowledgePage v-if="frontmatter.catalogPage === 'knowledge'" :title="frontmatter.title" :language="language"
+        :entries="frontmatter.entries" :faq="frontmatter.faq ?? []" />
+      <CatalogPage v-else :title="frontmatter.title" :language="language" :section="frontmatter.catalogPage"
         :entries="frontmatter.entries" :count-articles="articleCount" />
     </template>
     <template #doc-before>

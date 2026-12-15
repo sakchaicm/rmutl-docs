@@ -43,6 +43,21 @@
 - ส่ง `page_view` เองหนึ่งครั้งต่อหน้า พร้อม `locale` และ `doc_id`, `doc_category`, `content_version` ของบทความ ตัด query string และ fragment ออกจาก `page_location` และ `page_referrer` ปิด Google signals และ ad personalization
 - ใน GA Admin ต้องปิด Enhanced measurement ข้อ "Page changes based on browser history events", "Site search", "File downloads" และ "Outbound clicks" เพื่อไม่ให้นับซ้ำและไม่เก็บคำค้นหา
 
+### ยอดเข้าชมในกล่องข้อมูลบทความ
+
+เปิด Google Analytics Data API ใน Google Cloud แล้วเพิ่มอีเมลของ service account เป็น **Viewer** ใน GA4 Property ของ RMUTL Docs ตาม [คู่มือ Google Analytics Data API](https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart)
+
+ตั้งค่าใน Vercel สำหรับ **Production** เท่านั้น
+
+| ตัวแปร | ค่า |
+| --- | --- |
+| `DOCS_GA4_PROPERTY_ID` | เลข GA4 Property ID ในหน้า Admin ของ GA4 |
+| `DOCS_GA4_SERVICE_ACCOUNT_JSON` | JSON ของ service account ซึ่งเก็บเป็น Sensitive Environment Variable ของ Vercel |
+
+แต่ละ Production build ดึงยอด **Views** จาก GA4 เฉพาะ URL บทความสาธารณะบน `docs.rmutl.ac.th` และรวมหน้าภาษาไทยกับอังกฤษตาม `doc_id` ยอดทั้งสองหน้าจึงตรงกัน ตัวเลขอัปเดตเมื่อ build ใหม่และอ้างอิงเฉพาะการเปิดหน้าที่ GA4 บันทึกไว้ [นิยาม Views ของ GA4](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema)
+
+หากยังไม่ได้ตั้งค่า หรือ GA4 ส่งรายงานไม่ครบ build จะข้ามการแสดงยอดและแจ้งเหตุผลใน log ฝั่ง build รายงานที่สมบูรณ์และไม่มีการเข้าชมจะแสดง 0 ครั้ง ตัวเลขรวมต่อบทความเป็นข้อมูลเดียวจากรายงานที่เข้าสู่หน้าเว็บ ให้เก็บ JSON ของ service account ไว้ในตัวแปรลับฝั่ง build เท่านั้น
+
 ## CI และ Preview
 
 GitHub Actions ใช้ checkout และ setup-node ที่ pin ด้วย commit SHA แล้วติดตั้ง frozen lockfile และรัน `pnpm verify` ภายใต้สิทธิ์ read-only

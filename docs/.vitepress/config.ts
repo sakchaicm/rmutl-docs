@@ -33,6 +33,7 @@ function theme(lang: Language): DefaultTheme.Config {
         })),
       },
       { text: th ? 'บทความทั้งหมด' : 'All articles', link: localizedPath(lang, '/articles/') },
+      { text: th ? 'คลังความรู้' : 'Knowledge Base', link: localizedPath(lang, '/knowledge/') },
     ],
     sidebar: Object.fromEntries([...categories.map(category => {
       const route = localizedPath(lang, '/' + category.slug + '/')

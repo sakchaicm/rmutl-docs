@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, rmdirSync, wr
 import { extname, join, resolve, sep } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { build, createServer } from 'vitepress'
+import { readArticleViews } from './article-views.ts'
 import { auditSite } from './audit.ts'
 import { assertPath, digest, readJson, readPublication } from './publication.ts'
 import type { Publication } from './publication.ts'
@@ -35,8 +36,8 @@ function removeGenerated(path: string) {
   if (assertPath(target, 'directory', true)) rmSync(target, { recursive: true })
 }
 
-export async function buildSite(run: string, content: Publication, markers: string[] = []) {
-  stageSite(run, content)
+export async function buildSite(run: string, content: Publication, markers: string[] = [], articleViews?: ReadonlyMap<string, number>) {
+  stageSite(run, content, articleViews)
   process.env.DOCS_INTERNAL_STAGE = run
   const output = join(run, 'dist')
   await build(docs, { onAfterConfigResolve(config) { config.tempDir = join(run, 'ssr') } })
@@ -121,7 +122,11 @@ async function main() {
     case 'build': {
       const run = newRun()
       try {
-        const { output, hashes, bundles } = await buildSite(run, content)
+        const articleViews = await readArticleViews(content.articles).catch(error => {
+          console.warn('GA4 article views omitted:', error instanceof Error ? error.message : 'report unavailable')
+          return undefined
+        })
+        const { output, hashes, bundles } = await buildSite(run, content, [], articleViews)
         installBuild(output, { hashes, bundles }, run)
       } finally {
         removeGenerated(run)
