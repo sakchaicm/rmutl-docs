@@ -19,10 +19,22 @@ export const categories = [
 
 export type Category = typeof categories[number]['slug']
 
+export interface Subcategory {
+  category: Category
+  slug: string
+  th: string
+  en: string
+}
+
+export const subcategories: readonly Subcategory[] = [
+  { category: 'systems', slug: 'e-profile', th: 'e-Profile', en: 'e-Profile' },
+]
+
 export interface CatalogEntry {
   id: string
   lang: Language
   category: Category
+  subcategory?: string
   title: string
   description: string
   route: string
@@ -46,8 +58,13 @@ export function localizedPath(lang: Language, path = '/') {
   return lang === 'en' ? '/en' + path : path
 }
 
+export function subcategoryPath(lang: Language, subcategory: Subcategory) {
+  return localizedPath(lang, `/${subcategory.category}/${subcategory.slug}/`)
+}
+
 export const shellRoutes = locales.flatMap(lang => [
   localizedPath(lang),
   ...categories.map(category => localizedPath(lang, '/' + category.slug + '/')),
+  ...subcategories.map(subcategory => subcategoryPath(lang, subcategory)),
   ...guidePages.map(page => localizedPath(lang, '/' + page.slug + '/')),
 ])

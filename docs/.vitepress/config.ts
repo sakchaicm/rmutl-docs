@@ -4,7 +4,7 @@ import { isAbsolute, join, resolve } from 'node:path'
 import { normalizePath } from 'vite'
 import { defineConfig } from 'vitepress'
 import type { DefaultTheme, HeadConfig } from 'vitepress'
-import { categories, guidePages, localizedPath, origin, shellRoutes } from '../../scripts/catalog.ts'
+import { categories, guidePages, localizedPath, origin, shellRoutes, subcategories, subcategoryPath } from '../../scripts/catalog.ts'
 import type { CatalogEntry, Language } from '../../scripts/catalog.ts'
 import { homeSeo, jsonLd } from '../../scripts/seo.ts'
 import { articleMarkup } from './articleMarkup.ts'
@@ -37,12 +37,17 @@ function theme(lang: Language): DefaultTheme.Config {
     ],
     sidebar: Object.fromEntries([...categories.map(category => {
       const route = localizedPath(lang, '/' + category.slug + '/')
+      const entries = articles.filter(article => article.lang === lang && article.category === category.slug)
+      const articleLinks = (items: CatalogEntry[]) => items.map(article => ({ text: article.title, link: article.route }))
       return [route, [{
         text: category[lang],
         items: [
           { text: th ? 'ภาพรวมหมวด' : 'Category overview', link: route },
-          ...articles.filter(article => article.lang === lang && article.category === category.slug)
-            .map(article => ({ text: article.title, link: article.route })),
+          ...subcategories.filter(entry => entry.category === category.slug).map(entry => ({
+            text: entry[lang], link: subcategoryPath(lang, entry),
+            items: articleLinks(entries.filter(article => article.subcategory === entry.slug)),
+          })),
+          ...articleLinks(entries.filter(article => !article.subcategory)),
         ],
       }]]
     }), [localizedPath(lang, '/getting-started/'), [{
@@ -190,9 +195,11 @@ export default defineConfig({
 
     // BreadcrumbList mirrors the visible breadcrumb (DocBreadcrumb) plus the page itself.
     const lang = article.lang as Language
+    const subcategory = subcategories.find(entry => entry.category === article.category && entry.slug === article.subcategory)
     const crumbs = [
       { name: lang === 'th' ? 'หน้าหลัก' : 'Home', url: origin + localizedPath(lang) },
       { name: category[lang], url: origin + localizedPath(lang, '/' + category.slug + '/') },
+      ...(subcategory ? [{ name: subcategory[lang], url: origin + subcategoryPath(lang, subcategory) }] : []),
       { name: pageData.title, url: origin + '/' + pageData.relativePath.replace(/\.md$/, '') },
     ]
     return [jsonLd({

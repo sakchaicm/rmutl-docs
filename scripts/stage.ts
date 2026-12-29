@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import type { HeadConfig } from 'vitepress'
-import { categories, guidePages, knowledgeTypes, locales, localizedPath, origin, shellRoutes } from './catalog.ts'
+import { categories, guidePages, knowledgeTypes, locales, localizedPath, origin, shellRoutes, subcategories, subcategoryPath } from './catalog.ts'
 import type { CatalogEntry, Language } from './catalog.ts'
 import type { Publication, PublishedArticle } from './publication.ts'
 import { shareImagePaths } from './seo.ts'
@@ -22,6 +22,7 @@ export function knowledgeIndex(articles: PublishedArticle[]) {
       doc_id: metadata.doc_id,
       url: origin + route,
       category: metadata.category,
+      ...(metadata.subcategory ? { subcategory: metadata.subcategory } : {}),
       type: metadata.type,
       language: metadata.lang,
       version: metadata.version,
@@ -80,7 +81,7 @@ export function stageSite(run: string, publication: Publication, articleViews?: 
   const source = join(run, 'source')
   mkdirSync(source)
   const articles: CatalogEntry[] = publication.articles.map(({ metadata, route }) => ({
-    id: metadata.doc_id, lang: metadata.lang, category: metadata.category,
+    id: metadata.doc_id, lang: metadata.lang, category: metadata.category, subcategory: metadata.subcategory,
     title: metadata.title, description: metadata.description, route, reviewed: metadata.reviewed_at,
     type: metadata.type, version: metadata.version, audience: metadata.audience,
   }))
@@ -114,6 +115,13 @@ export function stageSite(run: string, publication: Publication, articleViews?: 
         title: category[lang], search: false, layout: 'page', sidebar: false,
         catalogLanguage: lang, catalogPage: category.slug, entries,
       }))
+      for (const subcategory of subcategories.filter(entry => entry.category === category.slug)) {
+        write(pageName(subcategoryPath(lang, subcategory)) + '.md', frontmatter({
+          title: subcategory[lang], search: false, layout: 'page', sidebar: false,
+          catalogLanguage: lang, catalogPage: category.slug, subcategory: subcategory.slug,
+          entries: entries.filter(entry => entry.subcategory === subcategory.slug),
+        }))
+      }
     }
     for (const guide of guidePages) {
       if (proseGuides.has(guide.slug)) {
@@ -139,6 +147,7 @@ export function stageSite(run: string, publication: Publication, articleViews?: 
 
   for (const { route, metadata, body } of publication.articles) {
     const alternate = articles.find(entry => entry.id === metadata.doc_id && entry.lang !== metadata.lang)
+    const subcategory = subcategories.find(entry => entry.category === metadata.category && entry.slug === metadata.subcategory)
     const head: HeadConfig[] | undefined = metadata.keywords?.length
       ? [['meta', { name: 'keywords', content: metadata.keywords.join(', ') }]]
       : undefined
@@ -146,13 +155,14 @@ export function stageSite(run: string, publication: Publication, articleViews?: 
       title: metadata.title, description: metadata.description,
       head,
       related: articles.filter(entry => entry.category === metadata.category &&
+        (!subcategory || entry.subcategory === subcategory.slug) &&
         entry.lang === metadata.lang && entry.route !== route).slice(0, 3),
       article: {
-        id: metadata.doc_id, category: metadata.category, lang: metadata.lang,
+        id: metadata.doc_id, category: metadata.category, subcategory: metadata.subcategory, lang: metadata.lang,
         views: articleViews?.get(metadata.doc_id),
         version: metadata.version, reviewed: metadata.reviewed_at, nextReview: metadata.next_review_at,
         type: metadata.type, audience: metadata.audience,
-        alternate: alternate?.route ?? localizedPath('en', '/' + metadata.category + '/'),
+        alternate: alternate?.route ?? (subcategory ? subcategoryPath('en', subcategory) : localizedPath('en', '/' + metadata.category + '/')),
         hasTranslation: !!alternate,
       },
     }) + '\n# ' + markdownText(metadata.title) + '\n\n' + body)

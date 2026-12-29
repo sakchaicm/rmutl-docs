@@ -16,4 +16,6 @@ Thai root / and English /en/; slug ASCII lower kebab case, no version in canonic
 | DEV | /developer/ | Approved public developer docs |
 | SUP | /support/ | FAQ, help, escalation |
 
+Information Systems (`/systems/`) groups articles by system, starting with e-Profile (`/systems/e-profile/`). Each subcategory has Thai and English listing routes and an optional `subcategory` metadata field on articles. Article URLs stay stable; the sidebar, breadcrumbs and sitemap link to the subcategory overview.
+
 Homepage search-first, category index, curated popular only once analytics verified, last reviewed list; sidebar generated from approved metadata. Article: breadcrumb, title, prerequisites, step headings, alt-text illustrations, expected results, troubleshooting, support, metadata, feedback. Search indexes only approved pages; empty category excluded or clearly labeled forthcoming. Archive not indexed by default and never publish historical unsafe steps as current.

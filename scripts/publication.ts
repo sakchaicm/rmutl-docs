@@ -125,7 +125,7 @@ export function readPublication(root: string, options: PublicationOptions = {}):
 
       const route = localizedPath(metadata.lang, '/' + metadata.category + '/' + metadata.slug)
       const identity = metadata.doc_id + ':' + metadata.lang
-      if (metadata.slug === 'index' || routes.has(route) || identities.has(identity)) {
+      if (metadata.slug === 'index' || shellRoutes.includes(route + '/') || routes.has(route) || identities.has(identity)) {
         throw new Error('Duplicate or reserved article route or language: ' + file)
       }
       routes.add(route)
@@ -137,7 +137,8 @@ export function readPublication(root: string, options: PublicationOptions = {}):
   for (const { metadata, route } of articles) {
     if (metadata.lang !== 'en') continue
     const source = articles.find(entry => entry.metadata.doc_id === metadata.doc_id && entry.metadata.lang === 'th')
-    if (!source || source.metadata.version !== metadata.translated_from_version || source.route !== route.slice(3)) {
+    if (!source || source.metadata.version !== metadata.translated_from_version || source.route !== route.slice(3) ||
+        source.metadata.subcategory !== metadata.subcategory) {
       throw new Error('English article does not match its current Thai source: ' + route)
     }
   }

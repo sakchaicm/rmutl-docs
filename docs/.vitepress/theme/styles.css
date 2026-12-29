@@ -337,6 +337,14 @@
 }
 .browse-nav a:hover { color: var(--vp-c-brand-1); }
 .browse-nav a[aria-current] { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); font-weight: 600; }
+.browse-nav .browse-subnav { margin-inline-start: var(--docs-space-4); }
+.catalog-subcategories { margin-bottom: var(--docs-space-6); }
+.catalog-subcategories h2, .catalog-section-title { font-size: 1.25rem; font-weight: 650; line-height: 1.6; margin-bottom: var(--docs-space-3); }
+.catalog-subcategories ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--docs-space-3); list-style: none; padding: 0; margin: 0; }
+.catalog-subcategories a { display: flex; flex-direction: column; gap: var(--docs-space-2); padding: var(--docs-space-4); border: 1px solid var(--vp-c-divider); border-radius: .5rem; color: var(--vp-c-text-1); }
+.catalog-subcategories a:hover { border-color: var(--vp-c-brand-1); color: var(--vp-c-brand-1); }
+.catalog-subcategories strong { font-size: 1.125rem; font-weight: 650; }
+.catalog-subcategories a span { font-size: .875rem; color: var(--vp-c-text-2); }
 .browse-nav-count { font-size: .75rem; font-weight: 500; }
 .browse-nav-title {
   margin-top: var(--docs-space-3);

@@ -47,6 +47,21 @@ describe('publication boundary', () => {
     expect(() => readPublication(root)).toThrow(/metadata/i)
   })
 
+  it('accepts a registered subcategory without changing the canonical article route', () => {
+    file('articles/th.md', article({ doc_id: 'DOCS-SYS-KB-901', category: 'systems', subcategory: 'e-profile' }))
+    expect(readPublication(root).articles[0]?.route).toBe('/systems/sample-fixture')
+  })
+
+  it('rejects a subcategory under the wrong category', () => {
+    file('articles/th.md', article({ subcategory: 'e-profile' }))
+    expect(() => readPublication(root)).toThrow(/subcategory/i)
+  })
+
+  it('rejects an article slug reserved for a subcategory overview', () => {
+    file('articles/th.md', article({ doc_id: 'DOCS-SYS-KB-901', category: 'systems', slug: 'e-profile' }))
+    expect(() => readPublication(root)).toThrow(/reserved/i)
+  })
+
   it('rejects markup in fields that become staged frontmatter', () => {
     file('articles/th.md', article({ title: '<b>Formatting in title</b>' }))
     expect(() => readPublication(root)).toThrow(/metadata/i)

@@ -149,3 +149,56 @@ Lint, typecheck, unit tests 24 รายการ, metadata validation, build �
 ตัวตรวจอ่านดัชนี Local Search ได้ทั้งแบบสตริงปกติและ template literal ที่ไม่มีการแทรกนิพจน์ เพื่อรองรับรูปแบบที่ตัว minify เลือกใช้กับดัชนีภาษาอังกฤษหลังเพิ่มคำแปล แล้วตรวจ URL กับรายการบทความอนุมัติในแต่ละภาษา [RTM](../validation/rtm.csv)
 
 ตรวจโครงสร้างของคำแปลเทียบกับฉบับไทยทั้ง 4 เรื่องแล้ว หัวข้อ ขั้นตอน ตาราง คำเตือน ลิงก์ และภาพประกอบครบ ใน build ท้องถิ่น หน้าหมวดแสดงครบทั้งสองภาษาและสลับฉบับได้ทั้งสองทิศทาง ตรวจพบคู่ภาษาใน sitemap และ knowledge index และค้นหาด้วย Local Search ภาษาอังกฤษได้ Unit tests ผ่าน 27 รายการ Playwright ผ่าน 14 รายการ และตัวตรวจรับไฟล์ build ผ่าน 222 ไฟล์
+
+## e-Profile authentication login
+
+วันที่ 29 ธันวาคม 2569 เพิ่ม DOCS-SYS-HT-002 ฉบับไทย 1.0.0 จากไฟล์ Markdown ที่ผู้ใช้ให้ โดยทวนกับบทความสาธารณะ e-Profile RMUTL ที่อ่านได้ HTTP 200 ใช้ inventory ID A061 และ SRC-04 เป็นรายการเพิ่มเติมหลัง baseline WP01 ตรวจพบขั้นตอนทั้ง 7 และปุ่มสุดท้ายใช้ข้อความ **ยอมรับ** ตามต้นทาง จึงปรับคำในไฟล์แนบให้ตรงกัน [ต้นทาง A061](https://e-profile.rmutl.ac.th/blog/1c1f36bc-591a-11ee-a2e9-506b8da904ed) · [บทความที่จัดทำ](../content/approved/articles/e-profile-authentication-login.md)
+
+ภาพจากต้นทางที่วางหลังขั้นตอน 3 มีช่องชื่อบัญชีและรหัสผ่านว่าง ใช้ไฟล์ต้นทางโดยเก็บข้อมูลภาพเดิมและนำ metadata ประกอบออก ภาพหลังขั้นตอน 5 มีข้อมูลบุคลากร จึงสร้างภาพประกอบใหม่จากต้นฉบับด้วยข้อมูลตัวอย่างและข้อความแนะนำให้อ่านเงื่อนไขจากระบบจริง ตรวจรูปที่สร้างแล้วว่าแสดงตัวอย่างและไม่มีชื่อบุคลากรจริง
+
+| ภาพ | แหล่งภาพต้นทาง | SHA-256 ของ asset PNG ก่อนแปลงเป็น WebP |
+| --- | --- | --- |
+| Step 3 | [ภาพเข้าสู่ระบบ](https://s1.rmutl.ac.th/e-profile/blog/2026/12/20261229111510_5N1bhQJqRr0.png) | 349abf32ef7dfc012f57cfe711a6ef6f7dc434aa86e0cc8650cddebeb7b47060 |
+| Step 5 | [ภาพประกอบต้นฉบับสำหรับสร้างภาพตัวอย่าง](https://s1.rmutl.ac.th/e-profile/blog/2026/12/20261229111545_Vfusglj54z0.png) | 5f65e37b3b22e87da7fa61665df24269c8e5c0ea963814ab25eee3c57109860a |
+
+การตรวจในรอบนี้ครอบคลุมเอกสารต้นทางสาธารณะและการตรวจบทความตาม ADR-010 การทดสอบขั้นตอนจริงด้วยบัญชีบุคลากรและการยอมรับเงื่อนไขยังไม่ได้ดำเนินการ
+หลักฐานส่วนนี้เชื่อม DOCS-R05, DOCS-R06, DOCS-R07, DOCS-R19, DOCS-R25 และ DOCS-R31 ใน [RTM](../validation/rtm.csv)
+
+ผลตรวจ `pnpm verify` บน Node.js 24.23.0 / pnpm 11.29.0 ผ่าน lint, typecheck, unit tests 57 รายการ และ Playwright 15 รายการ สร้าง static build 236 ไฟล์ มีบทความ 18 หน้าและ assets 39 ไฟล์ ตรวจบทความจริงจากหมวดระบบสารสนเทศใน Edge ที่ 1440 และ 390 พิกเซลแล้ว ภาพทั้งสองโหลดจาก local media มี alt text และอยู่ในขอบจอ พบบทความใน knowledge index, sitemap และผล Local Search
+
+ปรับช่องทางติดต่อของ DOCS-SYS-HT-002 ให้ระบุชื่อหน่วยงานและโทรศัพท์ 053-921444 ต่อ 1579 ตามข้อความที่ผู้ใช้ระบุ
+
+นำหัวข้อแหล่งอ้างอิงออกจากหน้าบทความ DOCS-SYS-HT-002 ตามที่ผู้ใช้ระบุ โดยใช้รหัส A061 ใน metadata และหลักฐานต้นทางในทะเบียนของโครงการ
+
+เพิ่มลิงก์ RMUTL Help Desk ในช่องทางติดต่อของ DOCS-SYS-HT-002 ตามข้อความที่ผู้ใช้ระบุ
+
+## System subcategories
+
+จัดหมวดระบบสารสนเทศตามระบบย่อย เริ่มจาก e-Profile โดยเชื่อมบทความ DOCS-SYS-HT-002 (A061) ด้วย `subcategory: e-profile` และสร้างหน้า `/systems/e-profile/` กับ `/en/systems/e-profile/` จากทะเบียนหมวดย่อยใน `scripts/catalog.ts` ลิงก์บทความเดิม `/systems/e-profile-authentication-login` ยังเป็น canonical URL
+
+ตรวจ build จริงแล้ว หน้าแม่แสดง 1 บทความใน e-Profile สารบัญและ breadcrumb ของบทความลิงก์ไปยังหมวดย่อย และ knowledge index มี `category: systems` และ `subcategory: e-profile` ของ DOCS-SYS-HT-002
+
+ผล `pnpm verify` ผ่าน lint, typecheck, unit tests 60 รายการ และ Playwright 16 รายการ โดยเพิ่มการทดสอบหมวดย่อย สารบัญ breadcrumb, sitemap, knowledge index, ภาษาอังกฤษเมื่อยังไม่มีคำแปล และ layout กับ WCAG AA ที่ความกว้าง 320 พิกเซล ผล artifact audit ตรวจ 242 ไฟล์ ประกอบด้วยบทความ 18 หน้าและ assets 39 ไฟล์ ตรวจสอบได้ตาม allowlist ของ ADR-009/010
+
+อ้าง DOCS-R01, DOCS-R02, DOCS-R03, DOCS-R08, DOCS-R09 และ DOCS-R19 ใน [RTM](../validation/rtm.csv) และ [Acceptance](../validation/acceptance.csv)
+
+## e-Profile English translation
+
+วันที่ 29 ธันวาคม 2569 เพิ่ม [RMUTL e-Profile Authentication and Login Guide](../content/approved/articles/e-profile-authentication-login-en.md) ฉบับภาษาอังกฤษ 1.0.0 จาก [ฉบับไทย 1.0.0](../content/approved/articles/e-profile-authentication-login.md) โดยใช้ DOCS-SYS-HT-002, A061, หมวดย่อย e-Profile และภาพประกอบที่ผ่านการตรวจเดิมทั้งสองภาพ พร้อมคำบรรยายและ alt text ภาษาอังกฤษ ลิงก์รีเซ็ตรหัสผ่านชี้ไปยังคู่มือฉบับภาษาอังกฤษ เบอร์ติดต่อ 053-921444 ต่อ 1579 และ RMUTL Help Desk ตรงกับฉบับไทย
+
+ตรวจคำแปลเทียบฉบับไทยครบ 7 ขั้นตอน ข้อควรระวัง คำถามที่พบบ่อย ลิงก์ และช่องทางติดต่อ ผล `pnpm verify` ผ่าน lint, typecheck, unit tests 60 รายการ และ Playwright 16 รายการ Artifact audit ผ่าน 246 ไฟล์ มีบทความ 19 หน้าและ assets 39 ไฟล์
+
+ตรวจบทความจริงบน Edge จาก build ท้องถิ่นที่ความกว้าง 1440 และ 390 พิกเซล เปิดจากหมวดย่อยภาษาอังกฤษ ภาพทั้งสองโหลดพร้อม alt text สลับภาษาไทยและอังกฤษได้ ค้นหาชื่อคู่มือใน Local Search ภาษาอังกฤษพบผลลัพธ์ และตรวจคู่ภาษาใน knowledge index กับ sitemap แล้ว อ้าง DOCS-R05/R06/R08/R19/R25/R31 ใน [Acceptance](../validation/acceptance.csv)
+
+## e-Profile WebP illustrations
+
+แปลงภาพประกอบของ DOCS-SYS-HT-002 (A061) ทั้งไทยและอังกฤษเป็น WebP แบบ lossless ตรวจความละเอียดและข้อมูลพิกเซล RGBA เทียบ PNG ก่อนแปลงแล้วตรงกันทุกพิกเซล ลดขนาดรวมจาก 2,965,467 เป็น 1,929,884 ไบต์ (34.9%)
+
+| Asset ที่ใช้งาน | ความละเอียด | SHA-256 |
+| --- | --- | --- |
+| `e-profile-authentication-login-step-03.webp` | 1781 × 883 | 0997164bd3a0c04616c64780dff1130bd8e5c01b650eba28da897df7ad95cc90 |
+| `e-profile-authentication-login-step-05.webp` | 1571 × 1001 | c9cc3cadf94d8103ab687be8b272dc7893d97e02f0f5b30b7a6a64f6ea609971 |
+
+ทั้งสองภาษาชี้ไปยัง WebP สองไฟล์เดิมร่วมกัน และย้าย PNG ก่อนแปลงไปเก็บใน `.work/e-profile-source/` ซึ่งอยู่นอก publication source
+
+ผล `pnpm verify` ผ่าน 60 unit tests และ 16 Playwright tests พร้อม artifact audit 246 ไฟล์ ตรวจหน้าไทยและอังกฤษจาก build จริงบน Edge ที่ 390 พิกเซล ภาพโหลดครบที่ขนาดเดิมพร้อม alt text, HTTP 200 และ Content-Type `image/webp` ส่วน URL ของ PNG เดิมตอบ HTTP 404

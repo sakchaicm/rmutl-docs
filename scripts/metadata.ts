@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import Ajv2020 from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
 import { parse, parseDocument } from 'yaml'
-import { categories } from './catalog.ts'
+import { categories, subcategories } from './catalog.ts'
 import type { Category, Language } from './catalog.ts'
 
 export interface Metadata {
@@ -12,6 +12,7 @@ export interface Metadata {
   version: string
   lang: Language
   category: Category
+  subcategory?: string
   type: string
   status: 'draft' | 'in_review' | 'approved' | 'published' | 'archived' | 'retired'
   visibility: 'public' | 'internal' | 'restricted'
@@ -44,6 +45,9 @@ export function readMarkdown(markdown: string, name: string) {
     throw new Error('Invalid metadata for ' + name + ': ' + ajv.errorsText(validate.errors))
   }
   const category = categories.find(category => category.slug === metadata.category)
+  if (metadata.subcategory && !subcategories.some(entry => entry.category === metadata.category && entry.slug === metadata.subcategory)) {
+    throw new Error('Unknown subcategory for category: ' + name)
+  }
   if (!metadata.doc_id.startsWith('DOCS-' + category?.code + '-' + metadata.type + '-') ||
       [metadata.title, metadata.description, ...(metadata.keywords ?? [])].some(value =>
         !value.trim() || /[<>{}\x00-\x1f]|&(?:#[0-9]+|#x[0-9a-f]+|[a-z][a-z0-9]*);/iu.test(value))) {

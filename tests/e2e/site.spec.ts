@@ -105,6 +105,7 @@ test('local search and public indexes use published fixtures', async ({ page, re
     'https://docs.rmutl.ac.th/account/sample-fixture',
     'https://docs.rmutl.ac.th/en/account/sample-fixture',
     'https://docs.rmutl.ac.th/network/thai-only',
+    'https://docs.rmutl.ac.th/systems/system-fixture',
   ])
   const sitemap = await (await request.get('/sitemap.xml')).text()
   expect(sitemap).toContain('<loc>https://docs.rmutl.ac.th/account/sample-fixture</loc>')
@@ -130,7 +131,7 @@ test('local search and public indexes use published fixtures', async ({ page, re
 test('catalog, FAQ, support, developer index and 404 routes work in both languages', async ({ page }) => {
   for (const locale of ['', '/en']) {
     await page.goto(locale + '/articles/')
-    await expect(page.locator('main .article-list a')).toHaveCount(locale ? 1 : 2)
+    await expect(page.locator('main .article-list a')).toHaveCount(locale ? 1 : 3)
     for (const marker of privateMarkers) await expect(page.locator('main')).not.toContainText(marker)
     await page.goto(locale + '/support/')
     await expect(page.locator('main').getByRole('link', { name: 'RMUTL Help Desk' }))
@@ -155,12 +156,12 @@ test('category and all-articles pages browse, filter and report empty categories
   await page.setViewportSize({ width: 1440, height: 850 })
   await page.goto('/articles/')
   const cards = page.locator('main .article-list a')
-  await expect(cards).toHaveCount(2)
+  await expect(cards).toHaveCount(3)
   await expect(cards.first()).toContainText('DOCS-ACC-KB-901')
   await expect(cards.first()).toContainText('บทความความรู้')
   await page.getByRole('group', { name: 'หมวดบริการ' }).getByLabel('เครือข่ายและอินเทอร์เน็ต').check()
   await expect(cards).toHaveCount(1)
-  await expect(page.getByRole('status')).toHaveText('แสดง 1 จาก 2 บทความ')
+  await expect(page.getByRole('status')).toHaveText('แสดง 1 จาก 3 บทความ')
   await page.getByRole('button', { name: 'ล้างตัวกรอง' }).click()
   await page.getByLabel('กรองรายการบทความ').fill('no-such-article')
   await expect(cards).toHaveCount(0)
@@ -170,13 +171,47 @@ test('category and all-articles pages browse, filter and report empty categories
   await expect(page.locator('.browse-nav a[aria-current="page"]')).toHaveText('บัญชีและตัวตน1')
   await expect(page.locator('.browse-nav a').first()).toHaveAttribute('href', '/articles/')
   await expect(page.locator('main .article-list a')).toHaveCount(1)
-  await page.goto('/systems/')
+  await page.goto('/software/')
   await expect(page.locator('.browse-empty')).toContainText('หมวดนี้ยังไม่มีบทความเผยแพร่')
   await page.setViewportSize({ width: 390, height: 850 })
   await page.goto('/articles/')
   await expect(page.locator('#browse-filters')).toBeHidden()
   await page.getByRole('button', { name: 'ตัวกรอง', exact: true }).click()
   await expect(page.locator('#browse-filters')).toBeVisible()
+})
+
+test('system subcategory groups approved articles and preserves article routes', async ({ page, request }) => {
+  await page.setViewportSize({ width: 1440, height: 850 })
+  await page.goto('/systems/')
+  const group = page.locator('main .catalog-subcategories a')
+  await expect(group).toHaveText('e-Profile1 บทความ')
+  await expect(page.locator('.browse-nav a[aria-current="page"]')).toHaveText('ระบบสารสนเทศ1')
+  await group.click()
+  await expect(page).toHaveURL(/\/systems\/e-profile\/$/)
+  await expect(page.locator('main h1')).toHaveText('e-Profile')
+  await expect(page.locator('.breadcrumb a[href="/systems/"]')).toBeVisible()
+  await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', 'https://docs.rmutl.ac.th/systems/e-profile/')
+  await page.locator('main .article-list a').click()
+  await expect(page).toHaveURL(/\/systems\/system-fixture$/)
+  await expect(page.locator('.VPSidebar a[href="/systems/e-profile/"]')).toBeVisible()
+  await expect(page.locator('.breadcrumb a[href="/systems/e-profile/"]')).toBeVisible()
+  await page.reload()
+  const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '{}')
+  expect(data.itemListElement.map((item: { name: string }) => item.name)).toEqual(['หน้าหลัก', 'ระบบสารสนเทศ', 'e-Profile', 'คู่มือระบบตัวอย่าง'])
+  await page.getByRole('link', { name: 'ไปยังหมวดภาษาอังกฤษ' }).click()
+  await expect(page).toHaveURL(/\/en\/systems\/e-profile\/$/)
+  await expect(page.locator('main .article-list a')).toContainText('Read in Thai')
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  expect(sitemap).toContain('<loc>https://docs.rmutl.ac.th/systems/e-profile/</loc>')
+  expect(sitemap).toContain('<loc>https://docs.rmutl.ac.th/en/systems/e-profile/</loc>')
+  const index = await (await request.get('/knowledge-index.json')).json()
+  expect(index.documents.find((entry: { doc_id: string }) => entry.doc_id === 'DOCS-SYS-HT-903')).toMatchObject({ category: 'systems', subcategory: 'e-profile' })
+  await page.setViewportSize({ width: 320, height: 850 })
+  for (const path of ['/systems/', '/en/systems/e-profile/']) {
+    await page.goto(path)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+    expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()).violations).toEqual([])
+  }
 })
 
 test('article page shows its tags, summary bar, support banner and document box', async ({ page }) => {

@@ -1,5 +1,5 @@
 ﻿requirement_id,business_id,type,requirement,acceptance,work_package,acceptance_id,design_status,test_status
-DOCS-R01,BR01,FR,Homepage and 12 service categories,homepage/category routes render and navigation usable,WP03,DOCS-AC01,PROPOSED,PASS
+DOCS-R01,BR01,FR,Homepage and 12 service categories,homepage/category/subcategory routes render and navigation usable,WP03,DOCS-AC01,PROPOSED,PASS
 DOCS-R02,BR01,FR,Markdown with typed metadata,valid fixture builds and invalid rejected,WP02,DOCS-AC02,PROPOSED,PASS
 DOCS-R03,BR01,FR,Article TOC breadcrumbs previous next related,article keyboard navigation and links tested,WP03,DOCS-AC03,PROPOSED,PASS
 DOCS-R04,BR01,FR,Search Thai and English,≥90% top-5 on frozen 30-query suite,WP06,DOCS-AC04,PROPOSED,NOT_RUN

@@ -13,7 +13,7 @@ import ServiceCategoryGrid from './components/ServiceCategoryGrid.vue'
 import ServiceShortcuts from './components/ServiceShortcuts.vue'
 import SupportBanner from './components/SupportBanner.vue'
 import { audienceName, typeName } from './components/docLabels.ts'
-import { categories, localizedPath } from '../../../scripts/catalog.ts'
+import { categories, localizedPath, subcategories, subcategoryPath } from '../../../scripts/catalog.ts'
 import type { Category, Language } from '../../../scripts/catalog.ts'
 
 const { frontmatter, theme } = useData()
@@ -33,11 +33,20 @@ const parent = computed(() => {
   }
 })
 
-// The category sidebar group has an overview followed by the published articles.
+const articleSubcategory = computed(() => {
+  const entry = subcategories.find(entry => entry.category === article.value?.category && entry.slug === article.value?.subcategory)
+  return entry && { title: entry[language.value], route: subcategoryPath(language.value, entry) }
+})
+
+// Only article links contribute to the count; category and subcategory overview routes end in '/'.
+type SidebarItem = { link?: string; items?: SidebarItem[] }
+function countLinks(items: SidebarItem[]): number {
+  return items.reduce((total, item) => total + (item.link && !item.link.endsWith('/') ? 1 : 0) + countLinks(item.items ?? []), 0)
+}
 function articleCount(slug: Category) {
-  const sidebar = theme.value.sidebar as Record<string, { items?: unknown[] }[]> | undefined
+  const sidebar = theme.value.sidebar as Record<string, SidebarItem[]> | undefined
   const group = sidebar?.[localizedPath(language.value, '/' + slug + '/')]?.[0]
-  return Math.max((group?.items?.length ?? 1) - 1, 0)
+  return countLinks(group?.items ?? [])
 }
 </script>
 
@@ -110,11 +119,11 @@ function articleCount(slug: Category) {
       <KnowledgePage v-if="frontmatter.catalogPage === 'knowledge'" :title="frontmatter.title" :language="language"
         :entries="frontmatter.entries" :faq="frontmatter.faq ?? []" />
       <CatalogPage v-else :title="frontmatter.title" :language="language" :section="frontmatter.catalogPage"
-        :entries="frontmatter.entries" :count-articles="articleCount" />
+        :subcategory="frontmatter.subcategory" :entries="frontmatter.entries" :count-articles="articleCount" />
     </template>
     <template #doc-before>
       <template v-if="article && parent">
-        <DocBreadcrumb :language="language" :parent="parent" />
+        <DocBreadcrumb :language="language" :parent="parent" :subcategory="articleSubcategory" />
         <p v-if="article.type" class="article-tags">
           <span class="doc-tag strong">{{ typeName(article.type, language) }}</span>
           <span v-for="audience in article.audience" :key="audience" class="doc-tag">{{ audienceName(audience, language) }}</span>

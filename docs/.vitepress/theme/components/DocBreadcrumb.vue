@@ -2,7 +2,8 @@
 import { localizedPath } from '../../../../scripts/catalog.ts'
 import type { Language } from '../../../../scripts/catalog.ts'
 
-defineProps<{ language: Language; parent?: { title: string; route: string }; current?: string }>()
+type Crumb = { title: string; route: string }
+defineProps<{ language: Language; parent?: Crumb; subcategory?: Crumb; current?: string }>()
 </script>
 
 <template>
@@ -11,6 +12,10 @@ defineProps<{ language: Language; parent?: { title: string; route: string }; cur
     <template v-if="parent">
       <span aria-hidden="true"> / </span>
       <a :href="parent.route">{{ parent.title }}</a>
+    </template>
+    <template v-if="subcategory">
+      <span aria-hidden="true"> / </span>
+      <a :href="subcategory.route">{{ subcategory.title }}</a>
     </template>
     <template v-if="current">
       <span aria-hidden="true"> / </span>

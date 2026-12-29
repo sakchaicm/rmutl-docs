@@ -25,6 +25,10 @@ const second = article({
 writeFileSync(join(articles, 'th.md'), thai)
 writeFileSync(join(articles, 'en.md'), en)
 writeFileSync(join(articles, 'thai-only.md'), second)
+writeFileSync(join(articles, 'system.md'), article({
+  doc_id: 'DOCS-SYS-HT-903', category: 'systems', subcategory: 'e-profile', type: 'HT', slug: 'system-fixture',
+  title: 'คู่มือระบบตัวอย่าง',
+}, '## ขั้นตอนตัวอย่าง\n\nSynthetic system fixture.'))
 writeFileSync(join(articles, 'draft.md'), article({ status: 'draft', slug: 'draft-fixture', keywords: [privateMarkers[0]] }, privateMarkers[0]))
 writeFileSync(join(articles, 'restricted.md'), article({ visibility: 'restricted', slug: 'restricted-fixture', keywords: [privateMarkers[1]] }, privateMarkers[1]))
 writeFileSync(join(assets, 'orphan.png'), privateMarkers[2])

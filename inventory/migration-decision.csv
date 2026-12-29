@@ -73,3 +73,4 @@ H013,MERGE,Historical menu variants in DOCS-DSG-HT-002; see DUP-04,APPROVED
 H011,REVIEW,owner and rights review; verify current procedure; redact; QA,HOLD
 H010,MIGRATE,owner and rights review; verify current procedure; redact; QA,HOLD
 H009,UPDATE,owner and rights review; verify current procedure; redact; QA,HOLD
+A061,MIGRATE,DOCS-SYS-HT-002 (th/en); developer review under ADR-010; example-only images,APPROVED
