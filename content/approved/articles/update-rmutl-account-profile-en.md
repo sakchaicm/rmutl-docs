@@ -2,7 +2,7 @@
 doc_id: DOCS-ACC-HT-004
 title: Update your RMUTL Account profile
 description: Sign in to the RMUTL Account management system to refresh your basic information, change your display name, and update the phone number and backup email that receive one-time passcodes
-version: 1.0.2
+version: 1.0.0
 lang: en
 category: account
 type: HT
@@ -28,7 +28,7 @@ keywords:
   - Change Display Name
   - Update Phone Number
   - Backup Email
-translated_from_version: '1.0.3'
+translated_from_version: '1.0.0'
 audience:
 - student
 - staff
@@ -123,4 +123,4 @@ Use this when the name, surname, or unit on your account doesn't match your curr
 
 | Version | Date | Details |
 | --- | --- | --- |
-| 1.0.0 | 2026-12-15 | English translation of Thai version 1.0.0 |
+| 1.0.0 | 2026-12-15 | Approved for publication in RMUTL Docs |

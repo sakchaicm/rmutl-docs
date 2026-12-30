@@ -2,7 +2,7 @@
 doc_id: DOCS-DSG-HT-003
 title: ตั้งค่าความเชื่อถือใบรับรอง TUC-CA ใน Adobe Acrobat
 description: นำเข้าไฟล์ TUCTrustedCert.fdf ตรวจ Fingerprint กำหนด Trust เท่าที่จำเป็น และตรวจสายการออกใบรับรอง เพื่อให้ Adobe Acrobat ตรวจลายมือชื่อ TUC-CA ได้
-version: 1.0.2
+version: 1.0.0
 lang: th
 category: digital-signature
 type: HT
@@ -199,4 +199,4 @@ slug: trust-tuc-ca-certificate
 
 | เวอร์ชัน | วันที่ | รายละเอียด |
 | --- | --- | --- |
-| 1.0.0 | 2026-12-15 | ตรวจเนื้อหาและอนุมัติสำหรับเผยแพร่ใน RMUTL Docs พร้อมภาพประกอบและช่องทางติดต่อ |
+| 1.0.0 | 2026-12-15 | อนุมัติสำหรับเผยแพร่ใน RMUTL Docs |

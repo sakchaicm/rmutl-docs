@@ -2,7 +2,7 @@
 doc_id: DOCS-ACC-HT-003
 title: Change your password and turn on two-factor authentication (2FA)
 description: Change your RMUTL Account password from the security menu, and turn on two-factor authentication (2FA) with the Google Authenticator app
-version: 1.0.2
+version: 1.0.0
 lang: en
 category: account
 type: HT
@@ -27,7 +27,7 @@ keywords:
   - Two-Factor Authentication
   - 2FA
   - Google Authenticator
-translated_from_version: '1.0.3'
+translated_from_version: '1.0.0'
 audience:
 - student
 - staff
@@ -142,4 +142,4 @@ When every requirement is met, click **เปลี่ยนรหัสผ่�
 
 | Version | Date | Details |
 | --- | --- | --- |
-| 1.0.0 | 2026-12-15 | English translation of Thai version 1.0.0 |
+| 1.0.0 | 2026-12-15 | Approved for publication in RMUTL Docs |

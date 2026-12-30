@@ -2,7 +2,7 @@
 doc_id: DOCS-ACC-HT-001
 title: Register an RMUTL Account
 description: Register an RMUTL Account as a student or staff member, verify your identity with a one-time passcode sent to your phone, then choose a username and password for university systems and Microsoft 365
-version: 1.0.2
+version: 1.0.0
 lang: en
 category: account
 type: HT
@@ -28,7 +28,7 @@ keywords:
   - Register RMUTL Account
   - Identity Verification
   - SMS OTP
-translated_from_version: '1.0.3'
+translated_from_version: '1.0.0'
 audience:
 - student
 - staff
@@ -129,4 +129,4 @@ You use this username and password for university systems, including Microsoft 3
 
 | Version | Date | Details |
 | --- | --- | --- |
-| 1.0.0 | 2026-12-15 | English translation of Thai version 1.0.0 |
+| 1.0.0 | 2026-12-15 | Approved for publication in RMUTL Docs |

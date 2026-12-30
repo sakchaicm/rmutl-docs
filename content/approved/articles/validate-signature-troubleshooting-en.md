@@ -28,7 +28,7 @@ keywords:
   - Signature Properties
   - Expired Certificate
   - Digital Signature Troubleshooting
-translated_from_version: '1.0.2'
+translated_from_version: '1.0.0'
 audience:
 - staff
 - lecturer
@@ -213,4 +213,4 @@ If you cannot resolve a validation problem with the standard settings, contact t
 
 | Version | Date | Details |
 | --- | --- | --- |
-| 1.0.0 | 2026-12-15 | English translation of Thai version 1.0.2 |
+| 1.0.0 | 2026-12-15 | Approved for publication in RMUTL Docs |

@@ -2,7 +2,7 @@
 doc_id: DOCS-ACC-HT-002
 title: Reset a forgotten RMUTL Account password
 description: Recover a forgotten RMUTL Account password with a one-time passcode sent by SMS or to your registered backup email, then set a new password that meets the policy
-version: 1.0.2
+version: 1.0.0
 lang: en
 category: account
 type: HT
@@ -27,7 +27,7 @@ keywords:
   - Reset Password
   - Account Recovery
   - One-Time Password
-translated_from_version: '1.0.3'
+translated_from_version: '1.0.0'
 audience:
 - student
 - staff
@@ -128,4 +128,4 @@ The system shows a message that the RMUTL Account password was reset. Click **เน
 
 | Version | Date | Details |
 | --- | --- | --- |
-| 1.0.0 | 2026-12-15 | English translation of Thai version 1.0.0 |
+| 1.0.0 | 2026-12-15 | Approved for publication in RMUTL Docs |

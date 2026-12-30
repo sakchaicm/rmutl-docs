@@ -2,7 +2,7 @@
 doc_id: DOCS-DSG-HT-002
 title: ลงลายมือชื่อดิจิทัลบนเอกสาร PDF ด้วย Adobe Acrobat
 description: ลงนามเอกสาร PDF ด้วย Digital ID ของ TUC-CA ผ่านเครื่องมือ Use a certificate กำหนดรูปแบบลายมือชื่อ บันทึกไฟล์ และตรวจผลการลงนาม
-version: 1.0.2
+version: 1.0.0
 lang: th
 category: digital-signature
 type: HT
@@ -192,4 +192,4 @@ Adobe Acrobat บางรุ่นใช้ชื่อตัวเลือก
 
 | เวอร์ชัน | วันที่ | รายละเอียด |
 | --- | --- | --- |
-| 1.0.0 | 2026-12-15 | ตรวจเนื้อหาและอนุมัติสำหรับเผยแพร่ใน RMUTL Docs พร้อมภาพประกอบและช่องทางติดต่อ |
+| 1.0.0 | 2026-12-15 | อนุมัติสำหรับเผยแพร่ใน RMUTL Docs |

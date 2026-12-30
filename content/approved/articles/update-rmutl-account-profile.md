@@ -2,7 +2,7 @@
 doc_id: DOCS-ACC-HT-004
 title: อัปเดตข้อมูลส่วนตัวของบัญชี RMUTL Account
 description: เข้าสู่ระบบจัดการบัญชี RMUTL Account เพื่ออัปเดตข้อมูลพื้นฐาน เปลี่ยนชื่อที่แสดง แก้เบอร์โทรศัพท์ และเปลี่ยนอีเมลสำรองที่ใช้รับรหัส OTP
-version: 1.0.3
+version: 1.0.0
 lang: th
 category: account
 type: HT
@@ -149,4 +149,4 @@ slug: update-rmutl-account-profile
 
 | เวอร์ชัน | วันที่ | รายละเอียด |
 | --- | --- | --- |
-| 1.0.0 | 2026-12-14 | เผยแพร่ครั้งแรก ปรับปรุงจากบทความ RMUTL Help Desk หมายเลข 8 |
+| 1.0.0 | 2026-12-14 | อนุมัติสำหรับเผยแพร่ใน RMUTL Docs |

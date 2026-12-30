@@ -2,7 +2,7 @@
 doc_id: DOCS-ACC-HT-003
 title: เปลี่ยนรหัสผ่านและเปิดใช้การยืนยันตัวตนสองขั้นตอน (2FA)
 description: เปลี่ยนรหัสผ่าน RMUTL Account จากเมนูความปลอดภัย และเปิดใช้การยืนยันตัวตนสองขั้นตอน (2FA) ด้วยแอป Google Authenticator
-version: 1.0.3
+version: 1.0.0
 lang: th
 category: account
 type: HT
@@ -153,4 +153,4 @@ slug: change-password-and-enable-2fa
 
 | เวอร์ชัน | วันที่ | รายละเอียด |
 | --- | --- | --- |
-| 1.0.0 | 2026-12-14 | เผยแพร่ครั้งแรก ปรับปรุงจากบทความ RMUTL Help Desk หมายเลข 16 |
+| 1.0.0 | 2026-12-14 | อนุมัติสำหรับเผยแพร่ใน RMUTL Docs |

@@ -27,7 +27,7 @@ keywords:
   - TUC-CA
   - PKCS#12
   - Prepare for Digital Signing
-translated_from_version: '1.0.2'
+translated_from_version: '1.0.0'
 audience:
 - staff
 - lecturer
@@ -146,4 +146,4 @@ Even within its validity period, a certificate may be unusable if it has been re
 
 | Version | Date | Details |
 | --- | --- | --- |
-| 1.0.0 | 2026-12-15 | English translation of Thai version 1.0.2 |
+| 1.0.0 | 2026-12-15 | Approved for publication in RMUTL Docs |

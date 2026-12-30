@@ -2,7 +2,7 @@
 doc_id: DOCS-DSG-HT-001
 title: เตรียมความพร้อมก่อนลงลายมือชื่อดิจิทัลด้วย Adobe Acrobat
 description: ติดตั้ง Adobe Acrobat Reader เพิ่ม Digital ID (.p12) ของ TUC-CA และตรวจสอบใบรับรองก่อนลงนามเอกสาร PDF
-version: 1.0.2
+version: 1.0.0
 lang: th
 category: digital-signature
 type: HT
@@ -148,4 +148,4 @@ Adobe Acrobat Reader เป็นโปรแกรมฟรี ให้ใช�
 
 | เวอร์ชัน | วันที่ | รายละเอียด |
 | --- | --- | --- |
-| 1.0.0 | 2026-12-15 | ตรวจเนื้อหาและอนุมัติสำหรับเผยแพร่ใน RMUTL Docs พร้อมภาพประกอบและช่องทางติดต่อ |
+| 1.0.0 | 2026-12-15 | อนุมัติสำหรับเผยแพร่ใน RMUTL Docs |
