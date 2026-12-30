@@ -202,3 +202,13 @@ Lint, typecheck, unit tests 24 รายการ, metadata validation, build �
 ทั้งสองภาษาชี้ไปยัง WebP สองไฟล์เดิมร่วมกัน และย้าย PNG ก่อนแปลงไปเก็บใน `.work/e-profile-source/` ซึ่งอยู่นอก publication source
 
 ผล `pnpm verify` ผ่าน 60 unit tests และ 16 Playwright tests พร้อม artifact audit 246 ไฟล์ ตรวจหน้าไทยและอังกฤษจาก build จริงบน Edge ที่ 390 พิกเซล ภาพโหลดครบที่ขนาดเดิมพร้อม alt text, HTTP 200 และ Content-Type `image/webp` ส่วน URL ของ PNG เดิมตอบ HTTP 404
+
+## Vercel automatic branch deployment
+
+วันที่ 30 ธันวาคม 2569 ตรวจ Project Settings ของ Vercel `teendoistudio/rmutl-docs` พบ Production Branch เป็น `prod` พร้อมโดเมน `docs.rmutl.ac.th` ส่วน Preview มี Branch Tracking เปิดใช้งานและโดเมน `docs-preview.rmutl.app` ผูกกับ `main` เชื่อมต่อ GitHub repository `sakchaicm/rmutl-docs`
+
+ตามคำขอผู้ใช้ ปรับ `vercel.json` ให้ `git.deploymentEnabled` เปิดเฉพาะ `main` และ `prod` โดยกำหนด pattern `**` เป็น `false` เพื่อครอบคลุม branch ที่มี `/` ด้วย Vercel อนุญาตให้ deploy เมื่อมีอย่างน้อยหนึ่งกฎที่ตรงกับ branch และตั้งเป็น `true` ตาม [Vercel Git Configuration](https://vercel.com/docs/project-configuration/git-configuration#branches-matching-multiple-rules)
+
+ตรวจ JSON และจำลองกฎด้วย Node.js แล้ว `main` และ `prod` ผ่าน ส่วน `dev`, `feature/guide`, `release/v1.0`, `main/test`, `prod-hotfix` และ `fix/nested/test` ถูกปิด การทำงานบน Vercel จะเกิดขึ้นเมื่อ config ถูกส่งไป GitHub ใน branch ที่เกี่ยวข้อง การตรวจจริงของ WP08 ยังรอการทดสอบ deploy บน cloud อ้าง DOCS-R17 และ CR-09
+
+ผล `pnpm verify` ผ่าน 60 unit tests, 16 Playwright tests รวมถึง artifact audit 246 ไฟล์ (19 บทความ, 39 assets)

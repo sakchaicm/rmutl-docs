@@ -64,7 +64,7 @@
 GitHub Actions ใช้ checkout และ setup-node ที่ pin ด้วย commit SHA แล้วติดตั้ง frozen lockfile และรัน `pnpm verify` ภายใต้สิทธิ์ read-only
 เมื่อเชื่อม repo ให้ตั้ง required checks และ independent review ตามนโยบายโครงการ
 
-Vercel config ปิด Git deployments นักพัฒนา deploy เองเมื่อ `pnpm verify` ผ่าน ทั้ง Preview และ Production
+Vercel config เปิด Automatic Git Deployment เฉพาะ branch `main` สำหรับ Preview (`docs-preview.rmutl.app`) และ `prod` สำหรับ Production (`docs.rmutl.ac.th`) โดยใช้ Production Branch ที่กำหนดใน Vercel และปิดการ deploy อัตโนมัติสำหรับ branch อื่นรวมถึงชื่อ branch ที่มี `/` นักพัฒนารัน `pnpm verify` ก่อนส่ง commit ไปยัง branch ที่จะ deploy ตาม ADR-010
 ไฟล์ config มี header พื้นฐาน ไม่ส่ง noindex เพื่อให้ search engine index เว็บ production ได้ การยืนยัน cloud protection และ CSP สำหรับ production อยู่ใน WP08
 อ้างอิง [Vercel Git Configuration](https://vercel.com/docs/project-configuration/git-configuration) และ [Deployment Protection](https://vercel.com/docs/deployment-protection)
 
