@@ -5,7 +5,13 @@
   "buildCommand": "pnpm docs:build",
   "outputDirectory": "docs/.vitepress/dist",
   "cleanUrls": true,
-  "git": { "deploymentEnabled": { "*": false } },
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "main": true,
+      "prod": true
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",
