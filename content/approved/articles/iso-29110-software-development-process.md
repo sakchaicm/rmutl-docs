@@ -2,18 +2,19 @@
 doc_id: DOCS-DEV-KB-001
 title: แนวปฏิบัติการควบคุมกระบวนการพัฒนาระบบสารสนเทศตาม ISO/IEC 29110
 description: สรุปกรอบที่งานพัฒนาระบบสารสนเทศ มทร.ล้านนา ใช้ควบคุมโครงการพัฒนาระบบตามแนวทาง ISO/IEC 29110 ตั้งแต่รับคำขอ วิเคราะห์ ออกแบบ พัฒนา ทดสอบ จนส่งมอบและดูแลรักษา
-version: 0.1.0
+version: 1.0.0
 lang: th
 category: developer
 type: KB
-status: in_review
+status: approved
 visibility: public
 owner: null
 reviewer: null
 approval_ref: null
-reviewed_at: null
-next_review_at: null
-source_ids: []
+reviewed_at: 2026-12-30
+next_review_at: 2027-12-30
+source_ids:
+- A062
 original_author_ref: งานพัฒนาระบบสารสนเทศ สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มทร.ล้านนา (บทความ e-Profile RMUTL เผยแพร่ 2026-09-21)
 tags:
 - iso-29110
@@ -187,3 +188,4 @@ Work Product เคลื่อนผ่านพื้นที่ 3 ส่ว�
 | เวอร์ชัน | วันที่ | รายละเอียด |
 | --- | --- | --- |
 | 0.1.0 | 2026-12-15 | ร่างแรก สรุปจากบทความ e-Profile RMUTL ที่เผยแพร่ 2026-09-21 |
+| 1.0.0 | 2026-12-30 | ทบทวนเนื้อหากับบทความต้นทาง A062 และอนุมัติเผยแพร่ในคลังความรู้ |

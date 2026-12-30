@@ -212,3 +212,13 @@ Lint, typecheck, unit tests 24 รายการ, metadata validation, build �
 ตรวจ JSON และจำลองกฎด้วย Node.js แล้ว `main` และ `prod` ผ่าน ส่วน `dev`, `feature/guide`, `release/v1.0`, `main/test`, `prod-hotfix` และ `fix/nested/test` ถูกปิด การทำงานบน Vercel จะเกิดขึ้นเมื่อ config ถูกส่งไป GitHub ใน branch ที่เกี่ยวข้อง การตรวจจริงของ WP08 ยังรอการทดสอบ deploy บน cloud อ้าง DOCS-R17 และ CR-09
 
 ผล `pnpm verify` ผ่าน 60 unit tests, 16 Playwright tests รวมถึง artifact audit 246 ไฟล์ (19 บทความ, 39 assets)
+
+## ISO 29110 knowledge article
+
+วันที่ 30 ธันวาคม 2569 ทบทวน [DOCS-DEV-KB-001](../content/approved/articles/iso-29110-software-development-process.md) จากร่าง 0.1.0 โดยเปิด [บทความต้นทาง A062](https://e-profile.rmutl.ac.th/blog/rmutl-iso-29110-software-development-process) ได้ HTTP 200 ตรวจชื่อเรื่อง หน่วยงานผู้จัดทำ และวันที่เผยแพร่ 21 กันยายน 2569 ตรงกับข้อมูลในร่าง จึงเพิ่ม A062 และ SRC-05 ในทะเบียนแหล่งข้อมูลจริง
+
+ตรวจเทียบวงจร 11 ช่วง ตาราง Work Product, Verification/Validation, การทดสอบ การควบคุมการเปลี่ยนแปลง RTM โครงสร้าง Repository และตัวอย่าง RMUTL e-Asset กับต้นทางแล้ว สาระตรงกัน บทความให้ภาพรวมและระบุข้อจำกัดของ Profile/Part ตามข้อมูลที่ต้นทางเปิดเผย โดยไม่มีการอ้างผลรับรองมาตรฐาน ตรวจบริบททั่วไปประกอบกับ [ISO/IEC 29110-4-1:2018](https://www.iso.org/standard/67223.html) และ [ISO/IEC 29110-5-1-2:2025](https://www.iso.org/standard/82669.html)
+
+อนุมัติฉบับไทย 1.0.0 ตาม ADR-010 ระบุวันทบทวนถัดไป 30 ธันวาคม 2570 หมวด `developer` ประเภท `KB` เพื่อแสดงบนหน้าคลังความรู้ เนื้อหาเป็นข้อความสาธารณะ ไม่มีไฟล์หรือภาพจากงานภายใน อ้าง DOCS-R06/R07/R08/R19/R31 และ CR-05/07 ใน [Acceptance](../validation/acceptance.csv)
+
+ผล `pnpm verify` บน main ผ่าน 60 unit tests และ 16 Playwright tests พร้อม artifact audit 249 ไฟล์ (20 หน้าบทความ 39 assets) ตรวจหน้า `/knowledge/` และ `/developer/` เปิดบทความได้ ค้นคำ ISO/IEC 29110 พบผล Local Search ตรวจ knowledge index, sitemap, ลิงก์ต้นทาง และหน้าจอ 390 พิกเซลจาก public build แล้ว
