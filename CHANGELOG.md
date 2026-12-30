@@ -152,3 +152,7 @@
 
 - เพิ่ม `content/approved/articles/iso-29110-software-development-process.md` (DOCS-DEV-KB-001 หมวด developer ประเภท KB) สรุปจากบทความ e-Profile RMUTL ที่เผยแพร่ 2026-09-21
 - สถานะ `in_review` build จึงยังข้ามบทความนี้; จะเผยแพร่เมื่อผู้ตรวจตั้ง `status: approved` พร้อม `reviewed_at` และ `next_review_at`
+
+## เผยแพร่บทความคลังความรู้ ISO/IEC 29110
+
+- ทบทวน DOCS-DEV-KB-001 เทียบกับต้นทาง A062 และอนุมัติฉบับ 1.0.0 วันที่ 2026-12-30 ให้แสดงใน `/knowledge/` และ `/developer/`
