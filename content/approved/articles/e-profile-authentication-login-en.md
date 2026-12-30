@@ -130,4 +130,4 @@ Report the issue through [RMUTL Help Desk](https://help.rmutl.ac.th/). Attach sc
 
 | Version | Date | Details |
 | --- | --- | --- |
-| 1.0.0 | 2026-12-29 | English translation of Thai version 1.0.0, based on the supplied guide and source article A061 |
+| 1.0.0 | 2026-12-29 | Approved for publication in RMUTL Docs |
