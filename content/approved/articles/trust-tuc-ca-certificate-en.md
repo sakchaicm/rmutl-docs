@@ -27,7 +27,7 @@ keywords:
   - Trusted Certificate
   - Certificate Fingerprint
   - Certificate Chain
-translated_from_version: '1.0.2'
+translated_from_version: '1.0.0'
 audience:
 - staff
 - lecturer
@@ -199,4 +199,4 @@ Ask the administrator for the verified fingerprint through one of these channels
 
 | Version | Date | Details |
 | --- | --- | --- |
-| 1.0.0 | 2026-12-15 | English translation of Thai version 1.0.2 |
+| 1.0.0 | 2026-12-15 | Approved for publication in RMUTL Docs |

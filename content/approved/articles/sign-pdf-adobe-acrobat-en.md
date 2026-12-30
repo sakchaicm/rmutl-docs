@@ -28,7 +28,7 @@ keywords:
   - Digital Signature
   - Use a Certificate
   - TUC-CA Digital ID
-translated_from_version: '1.0.2'
+translated_from_version: '1.0.0'
 audience:
 - staff
 - lecturer
@@ -190,4 +190,4 @@ If Acrobat reports **Not Trusted**, check whether TUC-CA trust is configured on 
 
 | Version | Date | Details |
 | --- | --- | --- |
-| 1.0.0 | 2026-12-15 | English translation of Thai version 1.0.2 |
+| 1.0.0 | 2026-12-15 | Approved for publication in RMUTL Docs |

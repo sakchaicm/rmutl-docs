@@ -222,3 +222,11 @@ Lint, typecheck, unit tests 24 รายการ, metadata validation, build �
 อนุมัติฉบับไทย 1.0.0 ตาม ADR-010 ระบุวันทบทวนถัดไป 30 ธันวาคม 2570 หมวด `developer` ประเภท `KB` เพื่อแสดงบนหน้าคลังความรู้ เนื้อหาเป็นข้อความสาธารณะ ไม่มีไฟล์หรือภาพจากงานภายใน อ้าง DOCS-R06/R07/R08/R19/R31 และ CR-05/07 ใน [Acceptance](../validation/acceptance.csv)
 
 ผล `pnpm verify` บน main ผ่าน 60 unit tests และ 16 Playwright tests พร้อม artifact audit 249 ไฟล์ (20 หน้าบทความ 39 assets) ตรวจหน้า `/knowledge/` และ `/developer/` เปิดบทความได้ ค้นคำ ISO/IEC 29110 พบผล Local Search ตรวจ knowledge index, sitemap, ลิงก์ต้นทาง และหน้าจอ 390 พิกเซลจาก public build แล้ว
+
+## Account and digital signature publication versions
+
+วันที่ 30 ธันวาคม 2569 ปรับประวัติการแก้ไขของ DOCS-ACC-HT-001 ถึง 005 และ DOCS-DSG-HT-001 ถึง 004 ตามคำขอผู้ใช้ รวม 17 หน้า (ไทย 9 หน้า อังกฤษ 8 หน้า) ให้เหลือเวอร์ชัน 1.0.0 พร้อมรายละเอียด “อนุมัติสำหรับเผยแพร่ใน RMUTL Docs” หรือ “Approved for publication in RMUTL Docs” ตามภาษาของบทความ ใช้วันที่ในรายการ 1.0.0 เดิมของแต่ละหน้า
+
+ปรับ `version` และ `translated_from_version` ของคู่แปลให้ตรงกับเวอร์ชันที่แสดง เนื้อหา ขั้นตอน ภาพประกอบ รหัสต้นทาง วันทบทวน และสถานะการเผยแพร่เดิมได้รับการรักษาไว้ ประวัติการตรวจเนื้อหาเวอร์ชันเดิมอ้างได้จากหลักฐานก่อนหน้าและ Git อ้าง DOCS-R08/R11/R19/R31 และ CR-05/07
+
+ผล `pnpm verify` ผ่าน 60 unit tests และ 16 Playwright tests พร้อม artifact audit 249 ไฟล์ ตรวจตารางประวัติใน HTML และ knowledge index ของบทความเป้าหมายครบ 17 หน้าแล้ว พบเวอร์ชัน 1.0.0 และรายการประวัติหนึ่งแถวทุกหน้า
