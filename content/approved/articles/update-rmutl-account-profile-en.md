@@ -124,5 +124,3 @@ Use this when the name, surname, or unit on your account doesn't match your curr
 | Version | Date | Details |
 | --- | --- | --- |
 | 1.0.0 | 2026-12-15 | English translation of Thai version 1.0.0 |
-| 1.0.1 | 2026-12-15 | Added the support office and phone extension |
-| 1.0.2 | 2026-12-15 | Specified the support unit and updated the phone extensions |
